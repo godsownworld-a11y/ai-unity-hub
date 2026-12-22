@@ -349,7 +349,7 @@ header{width:calc(100% + 50px);margin:0 -25px 25px}
 
 <script type="module">
 
-import { initializeApp } from
+import { initializeApp, getApps, getApp } from
 "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 
 import {
@@ -360,7 +360,8 @@ import {
     createUserWithEmailAndPassword,
     signInWithPopup,
     GoogleAuthProvider,
-    sendPasswordResetEmail
+    sendPasswordResetEmail,
+    onAuthStateChanged
 } from
 "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 
@@ -382,13 +383,23 @@ const firebaseConfig = {
     measurementId:"G-W3GGBB7VYX"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 
 await setPersistence(auth,browserLocalPersistence);
+
+/* Session: if already signed in, skip the login form. */
+let loginSubmitted = false;
+onAuthStateChanged(auth, (user) => {
+    if (user && !loginSubmitted) {
+        const p = new URLSearchParams(location.search).get("next") || "";
+        const t = /^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(p) ? p : "dashboard.html";
+        window.location.replace(t);
+    }
+});
 
 const title = document.getElementById("title");
 const subtitle = document.getElementById("subtitle");
@@ -410,7 +421,7 @@ function showMessage(text){
     message.textContent = text;
 }
 
-mainBtn.addEventListener("click",async()=>{
+mainBtn.addEventListener("click",async()=>{ loginSubmitted = true;
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
@@ -475,7 +486,7 @@ switchBtn.addEventListener("click",()=>{
     showMessage("");
 });
 
-googleBtn.addEventListener("click",async()=>{
+googleBtn.addEventListener("click",async()=>{ loginSubmitted = true;
     googleBtn.disabled = true;
     googleBtn.textContent = "Connecting to Google...";
     showMessage("Please complete Google sign-in in the pop-up window.");

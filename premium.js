@@ -250,7 +250,73 @@
   };
   window.AIH = AIH;
 
+
+  /* ---------- session / account state in the header (all pages) ---------- */
+  var FIREBASE_CONFIG = {
+    apiKey:"AIzaSyA4aQj8bxLOmIdxJai3LEt6I1jV8BF0zJc",
+    authDomain:"ai-unity-hub.firebaseapp.com",
+    projectId:"ai-unity-hub",
+    storageBucket:"ai-unity-hub.firebasestorage.app",
+    messagingSenderId:"499702999885",
+    appId:"1:499702999885:web:8f599c540741c39c4aa504",
+    measurementId:"G-W3GGBB7VYX"
+};
+  function initAuthUI() {
+    var page = location.pathname.split("/").pop() || "index.html";
+    var header = document.querySelector("header");
+    var accountBtn = null, logoutBtn = null;
+    if (header && !isHome) {
+      var controls = header.querySelector(".aih-controls") || header;
+      accountBtn = document.createElement("a");
+      accountBtn.className = "aih-account";
+      accountBtn.textContent = "Login";
+      accountBtn.href = page === "login.html" ? "login.html" : "login.html?next=" + encodeURIComponent(page + location.hash);
+      controls.appendChild(accountBtn);
+      logoutBtn = document.createElement("button");
+      logoutBtn.type = "button";
+      logoutBtn.className = "aih-logout";
+      logoutBtn.textContent = "Logout";
+      logoutBtn.style.display = "none";
+      controls.appendChild(logoutBtn);
+    }
+    var homeLoginLinks = document.querySelectorAll('a[data-i18n="login"], a.header-login');
+    Promise.all([
+      import("https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js")
+    ]).then(function (mods) {
+      var appMod = mods[0], authMod = mods[1];
+      var app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+      var auth = authMod.getAuth(app);
+      authMod.setPersistence(auth, authMod.browserLocalPersistence).catch(function () {});
+      if (logoutBtn) logoutBtn.addEventListener("click", function () {
+        logoutBtn.disabled = true; logoutBtn.textContent = "Logging out…";
+        authMod.signOut(auth).then(function () { location.replace("index.html"); })
+          .catch(function () { logoutBtn.disabled = false; logoutBtn.textContent = "Logout"; });
+      });
+      authMod.onAuthStateChanged(auth, function (user) {
+        window.__aihUser = user || null;
+        document.documentElement.setAttribute("data-auth", user ? "in" : "out");
+        if (accountBtn) {
+          if (user) {
+            accountBtn.textContent = (user.displayName || "My Account").split(" ")[0];
+            accountBtn.href = "profile.html";
+            accountBtn.title = user.email || "My Account";
+            if (logoutBtn) logoutBtn.style.display = "";
+          } else {
+            accountBtn.textContent = "Login";
+            accountBtn.href = page === "login.html" ? "login.html" : "login.html?next=" + encodeURIComponent(page + location.hash);
+            if (logoutBtn) logoutBtn.style.display = "none";
+          }
+        }
+        homeLoginLinks.forEach(function (a) {
+          if (user) { a.textContent = "Dashboard"; a.href = "dashboard.html"; a.removeAttribute("data-i18n"); }
+        });
+      });
+    }).catch(function (e) { console.warn("Session check unavailable:", e); });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initAuthUI();
     warmBackend();
     markTranslatable();
     injectControls();
