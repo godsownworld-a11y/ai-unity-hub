@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,6 +39,7 @@ footer{text-align:center;color:#778193;padding:35px 10px;border-top:1px solid va
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column;padding:14px 5%;gap:12px}.container{width:94%;margin:25px auto}.tool{padding:18px}.tab{flex:1 1 45%}nav{gap:10px 16px;font-size:13px}.subtitle{margin-bottom:22px}}
 @media(max-width:380px){.tool{padding:15px}.tab{flex-basis:100%}.output{padding:14px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
 </head>
 
 <body>
@@ -266,37 +267,21 @@ async function sendRequest(tool, text, action, tone = "Natural") {
 
     const output = document.getElementById("output");
 
-    output.textContent = "Generating...";
+    if (window.AIH) AIH.skeleton(output); else output.textContent = "Generating...";
 
     try {
 
         const idToken = await window.aiUnityGetIdToken();
-
-        const response = await fetch(BACKEND_URL, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + idToken
-            },
-
-            body: JSON.stringify({
-                tool: tool,
-                text: text,
-                action: action,
-                tone: tone
-            })
-
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Request failed");
-        }
-
-        output.textContent = data.result;
+        const payload = { tool: tool, text: text, action: action, tone: tone };
+        const data = window.AIH
+            ? await AIH.generate(payload, idToken, output)
+            : await (await fetch(BACKEND_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
+                body: JSON.stringify(payload)
+              })).json();
+        if (data.error) throw new Error(data.error);
+        if (!window.AIH) output.textContent = data.result;
 
     } catch (error) {
 

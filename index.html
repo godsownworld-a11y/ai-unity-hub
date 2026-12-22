@@ -353,6 +353,7 @@ html[data-lang="ml"] .cat-name{letter-spacing:.03em;text-transform:none;font-siz
   .hero h1 .hl path{stroke-dashoffset:0}
 }
 </style>
+<link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><script src="premium.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -465,7 +466,7 @@ html[data-lang="ml"] .cat-name{letter-spacing:.03em;text-transform:none;font-siz
     <div class="section-head">
       <p class="eyebrow" data-i18n="featEyebrow">Featured</p>
       <h2 id="featuredHeading" data-i18n="featTitle">The ones everyone opens first</h2>
-      <p data-i18n="featSub">Five favourites from the hub — tap any card to preview how it works.</p>
+      <p data-i18n="featSub">Five favourites from the hub — tap any card to open it straight away.</p>
     </div>
     <div class="feat-grid" id="featGrid"></div>
   </section>
@@ -560,7 +561,7 @@ html[data-lang="ml"] .cat-name{letter-spacing:.03em;text-transform:none;font-siz
 
 <script>
 /* ================= i18n ================= */
-var LANG="en";
+var LANG=(function(){try{return localStorage.getItem("aih-lang")||"en"}catch(e){return "en"}})();
 var STR={
 en:{navFeatured:"Featured",navCategories:"Categories",navAbout:"About",login:"Login",language:"Language",
  eyebrow:"AI & Digital Tools Platform",
@@ -569,8 +570,8 @@ en:{navFeatured:"Featured",navCategories:"Categories",navAbout:"About",login:"Lo
  searchLabel:"Search tools",searchBtn:"Search",searchPh:"Search tools — try “background” or “EMI”",popular:"Popular:",
  statCats:"Categories",statTools:"Useful tools",statFree:"Free core tools",
  startHere:"Start here",allOpen:"All tools open",panelFoot:"26 tools · 6 categories",browseAll:"Browse everything",
- chipNoSignup:"No sign-up to browse",chipPhone:"Made for your phone",free:"FREE",open:"Open",previewTool:"Preview tool",
- featEyebrow:"Featured",featTitle:"The ones everyone opens first",featSub:"Five favourites from the hub — tap any card to preview how it works.",
+ chipNoSignup:"No sign-up to browse",chipPhone:"Made for your phone",free:"FREE",open:"Open",previewTool:"Open tool",
+ featEyebrow:"Featured",featTitle:"The ones everyone opens first",featSub:"Five favourites from the hub — tap any card to open it straight away.",
  catEyebrow:"Categories",catTitle:"Pick a category, tools inside",catSub:"Nothing dumped in one big list. Open a category and its tools are right there inside it.",
  allTools:"All categories",expandAll:"Expand all",collapseAll:"Collapse all",toolsWord:"tools",
  showing:function(a,b){return "Showing <b>"+a+"</b> of "+b+" tools"},
@@ -595,7 +596,7 @@ ml:{navFeatured:"ഫീച്ചേർഡ്",navCategories:"കാറ്റഗ�
  searchLabel:"ടൂളുകൾ തിരയുക",searchBtn:"തിരയുക",searchPh:"ടൂൾ തിരയുക — “background” അല്ലെങ്കിൽ “EMI”",popular:"ജനപ്രിയം:",
  statCats:"കാറ്റഗറികൾ",statTools:"ഉപകാരപ്രദമായ ടൂളുകൾ",statFree:"സൗജന്യ പ്രധാന ടൂളുകൾ",
  startHere:"ഇവിടെ തുടങ്ങൂ",allOpen:"എല്ലാ ടൂളുകളും തുറന്നിരിക്കുന്നു",panelFoot:"26 ടൂളുകൾ · 6 കാറ്റഗറികൾ",browseAll:"എല്ലാം കാണൂ",
- chipNoSignup:"നോക്കാൻ സൈൻ-അപ്പ് വേണ്ട",chipPhone:"ഫോണിനായി ഉണ്ടാക്കിയത്",free:"സൗജന്യം",open:"തുറക്കൂ",previewTool:"ടൂൾ പ്രിവ്യൂ",
+ chipNoSignup:"നോക്കാൻ സൈൻ-അപ്പ് വേണ്ട",chipPhone:"ഫോണിനായി ഉണ്ടാക്കിയത്",free:"സൗജന്യം",open:"തുറക്കൂ",previewTool:"ടൂൾ തുറക്കൂ",
  featEyebrow:"ഫീച്ചേർഡ്",featTitle:"എല്ലാവരും ആദ്യം തുറക്കുന്നവ",featSub:"ഹബ്ബിലെ അഞ്ച് പ്രിയപ്പെട്ടവ — ഏത് കാർഡിലും തട്ടി പ്രിവ്യൂ കാണൂ.",
  catEyebrow:"കാറ്റഗറികൾ",catTitle:"കാറ്റഗറി തിരഞ്ഞെടുക്കൂ, ടൂളുകൾ ഉള്ളിൽ",catSub:"എല്ലാം ഒരു വലിയ ലിസ്റ്റിൽ ഇട്ടിട്ടില്ല. ഒരു കാറ്റഗറി തുറന്നാൽ അതിന്റെ ടൂളുകൾ അതിനുള്ളിൽ തന്നെ കാണാം.",
  allTools:"എല്ലാ കാറ്റഗറികളും",expandAll:"എല്ലാം തുറക്കൂ",collapseAll:"എല്ലാം അടയ്ക്കൂ",toolsWord:"ടൂളുകൾ",
@@ -621,7 +622,7 @@ mg:{navFeatured:"Featured",navCategories:"Categories",navAbout:"About",login:"Lo
  searchLabel:"Tools search cheyyoo",searchBtn:"Search",searchPh:"Tool search cheyyoo — “background” allenkil “EMI”",popular:"Popular:",
  statCats:"Categories",statTools:"Useful tools",statFree:"Free core tools",
  startHere:"Ivide thudangoo",allOpen:"Ella tools-um open aanu",panelFoot:"26 tools · 6 categories",browseAll:"Ellaam kaanu",
- chipNoSignup:"Nokkan sign-up venda",chipPhone:"Phone-inu vendi undaakkiyathu",free:"FREE",open:"Thurakku",previewTool:"Tool preview",
+ chipNoSignup:"Nokkan sign-up venda",chipPhone:"Phone-inu vendi undaakkiyathu",free:"FREE",open:"Thurakku",previewTool:"Tool thurakku",
  featEyebrow:"Featured",featTitle:"Ellavarum aadyam thurakkunnavay",featSub:"Hub-ile anchu favourites — ethu card-ilum thatti preview kaanu.",
  catEyebrow:"Categories",catTitle:"Category edukku, tools ullil undu",catSub:"Ellaam oru valiya list-il ittittilla. Oru category thurannaal athinte tools athinullil thanne kaanam.",
  allTools:"Ella categories-um",expandAll:"Ellaam thurakku",collapseAll:"Ellaam adaykku",toolsWord:"tools",
@@ -784,8 +785,17 @@ function applyStatic(){
 function renderAll(){applyStatic();renderPanel();renderFeatured();renderFilterChips();renderPanels();renderFooter()}
 
 /* ================= language switch (smooth fade) ================= */
+function applyLangButtons(lang){
+ document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+  var on=b.getAttribute("data-lang-btn")===lang;
+  b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));
+ });
+ document.documentElement.setAttribute("data-lang",lang);
+ document.documentElement.lang=(lang==="ml"?"ml":"en");
+}
 function setLang(lang){
- if(lang===LANG)return;
+ try{localStorage.setItem("aih-lang",lang)}catch(e){}
+ if(lang===LANG){applyLangButtons(lang);return;}
  document.documentElement.classList.add("lang-switching");
  setTimeout(function(){
   LANG=lang;
@@ -815,6 +825,7 @@ themeBtn.addEventListener("click",function(){
  var root=document.documentElement;
  root.classList.add("theming");
  root.setAttribute("data-theme",root.getAttribute("data-theme")==="dark"?"light":"dark");
+ try{localStorage.setItem("aih-theme",root.getAttribute("data-theme"))}catch(e){}
  syncThemeBtn();
  setTimeout(function(){root.classList.remove("theming")},600);
 });
@@ -910,7 +921,7 @@ function fillDialog(idx){
  document.getElementById("previewIcon").innerHTML='<use href="#'+a.icon+'"/>';
  document.getElementById("previewTitle").textContent=S()[a.key];
  document.getElementById("previewHint").textContent=t.hint[LANG];
- document.getElementById("dialogOpen").href=c.page;
+ document.getElementById("dialogOpen").href=toolUrl(idx);
 }
 function openTool(idx){
  lastFocus=document.activeElement;
@@ -929,9 +940,29 @@ function closeTool(){
  document.body.style.overflow="";
  if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
+/* Direct navigation: tapping a tool opens its real page immediately,
+   deep-linked to that exact tool. No intermediate pop-up step. */
+var TOOL_HASH={
+ "Background Remover":"remove","Image Resizer":"resize","Image Compressor":"compress","Image Converter":"convert",
+ "AI Writer":"ai-writer","AI Rewriter":"rewriter","Grammar Improver":"grammar-helper","Text Summarizer":"summarizer",
+ "Merge PDF":"merge","Split PDF":"split","PDF Converter":"pdfjpg","Compress PDF":"compress",
+ "Caption Generator":"caption-generator","Hashtag Generator":"hashtag-generator","Reel Hook Generator":"hook-generator","Script Writer":"script-writer",
+ "Notes Generator":"notes","Study Planner":"study","Essay Writer":"essay","Question Generator":"questions",
+ "Percentage Calculator":"percentage","GST Calculator":"gst-calculator","EMI Calculator":"emi-calculator",
+ "Age Calculator":"age-calculator","Discount Calculator":"discount","Unit Converter":"unit-converter"
+};
+function toolUrl(idx){
+ var tool=TOOLS[idx];if(!tool)return "dashboard.html";
+ var hash=TOOL_HASH[tool.name];
+ return catById[tool.cat].page+(hash?"#"+hash:"");
+}
 document.addEventListener("click",function(e){
  var el=e.target.closest("[data-tool]");
- if(el)openTool(Number(el.getAttribute("data-tool")));
+ if(el){
+  var url=toolUrl(Number(el.getAttribute("data-tool")));
+  document.body.classList.add("aih-leaving");
+  setTimeout(function(){location.href=url},170);
+ }
 });
 document.getElementById("closeDialog").addEventListener("click",closeTool);
 document.getElementById("backToTools").addEventListener("click",closeTool);
@@ -972,6 +1003,7 @@ document.querySelectorAll("[data-count]").forEach(function(el){
  requestAnimationFrame(step);
 });
 
+applyLangButtons(LANG);
 renderAll();
 </script>
 <script>
