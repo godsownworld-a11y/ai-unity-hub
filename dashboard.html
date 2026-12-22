@@ -659,7 +659,7 @@ footer span{color:#AAB4C9}
 
 <script type="module">
 
-import { initializeApp } from
+import { initializeApp, getApps, getApp } from
 "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 
 import {
@@ -679,7 +679,7 @@ const firebaseConfig = {
     measurementId:"G-W3GGBB7VYX"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 onAuthStateChanged(auth,(user)=>{
@@ -695,7 +695,7 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
 
     try{
         await signOut(auth);
-        window.location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash));
+        window.location.replace("index.html");
     }catch(error){
         console.error("LOGOUT ERROR:",error);
         button.disabled = false;

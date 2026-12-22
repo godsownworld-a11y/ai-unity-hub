@@ -2,2112 +2,735 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Image Tools — AI Unity Hub</title>
-
+<meta name="description" content="Remove backgrounds, resize, compress and convert images free in your browser. No upload, no sign-up needed to look around.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{color-scheme:dark;--bg:#030407;--panel:#0B0D12;--panel2:#10141D;--line:#202633;--muted:#929BAA;--text:#F5F7FA;--blue:#2878F5;--blue2:#1558C9;--lime:#D4FF24}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
-header{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 7%;border-bottom:1px solid var(--line);background:#07090E}
-.logo{font-size:21px;font-weight:800;letter-spacing:.2px}
-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--muted);font-size:14px;transition:color .2s}
-nav a:hover,nav a:focus-visible{color:var(--lime)}
-.container{width:min(92%,1100px);margin:45px auto}
-.title{text-align:center;margin-bottom:35px}
-.title h1{font-size:clamp(28px,4vw,38px);margin-bottom:10px;letter-spacing:-.7px}
-.title p{color:var(--muted);font-size:15px}
-.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.tab-btn{border:1px solid var(--line);background:var(--panel);color:#B8C1CE;padding:12px 18px;border-radius:10px;cursor:pointer;font-size:14px;transition:.2s}
-.tab-btn:hover{border-color:var(--blue);color:var(--text)}
-.tab-btn.active{background:var(--blue2);color:#fff;border-color:var(--blue)}
-.tool-section{display:none}.tool-section.active{display:block}
-.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:850px;margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.18)}
-.tool-card h2{font-size:25px;margin-bottom:8px}
-.tool-description{color:var(--muted);font-size:14px;margin-bottom:25px}
-input[type=file]{width:100%;padding:14px;background:#080B11;border:1px dashed #354154;border-radius:10px;color:#AAB4C2;margin-bottom:20px;max-width:100%}
-.preview{display:none;width:100%;max-height:420px;object-fit:contain;background-color:#fff;background-image:linear-gradient(45deg,#d9dce2 25%,transparent 25%),linear-gradient(-45deg,#d9dce2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d9dce2 75%),linear-gradient(-45deg,transparent 75%,#d9dce2 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border:1px solid var(--line);border-radius:12px;margin:15px 0}
-button.action{border:1px solid var(--blue);background:var(--blue2);color:#fff;padding:13px 20px;border-radius:9px;font-weight:700;cursor:pointer;margin:5px 5px 5px 0;transition:background .2s,border-color .2s}
-button.action:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
-button.secondary{background:#121722;color:#DCE3EC;border:1px solid #303B4D}
-button.secondary:hover:not(:disabled){background:#1A2433;border-color:#52647E}
-button:disabled{opacity:.4;cursor:not-allowed}
-.status{color:#AAB4C2;font-size:14px;margin:12px 0;min-height:20px}
-.loader{display:none;margin:15px 0;color:var(--lime)}
-.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}
-.setting-box{background:#080B11;border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
-.setting-box label{display:block;color:#B0BAC8;font-size:13px;margin-bottom:8px}
-.setting-box input,.setting-box select{width:100%;min-width:0;padding:11px;border-radius:8px;border:1px solid #303B4D;background:#111722;color:#fff;outline:none}
-.setting-box input:focus,.setting-box select:focus,input[type=file]:focus{border-color:var(--blue);outline:2px solid rgba(40,120,245,.18)}
-.checkbox-row{display:flex;align-items:center;gap:8px;margin-top:15px;color:#B0BAC8;font-size:14px}
-.checkbox-row input{width:auto;accent-color:var(--blue)}
-.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
-.info-box{background:#080B11;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;min-width:0}
-.info-box span{display:block;color:#8994A5;font-size:12px;margin-bottom:5px}
+:root{color-scheme:dark;--bg:#05070d;--panel:#0c1220;--panel2:#111a2e;--line:rgba(148,178,230,.16);--muted:#93a5bf;--text:#f2f6ff;--blue:#4d8dff;--blue2:#2f74f5;--cyan:#22d3ee;--ok:#34d399;--bad:#fb7185;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.35,.4,1)}
+html[data-theme="light"]{color-scheme:light;--bg:#f6f7f9;--panel:#fff;--panel2:#eef2f8;--line:#e3e8f0;--muted:#5d6f88;--text:#0b1526;--blue:#1d63ed;--blue2:#0f4fd0}
+body{font-family:Manrope,"Noto Sans Malayalam",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{min-height:68px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 5%;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:800;cursor:pointer;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:9px 13px;border-radius:99px}
+nav a:hover{color:var(--text);background:var(--panel2)}
+.wrap{width:min(94%,1060px);margin:0 auto;padding:34px 0 60px}
+.hero{text-align:center;margin-bottom:26px;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue);background:var(--panel2);border:1px solid var(--line);padding:7px 14px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);letter-spacing:-.03em;line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--muted);margin-top:10px;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 18px}
+.tab-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:15px 8px;border-radius:18px;cursor:pointer;font:inherit;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .35s var(--spring),background .3s,color .3s,border-color .3s;min-height:76px}
+.tab-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab-btn:hover{transform:translateY(-3px);color:var(--text);border-color:var(--blue)}
+.tab-btn.active{background:linear-gradient(145deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;box-shadow:0 14px 30px rgba(47,116,245,.35)}
+.tool-section{display:none}
+.tool-section.active{display:block;animation:rise .5s var(--ease) both}
+.studio{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.studio h2{font-size:clamp(22px,3.4vw,29px);letter-spacing:-.02em}
+.studio .desc{color:var(--muted);font-size:14.5px;margin:6px 0 20px}
+.drop{position:relative;border:2px dashed var(--line);border-radius:20px;padding:30px 18px;text-align:center;cursor:pointer;transition:border-color .3s,background .3s,transform .35s var(--spring);background:var(--panel2);display:block}
+.drop:hover,.drop.drag{border-color:var(--blue);transform:translateY(-2px)}
+.drop svg{width:44px;height:44px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop strong{display:block;font-size:17px;margin-top:8px}
+.drop span{color:var(--muted);font-size:13.5px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop.has-file{padding:16px}
+.drop.has-file strong{font-size:15px;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel2)}
+.shot figcaption{font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--muted);padding:10px 14px;text-transform:uppercase}
+.shot .frame{min-height:170px;display:grid;place-items:center;padding:10px}
+.shot img{max-width:100%;max-height:380px;object-fit:contain;border-radius:10px;display:none}
+.shot .empty{color:var(--muted);font-size:13.5px;text-align:center;padding:26px 10px}
+.checker{background-color:#fff;background-image:linear-gradient(45deg,#d9dce2 25%,transparent 25%),linear-gradient(-45deg,#d9dce2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d9dce2 75%),linear-gradient(-45deg,transparent 75%,#d9dce2 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.compare{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px;display:none;max-height:480px}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.compare .before-wrap{position:absolute;inset:0;overflow:hidden}
+.compare .tag{position:absolute;top:12px;z-index:3;background:rgba(6,12,24,.75);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px}
+.compare .tag.b{left:12px}.compare .tag.a{right:12px}
+.compare .line{position:absolute;top:0;bottom:0;width:3px;background:var(--blue);z-index:2;box-shadow:0 0 14px rgba(47,116,245,.8)}
+.compare input[type=range]{position:absolute;left:16px;right:16px;bottom:12px;width:calc(100% - 32px);z-index:4;accent-color:var(--blue)}
+.progress{display:none;margin-top:18px}
+.progress .bar{height:10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.progress .fill{height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s var(--ease)}
+.progress .step{font-size:13.5px;color:var(--muted);margin-top:8px;font-weight:700}
+.status{margin-top:14px;font-size:14.5px;min-height:22px;color:var(--muted);overflow-wrap:anywhere}
+.status.ok{color:var(--ok);font-weight:700}
+.status.err{color:var(--bad);font-weight:700;background:rgba(251,113,133,.09);border:1px solid rgba(251,113,133,.35);border-radius:14px;padding:12px 14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.action{flex:1 1 200px;border:0;background:linear-gradient(145deg,var(--blue),var(--blue2));color:#fff;padding:16px 22px;border-radius:99px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:56px;box-shadow:0 14px 30px rgba(47,116,245,.35);transition:transform .3s var(--spring),opacity .25s}
+button.action:hover:not(:disabled){transform:translateY(-2px)}
+button.action:active:not(:disabled){transform:scale(.98)}
+button.secondary{flex:1 1 150px;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:15px 20px;border-radius:99px;font:inherit;font-weight:800;cursor:pointer;min-height:54px;transition:transform .3s var(--spring),border-color .3s}
+button.secondary:hover:not(:disabled){transform:translateY(-2px);border-color:var(--blue)}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.field{margin-top:16px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
+.field select,.field input[type=number]{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:15px}
+.field input[type=range]{width:100%;accent-color:var(--blue)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;align-items:center;gap:9px;margin-top:14px;font-weight:700;font-size:14.5px}
+.check input{width:20px;height:20px;accent-color:var(--blue)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.info-box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center}
+.info-box span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
 .info-box strong{font-size:15px;overflow-wrap:anywhere}
-.range-value{color:var(--lime);font-weight:bold;margin-left:5px}
-input[type=range]{accent-color:var(--blue)}
-footer{text-align:center;padding:35px 15px;color:#778193;font-size:13px;border-top:1px solid var(--line);margin-top:50px}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-@media(max-width:700px){header{padding:14px 5%;align-items:flex-start;flex-direction:column;gap:12px}nav{gap:12px 18px}.container{margin:30px auto}.title{margin-bottom:26px}.tool-card{padding:20px}.settings{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.tab-btn{flex:1;min-width:140px}}
-@media(max-width:420px){.tool-card{padding:16px;border-radius:14px}.tab-btn{min-width:100%;}.action{max-width:100%}}
+.range-value{color:var(--blue);font-weight:800}
+footer{text-align:center;padding:34px 15px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(2,1fr)}.grid2,.settings{grid-template-columns:1fr}.studio{padding:19px;border-radius:22px}.info-grid{grid-template-columns:1fr}.wrap{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
 </head>
-
 <body>
-
 <header>
-
-    <div class="logo">
-        AI Unity Hub
-    </div>
-
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="history.html">History</a>
-        <a href="profile.html">Profile</a>
-    </nav>
-
+  <div class="logo">AI Unity Hub</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="history.html">History</a>
+    <a href="profile.html">Profile</a>
+  </nav>
 </header>
 
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">IMAGE STUDIO</span>
+    <h1>Your photos, <em>perfected.</em></h1>
+    <p>Background remover, resize, compress and convert — free, private, right in your browser.</p>
+  </div>
 
-<div class="container">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="remove"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Background Remover</button>
+    <button class="tab-btn" data-tab="resize"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>Resize</button>
+    <button class="tab-btn" data-tab="compress"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4 4h4M4 4v4M20 20h-4M20 20v-4"/></svg>Compress</button>
+    <button class="tab-btn" data-tab="convert"><svg viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 21l-4-4 4-4"/></svg>Convert</button>
+  </div>
 
-    <div class="title">
-
-        <h1>Image Tools</h1>
-
-        <p>
-            Simple, fast and useful image tools — all in one place.
-        </p>
-
+  <section class="tool-section active" id="remove">
+    <div class="studio">
+      <h2>Background Remover</h2>
+      <p class="desc">Clean transparent cut-out in seconds. Your photo never leaves your device.</p>
+      <label class="drop" id="removeDrop">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <strong id="removeDropTitle">Tap to choose a photo</strong>
+        <span>or drag &amp; drop here · JPG, PNG, WebP, HEIC</span>
+        <input type="file" id="removeInput" accept="image/*">
+      </label>
+      <div class="grid2">
+        <figure class="shot"><figcaption>Original</figcaption><div class="frame"><span class="empty" id="removeEmpty">Your photo will appear here</span><img id="removePreview" alt="Original image preview"></div></figure>
+        <figure class="shot"><figcaption>Result · transparent</figcaption><div class="frame checker"><span class="empty" id="removeResultEmpty">Cut-out will appear here</span><img id="removeResultPreview" alt="Transparent background removal result preview"></div></figure>
+      </div>
+      <div class="compare checker" id="removeCompare" aria-label="Before and after comparison">
+        <img id="compareAfter" alt="Background removed result">
+        <div class="before-wrap" id="compareBeforeWrap"><img id="compareBefore" alt="Original image"></div>
+        <span class="tag b">Before</span><span class="tag a">After</span>
+        <div class="line" id="compareLine"></div>
+        <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+      </div>
+      <div class="progress" id="removeLoader"><div class="bar"><div class="fill" id="removeProgressFill"></div></div><div class="step" id="removeProgressStep">Preparing…</div></div>
+      <div class="status" id="removeStatus" role="status" aria-live="polite"></div>
+      <div class="field">
+        <label for="removeQuality">Mode</label>
+        <select id="removeQuality">
+          <option value="smart" selected>Smart — best for your device (recommended)</option>
+          <option value="best">Best quality — general subjects, slower first time</option>
+          <option value="fast">Fast &amp; light — portraits, smallest download</option>
+        </select>
+        <p class="note" id="removeModeNote">Runs fully on your device. The AI model downloads once, then it is cached.</p>
+      </div>
+      <div class="actions">
+        <button class="action" id="removeBtn" disabled>Remove Background</button>
+        <button class="secondary" id="downloadRemove" disabled>Download PNG</button>
+        <button class="secondary" id="resetRemove">Reset</button>
+      </div>
     </div>
+  </section>
 
-
-    <div class="tabs">
-
-        <button class="tab-btn active" data-tab="remove">
-            ✨ Background Remover
-        </button>
-
-        <button class="tab-btn" data-tab="resize">
-            📐 Resize Image
-        </button>
-
-        <button class="tab-btn" data-tab="compress">
-            🗜️ Compress Image
-        </button>
-
-        <button class="tab-btn" data-tab="convert">
-            🔄 Convert Image
-        </button>
-
+  <section class="tool-section" id="resize">
+    <div class="studio">
+      <h2>Resize Image</h2>
+      <p class="desc">Change width and height while keeping quality.</p>
+      <label class="drop" id="resizeDrop">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <strong id="resizeDropTitle">Tap to choose a photo</strong><span>or drag &amp; drop here</span>
+        <input type="file" id="resizeInput" accept="image/*">
+      </label>
+      <figure class="shot" style="margin-top:16px"><figcaption>Preview</figcaption><div class="frame"><span class="empty" id="resizeEmpty">Your photo will appear here</span><img id="resizePreview" alt="Resize preview"></div></figure>
+      <div class="settings">
+        <div class="field"><label for="resizeWidth">Width (px)</label><input type="number" id="resizeWidth" min="1" max="8192"></div>
+        <div class="field"><label for="resizeHeight">Height (px)</label><input type="number" id="resizeHeight" min="1" max="8192"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="keepRatio" checked> Keep aspect ratio</label>
+      <div class="status" id="resizeStatus" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="action" id="resizeBtn" disabled>Resize Image</button>
+        <button class="secondary" id="downloadResize" disabled>Download</button>
+        <button class="secondary" id="resetResize">Reset</button>
+      </div>
+      <canvas id="resizeCanvas" style="display:none"></canvas>
     </div>
-
-
-    <!-- =========================
-         BACKGROUND REMOVER
-    ========================== -->
-
-    <section class="tool-section active" id="remove">
-
-        <div class="tool-card">
-
-            <h2>✨ Background Remover</h2>
-
-            <p class="tool-description">
-                Remove the background from your image automatically.
-            </p>
-
-            <input
-                type="file"
-                id="removeInput"
-                accept="image/png,image/jpeg,image/webp"
-            >
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0"><div><p style="font-size:13px;color:#AAB4C2;margin-bottom:6px">Original image</p><img id="removePreview" class="preview" alt="Original image preview" style="margin:0"></div><div><p style="font-size:13px;color:#AAB4C2;margin-bottom:6px">Background removed preview</p><img id="removeResultPreview" class="preview" alt="Transparent background removal result preview" style="margin:0"></div></div>
-
-            <div class="aih-compare" id="removeCompare" aria-label="Before and after comparison">
-                <img class="aih-after" id="compareAfter" alt="Background removed result">
-                <div class="aih-before-wrap" id="compareBeforeWrap"><img class="aih-before" id="compareBefore" alt="Original image"></div>
-                <span class="aih-tag before">Before</span><span class="aih-tag after">After</span>
-                <div class="aih-line" id="compareLine"></div>
-                <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-            </div>
-            <div
-                class="loader"
-                id="removeLoader"
-            >
-                Removing background... Please wait.
-            </div>
-
-            <div
-                class="status"
-                id="removeStatus"
-            ></div>
-
-            <button
-                class="action"
-                id="removeBtn"
-                disabled
-            >
-                Remove Background
-            </button>
-            <label style="display:block;margin:14px 0 6px;font-weight:800">Cut quality</label>
-            <select id="removeQuality" style="width:100%">
-                <option value="best" selected>Best quality — full resolution, clean edges (recommended)</option>
-                <option value="fast">Faster — smaller output for quick sharing</option>
-            </select>
-            <p style="font-size:13px;margin-top:8px">Runs fully on your device. First use downloads the AI model once (~200 MB, then cached); after that it is much faster, especially on WebGPU devices.</p>
-
-            <button
-                class="action secondary"
-                id="downloadRemove"
-                disabled
-            >
-                Download PNG
-            </button>
-
-            <button
-                class="action secondary"
-                id="resetRemove"
-            >
-                Reset
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         RESIZE
-    ========================== -->
-
-    <section class="tool-section" id="resize">
-
-        <div class="tool-card">
-
-            <h2>📐 Resize Image</h2>
-
-            <p class="tool-description">
-                Change your image width and height while keeping the quality.
-            </p>
-
-            <input
-                type="file"
-                id="resizeInput"
-                accept="image/png,image/jpeg,image/webp"
-            >
-
-            <img
-                id="resizePreview"
-                class="preview"
-                alt="Resize preview"
-            >
-
-            <div class="settings">
-
-                <div class="setting-box">
-
-                    <label>Width (px)</label>
-
-                    <input
-                        type="number"
-                        id="resizeWidth"
-                        min="1"
-                    >
-
-                </div>
-
-                <div class="setting-box">
-
-                    <label>Height (px)</label>
-
-                    <input
-                        type="number"
-                        id="resizeHeight"
-                        min="1"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div class="checkbox-row">
-
-                <input
-                    type="checkbox"
-                    id="keepRatio"
-                    checked
-                >
-
-                <label>
-                    Keep aspect ratio
-                </label>
-
-            </div>
-
-
-            <div
-                class="status"
-                id="resizeStatus"
-            ></div>
-
-
-            <button
-                class="action"
-                id="resizeBtn"
-                disabled
-            >
-                Resize Image
-            </button>
-
-            <button
-                class="action secondary"
-                id="downloadResize"
-                disabled
-            >
-                Download Image
-            </button>
-
-            <button
-                class="action secondary"
-                id="resetResize"
-            >
-                Reset
-            </button>
-
-
-            <canvas
-                id="resizeCanvas"
-                style="display:none"
-            ></canvas>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         COMPRESS
-    ========================== -->
-
-    <section class="tool-section" id="compress">
-
-        <div class="tool-card">
-
-            <h2>🗜️ Compress Image</h2>
-
-            <p class="tool-description">
-                Reduce image file size while keeping good visual quality.
-            </p>
-
-            <input
-                type="file"
-                id="compressInput"
-                accept="image/png,image/jpeg,image/webp"
-            >
-
-            <img
-                id="compressPreview"
-                class="preview"
-                alt="Compression preview"
-            >
-
-
-            <div class="info-grid">
-
-                <div class="info-box">
-
-                    <span>
-                        Original Size
-                    </span>
-
-                    <strong id="originalSize">
-                        —
-                    </strong>
-
-                </div>
-
-
-                <div class="info-box">
-
-                    <span>
-                        Compressed Size
-                    </span>
-
-                    <strong id="compressedSize">
-                        —
-                    </strong>
-
-                </div>
-
-
-                <div class="info-box">
-
-                    <span>
-                        Saved
-                    </span>
-
-                    <strong id="savedSize">
-                        —
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="setting-box">
-
-                <label>
-
-                    Quality:
-
-                    <span
-                        class="range-value"
-                        id="qualityValue"
-                    >
-                        80%
-                    </span>
-
-                </label>
-
-                <input
-                    type="range"
-                    id="quality"
-                    min="10"
-                    max="100"
-                    value="80"
-                >
-
-            </div>
-
-
-            <div
-                class="status"
-                id="compressStatus"
-            ></div>
-
-
-            <button
-                class="action"
-                id="compressBtn"
-                disabled
-            >
-                Compress Image
-            </button>
-
-            <button
-                class="action secondary"
-                id="downloadCompress"
-                disabled
-            >
-                Download Image
-            </button>
-
-            <button
-                class="action secondary"
-                id="resetCompress"
-            >
-                Reset
-            </button>
-
-
-            <canvas
-                id="compressCanvas"
-                style="display:none"
-            ></canvas>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         CONVERT
-    ========================== -->
-
-    <section class="tool-section" id="convert">
-
-        <div class="tool-card">
-
-            <h2>🔄 Convert Image</h2>
-
-            <p class="tool-description">
-                Convert your image between JPG, PNG and WebP formats.
-            </p>
-
-            <input
-                type="file"
-                id="convertInput"
-                accept="image/png,image/jpeg,image/webp"
-            >
-
-            <img
-                id="convertPreview"
-                class="preview"
-                alt="Convert preview"
-            >
-
-
-            <div class="settings">
-
-                <div class="setting-box">
-
-                    <label>
-                        Convert To
-                    </label>
-
-                    <select id="convertFormat">
-
-                        <option value="image/jpeg">
-                            JPG
-                        </option>
-
-                        <option value="image/png">
-                            PNG
-                        </option>
-
-                        <option value="image/webp">
-                            WebP
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="setting-box">
-
-                    <label>
-
-                        Quality
-
-                        <span
-                            class="range-value"
-                            id="convertQualityValue"
-                        >
-                            90%
-                        </span>
-
-                    </label>
-
-                    <input
-                        type="range"
-                        id="convertQuality"
-                        min="10"
-                        max="100"
-                        value="90"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div
-                class="status"
-                id="convertStatus"
-            ></div>
-
-
-            <button
-                class="action"
-                id="convertBtn"
-                disabled
-            >
-                Convert Image
-            </button>
-
-            <button
-                class="action secondary"
-                id="downloadConvert"
-                disabled
-            >
-                Download Converted Image
-            </button>
-
-            <button
-                class="action secondary"
-                id="resetConvert"
-            >
-                Reset
-            </button>
-
-
-            <canvas
-                id="convertCanvas"
-                style="display:none"
-            ></canvas>
-
-        </div>
-
-    </section>
-
+  </section>
+
+  <section class="tool-section" id="compress">
+    <div class="studio">
+      <h2>Compress Image</h2>
+      <p class="desc">Smaller file size, still looking sharp.</p>
+      <label class="drop" id="compressDrop">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <strong id="compressDropTitle">Tap to choose a photo</strong><span>or drag &amp; drop here</span>
+        <input type="file" id="compressInput" accept="image/*">
+      </label>
+      <figure class="shot" style="margin-top:16px"><figcaption>Preview</figcaption><div class="frame"><span class="empty" id="compressEmpty">Your photo will appear here</span><img id="compressPreview" alt="Compression preview"></div></figure>
+      <div class="info-grid">
+        <div class="info-box"><span>Original Size</span><strong id="originalSize">—</strong></div>
+        <div class="info-box"><span>Compressed Size</span><strong id="compressedSize">—</strong></div>
+        <div class="info-box"><span>Saved</span><strong id="savedSize">—</strong></div>
+      </div>
+      <div class="field"><label for="quality">Quality <span class="range-value" id="qualityValue">80%</span></label><input type="range" id="quality" min="10" max="100" value="80"></div>
+      <div class="status" id="compressStatus" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="action" id="compressBtn" disabled>Compress Image</button>
+        <button class="secondary" id="downloadCompress" disabled>Download</button>
+        <button class="secondary" id="resetCompress">Reset</button>
+      </div>
+      <canvas id="compressCanvas" style="display:none"></canvas>
+    </div>
+  </section>
+
+  <section class="tool-section" id="convert">
+    <div class="studio">
+      <h2>Convert Image</h2>
+      <p class="desc">Convert between JPG, PNG and WebP.</p>
+      <label class="drop" id="convertDrop">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <strong id="convertDropTitle">Tap to choose a photo</strong><span>or drag &amp; drop here</span>
+        <input type="file" id="convertInput" accept="image/*">
+      </label>
+      <figure class="shot" style="margin-top:16px"><figcaption>Preview</figcaption><div class="frame"><span class="empty" id="convertEmpty">Your photo will appear here</span><img id="convertPreview" alt="Convert preview"></div></figure>
+      <div class="settings">
+        <div class="field"><label for="convertFormat">Convert To</label>
+          <select id="convertFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <div class="field"><label for="convertQuality">Quality <span class="range-value" id="convertQualityValue">90%</span></label><input type="range" id="convertQuality" min="10" max="100" value="90"></div>
+      </div>
+      <div class="status" id="convertStatus" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="action" id="convertBtn" disabled>Convert Image</button>
+        <button class="secondary" id="downloadConvert" disabled>Download</button>
+        <button class="secondary" id="resetConvert">Reset</button>
+      </div>
+      <canvas id="convertCanvas" style="display:none"></canvas>
+    </div>
+  </section>
 </div>
 
-
-<footer>
-    AI Unity Hub — by CK Izyaan
-</footer>
-
-
+<footer>AI Unity Hub — by CK Izyaan</footer>
 <script type="module">
+/* AI Unity Hub Image Studio — rebuilt interface + crash-safe background remover.
+   Root cause of the iPhone white screen: BEN2 (219MB, fp16, ~3.4GB peak on CPU)
+   was forced onto WebGPU on iOS Safari, which claims WebGPU then hangs/kills
+   the tab, plus a 4096px multi-canvas composite. Phones now never touch BEN2
+   or WebGPU: Smart = MODNet q8 WASM single-thread, Best = BiRefNet-lite 512,
+   desktop Best = BEN2 WebGPU. Every stage falls back to the next engine and
+   errors surface in-page with retry — never a blank page. */
+const $ = id => document.getElementById(id);
+const ua = navigator.userAgent || "";
+const IS_IOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+const IS_MOBILE = IS_IOS || /Android|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900);
+const CRASH_KEY = "aih-bg-attempt";
+let safeMode = false;
+try {
+  if (localStorage.getItem(CRASH_KEY)) {
+    safeMode = true;
+    localStorage.removeItem(CRASH_KEY);
+  }
+} catch (e) {}
 
-/* =====================================================
-   TAB SYSTEM
-===================================================== */
-
-const tabButtons =
-    document.querySelectorAll(".tab-btn");
-
-const sections =
-    document.querySelectorAll(".tool-section");
-
-
-tabButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        tabButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        sections.forEach(section => {
-            section.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        const target =
-            document.getElementById(
-                button.dataset.tab
-            );
-
-        if (target) {
-            target.classList.add("active");
-        }
-
-    });
-
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tool-section").forEach(s => s.classList.toggle("active", s.id === btn.dataset.tab));
+    try { history.replaceState(null, "", "#" + btn.dataset.tab); } catch (e) {}
+  });
 });
 
-
-/* =====================================================
-   UNIVERSAL DOWNLOAD
-   Uses FileReader instead of URL.createObjectURL
-===================================================== */
-
-function downloadBlob(blob, filename, statusElement = null) {
-    if (!(blob instanceof Blob) || blob.size <= 0) {
-        if (statusElement) statusElement.textContent = "Download file is not ready.";
-        return;
-    }
-
-    // Trigger the browser's regular file download (no share sheet or extra link).
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.style.display = "none";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    if (statusElement) {
-        statusElement.textContent = "Download started. Check your browser Downloads.";
-    }
-
-    // Give the browser time to start the download before releasing the temporary URL.
-    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+/* ---------- helpers ---------- */
+function setStatus(el, msg, kind) {
+  el.textContent = msg || "";
+  el.className = "status" + (kind ? " " + kind : "");
+}
+function formatBytes(b) {
+  if (!b) return "0 Bytes";
+  const u = ["Bytes", "KB", "MB", "GB"], i = Math.min(u.length - 1, Math.floor(Math.log(b) / Math.log(1024)));
+  return parseFloat((b / Math.pow(1024, i)).toFixed(2)) + " " + u[i];
+}
+function downloadBlob(blob, filename, statusEl) {
+  if (!(blob instanceof Blob) || blob.size <= 0) { if (statusEl) setStatus(statusEl, "Download file is not ready yet.", "err"); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.style.display = "none";
+  document.body.appendChild(a); a.click(); a.remove();
+  if (statusEl) setStatus(statusEl, "Download started. Check your browser Downloads.", "ok");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve({ img, url, width: img.naturalWidth, height: img.naturalHeight });
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("This image could not be opened. Try a JPG or PNG photo.")); };
+    img.src = url;
+  });
+}
+function canvasBlob(canvas, type, quality) {
+  return new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob(b => b ? resolve(b) : reject(new Error("Export failed in this browser. Try a smaller image.")), type, quality);
+    } catch (e) { reject(e); }
+  });
+}
+function releaseCanvas(c) { try { c.width = 1; c.height = 1; } catch (e) {} }
+function fitSize(w, h, maxSide, maxPixels) {
+  let s = Math.min(1, maxSide / Math.max(w, h));
+  if (w * s * h * s > maxPixels) s *= Math.sqrt(maxPixels / (w * s * h * s));
+  return { w: Math.max(1, Math.round(w * s)), h: Math.max(1, Math.round(h * s)) };
+}
+function wireDrop(dropId, input, onFile) {
+  const drop = $(dropId);
+  if (!drop) return;
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
+  drop.addEventListener("drop", e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) { try { const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; } catch (err) {} onFile(f); }
+  });
+  input.addEventListener("change", () => { const f = input.files && input.files[0]; if (f) onFile(f); });
+}
+function showPreview(imgEl, emptyEl, url) {
+  imgEl.src = url; imgEl.style.display = "block";
+  if (emptyEl) emptyEl.style.display = "none";
+}
+function hidePreview(imgEl, emptyEl) {
+  imgEl.removeAttribute("src"); imgEl.style.display = "none";
+  if (emptyEl) emptyEl.style.display = "block";
 }
 
-
 /* =====================================================
-   BACKGROUND REMOVER
+   BACKGROUND REMOVER — device-routed engines
 ===================================================== */
+const removeInput = $("removeInput"), removePreview = $("removePreview"),
+  removeResultPreview = $("removeResultPreview"), removeBtn = $("removeBtn"),
+  downloadRemove = $("downloadRemove"), resetRemove = $("resetRemove"),
+  removeStatus = $("removeStatus"), removeLoader = $("removeLoader"),
+  progressFill = $("removeProgressFill"), progressStep = $("removeProgressStep");
 
-let remover = null;
+let removeFile = null, removeBlob = null, removeSrcUrl = null, removeResultUrl = null;
+let engines = {};       // key -> loaded engine {run(blob)->matteCanvas}
+let transformersLib = null;
+let busy = false;
 
-let removeBlob = null;
+if (safeMode) {
+  $("removeQuality").value = "fast";
+  setStatus(removeStatus, "The previous attempt was interrupted by the browser, so Safe/Fast mode is on. Choose your photo and tap Remove Background.", "err");
+}
+$("removeModeNote").textContent = IS_MOBILE
+  ? "Phone-safe mode: no WebGPU, memory-safe output (max 2048px). Model downloads once, then cached. Smart is fastest; Best downloads a bigger model (~94 MB) for general subjects."
+  : "Runs fully on your device. Best uses WebGPU when available; the model downloads once, then it is cached.";
 
+function progress(pct, step) {
+  removeLoader.style.display = "block";
+  progressFill.style.width = Math.max(4, Math.min(100, pct)) + "%";
+  if (step) progressStep.textContent = step;
+}
+function progressDone() { removeLoader.style.display = "none"; progressFill.style.width = "4%"; }
 
-const removeInput =
-    document.getElementById(
-        "removeInput"
-    );
-
-const removePreview =
-    document.getElementById(
-        "removePreview"
-    );
-
-const removeResultPreview = document.getElementById("removeResultPreview");
-
-const removeBtn =
-    document.getElementById(
-        "removeBtn"
-    );
-
-const downloadRemove =
-    document.getElementById(
-        "downloadRemove"
-    );
-
-const resetRemove =
-    document.getElementById(
-        "resetRemove"
-    );
-
-const removeStatus =
-    document.getElementById(
-        "removeStatus"
-    );
-
-const removeLoader =
-    document.getElementById(
-        "removeLoader"
-    );
-
-
-/* SELECT IMAGE */
-
-removeInput.addEventListener(
-    "change",
-    () => {
-
-        const file =
-            removeInput.files?.[0];
-
-
-        if (!file) {
-            return;
-        }
-
-
-        removeBlob = null;
-        const compareEl = document.getElementById("removeCompare");
-        if (compareEl) compareEl.style.display = "none";
-        removeResultPreview.removeAttribute("src");
-        removeResultPreview.style.display = "none";
-        downloadRemove.disabled = true;
-
-        removeBtn.disabled = false;
-
-
-        removeStatus.textContent =
-            "Image ready.";
-
-
-        const reader =
-            new FileReader();
-
-
-        reader.onload = () => {
-
-            removePreview.src =
-                reader.result;
-
-            removePreview.style.display =
-                "block";
-
-        };
-
-
-        reader.readAsDataURL(file);
-
+async function loadLib() {
+  if (transformersLib) return transformersLib;
+  const lib = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+  lib.env.allowLocalModels = false;
+  lib.env.useBrowserCache = true;
+  // Single-thread WASM everywhere: GitHub Pages has no COOP/COEP, so
+  // SharedArrayBuffer multi-threading is unavailable and hangs iOS Safari.
+  try {
+    lib.env.backends.onnx.wasm.numThreads = 1;
+    lib.env.backends.onnx.wasm.proxy = false;
+  } catch (e) {}
+  transformersLib = lib;
+  return lib;
+}
+function dlProgress(label) {
+  return p => {
+    if (p && p.status === "progress" && p.total) {
+      const pct = Math.round((p.loaded / p.total) * 100);
+      progress(8 + pct * 0.5, "Downloading " + label + "… " + pct + "% (one-time, then cached)");
     }
-);
-
-
-/* REMOVE BACKGROUND */
-
-removeBtn.addEventListener(
-    "click",
-    async () => {
-
-        const file =
-            removeInput.files?.[0];
-
-
-        if (!file) {
-
-            removeStatus.textContent =
-                "Please select an image first.";
-
-            return;
-
-        }
-
-
-        try {
-
-            removeBtn.disabled = true;
-
-            downloadRemove.disabled = true;
-
-            removeLoader.style.display =
-                "block";
-
-
-            removeStatus.textContent =
-                "Loading background remover...";
-
-
-            /* LOAD BEN2 MATTING MODEL — WebGPU when available (much faster),
-               WASM fallback everywhere else. fp16 is the only published build. */
-            if (!remover) {
-                const { pipeline, env } = await import(
-                    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
-                );
-                env.allowLocalModels = false;
-                const progress = (p) => {
-                    if (p && p.status === "progress" && p.total) {
-                        const pct = Math.round((p.loaded / p.total) * 100);
-                        removeStatus.textContent = "Downloading AI model… " + pct + "% (one-time, then cached)";
-                    }
-                };
-                try {
-                    remover = await pipeline("background-removal", "onnx-community/BEN2-ONNX",
-                        { device: "webgpu", dtype: "fp16", progress_callback: progress });
-                } catch (gpuError) {
-                    console.warn("WebGPU unavailable, using WASM:", gpuError);
-                    env.backends.onnx.wasm.proxy = true;
-                    env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 1);
-                    remover = await pipeline("background-removal", "onnx-community/BEN2-ONNX",
-                        { dtype: "fp16", progress_callback: progress });
-                }
-            }
-
-            const bestQuality = (document.getElementById("removeQuality")?.value || "best") === "best";
-            removeStatus.textContent = "Analyzing image edges…";
-            const sourceBitmap = await createImageBitmap(file);
-            const originalWidth = sourceBitmap.width;
-            const originalHeight = sourceBitmap.height;
-
-            /* Output at the ORIGINAL resolution in Best mode (safety cap only
-               for extremely large photos so phones do not run out of memory). */
-            const maxOutputSide = bestQuality ? 4096 : 1600;
-            const outputScale = Math.min(1, maxOutputSide / Math.max(originalWidth, originalHeight));
-            const width = Math.max(1, Math.round(originalWidth * outputScale));
-            const height = Math.max(1, Math.round(originalHeight * outputScale));
-
-            /* Feed the model a lossless PNG at its native 1024px detail level
-               (JPEG artefacts were damaging hair/edge detail before). */
-            const maxModelSide = 1024;
-            const scale = Math.min(1, maxModelSide / Math.max(originalWidth, originalHeight));
-            const modelWidth = Math.max(1, Math.round(originalWidth * scale));
-            const modelHeight = Math.max(1, Math.round(originalHeight * scale));
-            const modelCanvas = document.createElement("canvas");
-            modelCanvas.width = modelWidth;
-            modelCanvas.height = modelHeight;
-            const modelCtx = modelCanvas.getContext("2d");
-            modelCtx.imageSmoothingEnabled = true;
-            modelCtx.imageSmoothingQuality = "high";
-            modelCtx.drawImage(sourceBitmap, 0, 0, modelWidth, modelHeight);
-            const modelInput = await new Promise((resolve, reject) => modelCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Could not prepare image.")), "image/png"));
-
-            removeStatus.textContent = "Removing background…";
-            const result = await remover([modelInput]);
-            const outputImage = Array.isArray(result) ? result[0] : result;
-            if (!outputImage || typeof outputImage.toCanvas !== "function") {
-                throw new Error("The transparent result could not be created.");
-            }
-
-            /* HIGH-QUALITY COMPOSITE: take only the model's alpha matte and
-               apply it to the ORIGINAL full-resolution pixels, instead of
-               upscaling the model's smaller RGBA picture (which blurred
-               detail and bled background colour into the edges). */
-            removeStatus.textContent = "Refining edges at full resolution…";
-            const matteCanvas = document.createElement("canvas");
-            matteCanvas.width = width;
-            matteCanvas.height = height;
-            const matteCtx = matteCanvas.getContext("2d", { willReadFrequently: true });
-            matteCtx.imageSmoothingEnabled = true;
-            matteCtx.imageSmoothingQuality = "high";
-            matteCtx.drawImage(outputImage.toCanvas(), 0, 0, width, height);
-
-            const outputCanvas = document.createElement("canvas");
-            outputCanvas.width = width;
-            outputCanvas.height = height;
-            const outputContext = outputCanvas.getContext("2d", { willReadFrequently: true });
-            if (!outputContext) throw new Error("Canvas is unavailable in this browser.");
-            outputContext.imageSmoothingEnabled = true;
-            outputContext.imageSmoothingQuality = "high";
-            outputContext.drawImage(sourceBitmap, 0, 0, width, height);
-            sourceBitmap.close?.();
-
-            /* Edge cleanup on the matte: push faint background haze to fully
-               transparent and near-solid subject pixels to fully opaque,
-               keeping a smooth ramp in between for hair/fur detail. */
-            const matte = matteCtx.getImageData(0, 0, width, height);
-            const pixels = outputContext.getImageData(0, 0, width, height);
-            const md = matte.data, pd = pixels.data;
-            for (let i = 0; i < md.length; i += 4) {
-                let a = md[i + 3];
-                if (a < 14) a = 0;
-                else if (a > 242) a = 255;
-                else a = Math.round(((a - 14) / 228) * 255);
-                pd[i + 3] = a;
-                if (a === 0) { pd[i] = 0; pd[i + 1] = 0; pd[i + 2] = 0; }
-            }
-            outputContext.putImageData(pixels, 0, 0);
-
-            removeBlob = await new Promise((resolve, reject) => {
-                outputCanvas.toBlob(blob => {
-                    if (blob) resolve(blob);
-                    else reject(new Error("Transparent PNG export failed."));
-                }, "image/png");
-            });
-
-            if (!(removeBlob instanceof Blob) || removeBlob.size <= 0) {
-                throw new Error("The transparent PNG could not be generated.");
-            }
-
-            /* PREVIEW RESULT */
-
-            const previewReader =
-                new FileReader();
-
-
-            previewReader.onload = () => {
-                removeResultPreview.src = previewReader.result;
-                removeResultPreview.style.display = "block";
-            };
-
-
-            previewReader.readAsDataURL(
-                removeBlob
-            );
-
-
-            downloadRemove.disabled =
-                false;
-
-            /* Before/after compare slider */
-            try {
-                const compare = document.getElementById("removeCompare");
-                const beforeImg = document.getElementById("compareBefore");
-                const afterImg = document.getElementById("compareAfter");
-                const range = document.getElementById("compareRange");
-                const wrapEl = document.getElementById("compareBeforeWrap");
-                const line = document.getElementById("compareLine");
-                const setSplit = () => {
-                    const v = Number(range.value);
-                    wrapEl.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
-                    line.style.left = "calc(" + v + "% - 1px)";
-                };
-                beforeImg.src = removePreview.src;
-                afterImg.src = URL.createObjectURL(removeBlob);
-                compare.style.display = "block";
-                range.oninput = setSplit;
-                setSplit();
-            } catch (e) { console.warn("Compare preview unavailable:", e); }
-
-            removeStatus.textContent =
-                "Background removed successfully — " + width + "×" + height + " transparent PNG ready. Slide to compare before/after.";
-
-        }
-
-        catch(error) {
-
-            console.error(
-                "Background remover error:",
-                error
-            );
-
-
-            removeBlob = null;
-
-            downloadRemove.disabled =
-                true;
-
-
-            removeStatus.textContent =
-                "Background removal failed. Please try again.";
-
-        }
-
-        finally {
-
-            removeLoader.style.display =
-                "none";
-
-            removeBtn.disabled =
-                false;
-
-        }
-
-    }
-);
-
-
-/* DOWNLOAD PNG */
-
-downloadRemove.addEventListener(
-    "click",
-    () => {
-
-        if (!(removeBlob instanceof Blob)) {
-
-            removeStatus.textContent =
-                "PNG file is not ready.";
-
-            return;
-
-        }
-
-
-        downloadBlob(
-            removeBlob,
-            "ai-unity-hub-background-removed.png",
-            removeStatus
-        );
-
-    }
-);
-
-
-/* RESET */
-
-resetRemove.addEventListener(
-    "click",
-    () => {
-
-        removeInput.value = "";
-
-        removePreview.src = "";
-        removePreview.style.display = "none";
-        removeResultPreview.src = "";
-        removeResultPreview.style.display = "none";
-
-        removeBtn.disabled =
-            true;
-
-        downloadRemove.disabled =
-            true;
-
-        removeStatus.textContent =
-            "";
-
-        removeBlob =
-            null;
-
-    }
-);
-
-
-/* =====================================================
-   RESIZE IMAGE
-===================================================== */
-
-let resizeFile = null;
-
-let resizeBlob = null;
-
-
-const resizeInput =
-    document.getElementById(
-        "resizeInput"
-    );
-
-const resizePreview =
-    document.getElementById(
-        "resizePreview"
-    );
-
-const resizeWidth =
-    document.getElementById(
-        "resizeWidth"
-    );
-
-const resizeHeight =
-    document.getElementById(
-        "resizeHeight"
-    );
-
-const resizeBtn =
-    document.getElementById(
-        "resizeBtn"
-    );
-
-const downloadResize =
-    document.getElementById(
-        "downloadResize"
-    );
-
-const resetResize =
-    document.getElementById(
-        "resetResize"
-    );
-
-const resizeStatus =
-    document.getElementById(
-        "resizeStatus"
-    );
-
-const resizeCanvas =
-    document.getElementById(
-        "resizeCanvas"
-    );
-
-const keepRatio =
-    document.getElementById(
-        "keepRatio"
-    );
-
-
-resizeInput.addEventListener(
-    "change",
-    () => {
-
-        const file =
-            resizeInput.files?.[0];
-
-
-        if (!file) return;
-
-
-        resizeFile =
-            file;
-
-        resizeBlob =
-            null;
-
-
-        const reader =
-            new FileReader();
-
-
-        reader.onload = () => {
-
-            resizePreview.src =
-                reader.result;
-
-            resizePreview.style.display =
-                "block";
-
-
-            const img =
-                new Image();
-
-
-            img.onload = () => {
-
-                resizeWidth.value =
-                    img.naturalWidth;
-
-                resizeHeight.value =
-                    img.naturalHeight;
-
-            };
-
-
-            img.src =
-                reader.result;
-
-        };
-
-
-        reader.readAsDataURL(file);
-
-
-        resizeBtn.disabled =
-            false;
-
-        downloadResize.disabled =
-            true;
-
-
-        resizeStatus.textContent =
-            "Image ready.";
-
-    }
-);
-
-
-/* KEEP RATIO */
-
-resizeWidth.addEventListener(
-    "input",
-    () => {
-
-        if (
-            !keepRatio.checked ||
-            !resizeFile
-        ) return;
-
-
-        const img =
-            new Image();
-
-
-        img.onload = () => {
-
-            const ratio =
-                img.naturalHeight /
-                img.naturalWidth;
-
-
-            resizeHeight.value =
-                Math.round(
-                    Number(
-                        resizeWidth.value
-                    ) * ratio
-                );
-
-        };
-
-
-        img.src =
-            resizePreview.src;
-
-    }
-);
-
-
-resizeHeight.addEventListener(
-    "input",
-    () => {
-
-        if (
-            !keepRatio.checked ||
-            !resizeFile
-        ) return;
-
-
-        const img =
-            new Image();
-
-
-        img.onload = () => {
-
-            const ratio =
-                img.naturalWidth /
-                img.naturalHeight;
-
-
-            resizeWidth.value =
-                Math.round(
-                    Number(
-                        resizeHeight.value
-                    ) * ratio
-                );
-
-        };
-
-
-        img.src =
-            resizePreview.src;
-
-    }
-);
-
-
-/* RESIZE */
-
-resizeBtn.addEventListener(
-    "click",
-    () => {
-
-        if (!resizeFile) return;
-
-
-        const img =
-            new Image();
-
-
-        img.onload = () => {
-
-            const width =
-                Number(
-                    resizeWidth.value
-                );
-
-            const height =
-                Number(
-                    resizeHeight.value
-                );
-
-
-            if (
-                !width ||
-                !height ||
-                width < 1 ||
-                height < 1
-            ) {
-
-                resizeStatus.textContent =
-                    "Enter a valid width and height.";
-
-                return;
-
-            }
-
-
-            resizeCanvas.width =
-                width;
-
-            resizeCanvas.height =
-                height;
-
-
-            const ctx =
-                resizeCanvas.getContext(
-                    "2d"
-                );
-
-
-            ctx.clearRect(
-                0,
-                0,
-                width,
-                height
-            );
-
-
-            ctx.drawImage(
-                img,
-                0,
-                0,
-                width,
-                height
-            );
-
-
-            const type =
-                resizeFile.type === "image/png"
-                    ? "image/png"
-                    : resizeFile.type === "image/webp"
-                        ? "image/webp"
-                        : "image/jpeg";
-
-
-            resizeCanvas.toBlob(
-                blob => {
-
-                    if (!blob) {
-
-                        resizeStatus.textContent =
-                            "Resize failed.";
-
-                        return;
-
-                    }
-
-
-                    resizeBlob =
-                        blob;
-
-
-                    downloadResize.disabled =
-                        false;
-
-
-                    resizeStatus.textContent =
-                        "Image resized successfully.";
-
-                },
-                type,
-                0.95
-            );
-
-        };
-
-
-        img.src =
-            resizePreview.src;
-
-    }
-);
-
-
-/* DOWNLOAD RESIZE */
-
-downloadResize.addEventListener(
-    "click",
-    () => {
-
-        if (!resizeBlob) return;
-
-
-        const ext =
-            resizeFile.type === "image/png"
-                ? "png"
-                : resizeFile.type === "image/webp"
-                    ? "webp"
-                    : "jpg";
-
-
-        downloadBlob(
-            resizeBlob,
-            "ai-unity-hub-resized." + ext,
-            resizeStatus
-        );
-
-    }
-);
-
-
-/* RESET RESIZE */
-
-resetResize.addEventListener(
-    "click",
-    () => {
-
-        resizeInput.value = "";
-
-        resizePreview.src = "";
-
-        resizePreview.style.display =
-            "none";
-
-        resizeWidth.value =
-            "";
-
-        resizeHeight.value =
-            "";
-
-        resizeBtn.disabled =
-            true;
-
-        downloadResize.disabled =
-            true;
-
-        resizeStatus.textContent =
-            "";
-
-        resizeFile =
-            null;
-
-        resizeBlob =
-            null;
-
-    }
-);
-
-
-/* =====================================================
-   COMPRESS IMAGE
-===================================================== */
-
-let compressFile = null;
-
-let compressBlob = null;
-
-
-const compressInput =
-    document.getElementById(
-        "compressInput"
-    );
-
-const compressPreview =
-    document.getElementById(
-        "compressPreview"
-    );
-
-const originalSize =
-    document.getElementById(
-        "originalSize"
-    );
-
-const compressedSize =
-    document.getElementById(
-        "compressedSize"
-    );
-
-const savedSize =
-    document.getElementById(
-        "savedSize"
-    );
-
-const quality =
-    document.getElementById(
-        "quality"
-    );
-
-const qualityValue =
-    document.getElementById(
-        "qualityValue"
-    );
-
-const compressBtn =
-    document.getElementById(
-        "compressBtn"
-    );
-
-const downloadCompress =
-    document.getElementById(
-        "downloadCompress"
-    );
-
-const resetCompress =
-    document.getElementById(
-        "resetCompress"
-    );
-
-const compressStatus =
-    document.getElementById(
-        "compressStatus"
-    );
-
-const compressCanvas =
-    document.getElementById(
-        "compressCanvas"
-    );
-
-
-/* QUALITY */
-
-quality.addEventListener(
-    "input",
-    () => {
-
-        qualityValue.textContent =
-            quality.value + "%";
-
-    }
-);
-
-
-/* SELECT IMAGE */
-
-compressInput.addEventListener(
-    "change",
-    () => {
-
-        const file =
-            compressInput.files?.[0];
-
-
-        if (!file) return;
-
-
-        compressFile =
-            file;
-
-        compressBlob =
-            null;
-
-
-        const reader =
-            new FileReader();
-
-
-        reader.onload = () => {
-
-            compressPreview.src =
-                reader.result;
-
-            compressPreview.style.display =
-                "block";
-
-        };
-
-
-        reader.readAsDataURL(file);
-
-
-        originalSize.textContent =
-            formatBytes(file.size);
-
-        compressedSize.textContent =
-            "—";
-
-        savedSize.textContent =
-            "—";
-
-
-        compressBtn.disabled =
-            false;
-
-        downloadCompress.disabled =
-            true;
-
-
-        compressStatus.textContent =
-            "Image ready.";
-
-    }
-);
-
-
-/* COMPRESS */
-
-compressBtn.addEventListener(
-    "click",
-    () => {
-
-        if (!compressFile) return;
-
-
-        const img =
-            new Image();
-
-
-        img.onload = () => {
-
-            compressCanvas.width =
-                img.naturalWidth;
-
-            compressCanvas.height =
-                img.naturalHeight;
-
-
-            const ctx =
-                compressCanvas.getContext(
-                    "2d"
-                );
-
-
-            ctx.clearRect(
-                0,
-                0,
-                compressCanvas.width,
-                compressCanvas.height
-            );
-
-
-            ctx.drawImage(
-                img,
-                0,
-                0
-            );
-
-
-            let type =
-                compressFile.type;
-
-
-            if (
-                type !== "image/jpeg" &&
-                type !== "image/webp"
-            ) {
-
-                type =
-                    "image/jpeg";
-
-            }
-
-
-            const q =
-                Number(
-                    quality.value
-                ) / 100;
-
-
-            compressCanvas.toBlob(
-                blob => {
-
-                    if (!blob) {
-
-                        compressStatus.textContent =
-                            "Compression failed.";
-
-                        return;
-
-                    }
-
-
-                    compressBlob =
-                        blob;
-
-
-                    compressedSize.textContent =
-                        formatBytes(
-                            blob.size
-                        );
-
-
-                    if (
-                        blob.size <
-                        compressFile.size
-                    ) {
-
-                        const saved =
-                            (
-                                (
-                                    1 -
-                                    blob.size /
-                                    compressFile.size
-                                ) * 100
-                            ).toFixed(1);
-
-
-                        savedSize.textContent =
-                            saved + "%";
-
-                    }
-
-                    else {
-
-                        savedSize.textContent =
-                            "0%";
-
-                    }
-
-
-                    compressStatus.textContent =
-                        "Compression completed.";
-
-
-                    downloadCompress.disabled =
-                        false;
-
-                },
-                type,
-                q
-            );
-
-        };
-
-
-        img.src =
-            compressPreview.src;
-
-    }
-);
-
-
-/* DOWNLOAD COMPRESSED */
-
-downloadCompress.addEventListener(
-    "click",
-    () => {
-
-        if (!compressBlob) return;
-
-
-        const ext =
-            compressBlob.type === "image/webp"
-                ? "webp"
-                : "jpg";
-
-
-        downloadBlob(
-            compressBlob,
-            "ai-unity-hub-compressed." + ext,
-            compressStatus
-        );
-
-    }
-);
-
-
-/* RESET COMPRESS */
-
-resetCompress.addEventListener(
-    "click",
-    () => {
-
-        compressInput.value = "";
-
-        compressPreview.src = "";
-
-        compressPreview.style.display =
-            "none";
-
-
-        originalSize.textContent =
-            "—";
-
-        compressedSize.textContent =
-            "—";
-
-        savedSize.textContent =
-            "—";
-
-
-        compressBtn.disabled =
-            true;
-
-        downloadCompress.disabled =
-            true;
-
-
-        compressStatus.textContent =
-            "";
-
-
-        compressFile =
-            null;
-
-        compressBlob =
-            null;
-
-    }
-);
-
-
-/* =====================================================
-   CONVERT IMAGE
-===================================================== */
-
-let convertFile = null;
-
-let convertBlob = null;
-
-
-const convertInput =
-    document.getElementById(
-        "convertInput"
-    );
-
-const convertPreview =
-    document.getElementById(
-        "convertPreview"
-    );
-
-const convertFormat =
-    document.getElementById(
-        "convertFormat"
-    );
-
-const convertQuality =
-    document.getElementById(
-        "convertQuality"
-    );
-
-const convertQualityValue =
-    document.getElementById(
-        "convertQualityValue"
-    );
-
-const convertBtn =
-    document.getElementById(
-        "convertBtn"
-    );
-
-const downloadConvert =
-    document.getElementById(
-        "downloadConvert"
-    );
-
-const resetConvert =
-    document.getElementById(
-        "resetConvert"
-    );
-
-const convertStatus =
-    document.getElementById(
-        "convertStatus"
-    );
-
-const convertCanvas =
-    document.getElementById(
-        "convertCanvas"
-    );
-
-
-/* QUALITY */
-
-convertQuality.addEventListener(
-    "input",
-    () => {
-
-        convertQualityValue.textContent =
-            convertQuality.value + "%";
-
-    }
-);
-
-
-/* SELECT IMAGE */
-
-convertInput.addEventListener(
-    "change",
-    () => {
-
-        const file =
-            convertInput.files?.[0];
-
-
-        if (!file) return;
-
-
-        convertFile =
-            file;
-
-        convertBlob =
-            null;
-
-
-        const reader =
-            new FileReader();
-
-
-        reader.onload = () => {
-
-            convertPreview.src =
-                reader.result;
-
-            convertPreview.style.display =
-                "block";
-
-        };
-
-
-        reader.readAsDataURL(file);
-
-
-        convertBtn.disabled =
-            false;
-
-        downloadConvert.disabled =
-            true;
-
-
-        convertStatus.textContent =
-            "Image ready.";
-
-    }
-);
-
-
-/* CONVERT */
-
-convertBtn.addEventListener(
-    "click",
-    () => {
-
-        if (!convertFile) return;
-
-
-        const img =
-            new Image();
-
-
-        img.onload = () => {
-
-            convertCanvas.width =
-                img.naturalWidth;
-
-            convertCanvas.height =
-                img.naturalHeight;
-
-
-            const ctx =
-                convertCanvas.getContext(
-                    "2d"
-                );
-
-
-            const target =
-                convertFormat.value;
-
-
-            ctx.clearRect(
-                0,
-                0,
-                convertCanvas.width,
-                convertCanvas.height
-            );
-
-
-            /* WHITE BACKGROUND FOR JPG */
-
-            if (
-                target === "image/jpeg"
-            ) {
-
-                ctx.fillStyle =
-                    "#ffffff";
-
-
-                ctx.fillRect(
-                    0,
-                    0,
-                    convertCanvas.width,
-                    convertCanvas.height
-                );
-
-            }
-
-
-            ctx.drawImage(
-                img,
-                0,
-                0
-            );
-
-
-            const q =
-                Number(
-                    convertQuality.value
-                ) / 100;
-
-
-            convertCanvas.toBlob(
-                blob => {
-
-                    if (!blob) {
-
-                        convertStatus.textContent =
-                            "Conversion failed.";
-
-                        return;
-
-                    }
-
-
-                    convertBlob =
-                        blob;
-
-
-                    downloadConvert.disabled =
-                        false;
-
-
-                    convertStatus.textContent =
-                        "Image converted successfully.";
-
-                },
-                target,
-                q
-            );
-
-        };
-
-
-        img.src =
-            convertPreview.src;
-
-    }
-);
-
-
-/* DOWNLOAD CONVERTED */
-
-downloadConvert.addEventListener(
-    "click",
-    () => {
-
-        if (!convertBlob) return;
-
-
-        let ext =
-            "jpg";
-
-
-        if (
-            convertBlob.type ===
-            "image/png"
-        ) {
-
-            ext =
-                "png";
-
-        }
-
-
-        if (
-            convertBlob.type ===
-            "image/webp"
-        ) {
-
-            ext =
-                "webp";
-
-        }
-
-
-        downloadBlob(
-            convertBlob,
-            "ai-unity-hub-converted." + ext,
-            convertStatus
-        );
-
-    }
-);
-
-
-/* RESET CONVERT */
-
-resetConvert.addEventListener(
-    "click",
-    () => {
-
-        convertInput.value = "";
-
-        convertPreview.src = "";
-
-        convertPreview.style.display =
-            "none";
-
-
-        convertBtn.disabled =
-            true;
-
-        downloadConvert.disabled =
-            true;
-
-
-        convertStatus.textContent =
-            "";
-
-
-        convertFile =
-            null;
-
-        convertBlob =
-            null;
-
-    }
-);
-
-
-/* =====================================================
-   FORMAT BYTES
-===================================================== */
-
-function formatBytes(bytes) {
-
-    if (bytes === 0) {
-        return "0 Bytes";
-    }
-
-
-    const units = [
-        "Bytes",
-        "KB",
-        "MB",
-        "GB"
-    ];
-
-
-    const i =
-        Math.floor(
-            Math.log(bytes) /
-            Math.log(1024)
-        );
-
-
-    return (
-        parseFloat(
-            (
-                bytes /
-                Math.pow(
-                    1024,
-                    i
-                )
-            ).toFixed(2)
-        )
-        + " "
-        + units[i]
-    );
-
+  };
 }
 
+/* Engine definitions. run(modelBlob) resolves to a canvas holding the
+   RGBA cut-out at model resolution; we only use its alpha as the matte. */
+const ENGINE_DEFS = {
+  modnet: {
+    label: "Fast AI model (~7 MB)",
+    async load(lib) {
+      const seg = await lib.pipeline("background-removal", "Xenova/modnet",
+        { dtype: "q8", device: "wasm", progress_callback: dlProgress("fast AI model") });
+      return { seg, async run(blob) {
+        const out = await seg([blob]);
+        const o = Array.isArray(out) ? out[0] : out;
+        if (!o || typeof o.toCanvas !== "function") throw new Error("Empty result from fast model.");
+        return o.toCanvas();
+      }, async dispose() { try { await seg.dispose(); } catch (e) {} } };
+    }
+  },
+  biref: {
+    label: "Best-quality AI model (~94 MB)",
+    async load(lib) {
+      const model = await lib.AutoModel.from_pretrained("studioludens/birefnet-lite-512",
+        { dtype: "fp16", device: "wasm", progress_callback: dlProgress("best-quality AI model") });
+      const processor = await lib.AutoProcessor.from_pretrained("studioludens/birefnet-lite-512");
+      return { model, async run(blob) {
+        const image = await lib.RawImage.fromBlob(blob);
+        const { pixel_values } = await processor(image);
+        const out = await model({ input_image: pixel_values });
+        const logits = out.output_image || out.logits || Object.values(out)[0];
+        if (!logits || !logits.data) throw new Error("Empty result from best-quality model.");
+        const dims = logits.dims; // [1,1,512,512]
+        const h = dims[dims.length - 2], w = dims[dims.length - 1];
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        const data = ctx.createImageData(w, h);
+        const src = logits.data;
+        for (let i = 0, j = 0; i < w * h; i++, j += 4) {
+          const v = src[i];
+          const a = v > 20 ? 255 : v < -20 ? 0 : Math.round(255 / (1 + Math.exp(-v)));
+          data.data[j] = 255; data.data[j + 1] = 255; data.data[j + 2] = 255; data.data[j + 3] = a;
+        }
+        ctx.putImageData(data, 0, 0);
+        return c;
+      }, async dispose() { try { await model.dispose(); } catch (e) {} } };
+    }
+  },
+  ben2: {
+    label: "Studio AI model (~219 MB)",
+    async load(lib) {
+      const seg = await lib.pipeline("background-removal", "onnx-community/BEN2-ONNX",
+        { device: "webgpu", dtype: "fp16", progress_callback: dlProgress("studio AI model") });
+      return { seg, async run(blob) {
+        const out = await seg([blob]);
+        const o = Array.isArray(out) ? out[0] : out;
+        if (!o || typeof o.toCanvas !== "function") throw new Error("Empty result from studio model.");
+        return o.toCanvas();
+      }, async dispose() { try { await seg.dispose(); } catch (e) {} } };
+    }
+  }
+};
+
+async function hasWebGPUF16() {
+  try {
+    if (IS_MOBILE || !navigator.gpu) return false;
+    const adapter = await navigator.gpu.requestAdapter();
+    return !!(adapter && adapter.features && adapter.features.has("shader-f16"));
+  } catch (e) { return false; }
+}
+async function engineChain(mode) {
+  if (safeMode || mode === "fast") return ["modnet", "biref"];
+  if (mode === "best") {
+    if (!IS_MOBILE && await hasWebGPUF16()) return ["ben2", "biref", "modnet"];
+    return IS_MOBILE ? ["biref", "modnet"] : ["biref", "modnet"];
+  }
+  // smart
+  if (IS_MOBILE) return ["modnet", "biref"];
+  if (await hasWebGPUF16()) return ["ben2", "biref", "modnet"];
+  return ["biref", "modnet"];
+}
+async function getEngine(key) {
+  if (engines[key]) return engines[key];
+  const lib = await loadLib();
+  progress(8, "Loading " + ENGINE_DEFS[key].label + "…");
+  engines[key] = await ENGINE_DEFS[key].load(lib);
+  return engines[key];
+}
+async function dropEngine(key) {
+  if (engines[key]) { const e = engines[key]; delete engines[key]; try { await e.dispose(); } catch (err) {} }
+}
+
+wireDrop("removeDrop", removeInput, async file => {
+  if (busy) return;
+  removeFile = file; removeBlob = null;
+  downloadRemove.disabled = true;
+  $("removeCompare").style.display = "none";
+  hidePreview(removeResultPreview, $("removeResultEmpty"));
+  if (removeResultUrl) { URL.revokeObjectURL(removeResultUrl); removeResultUrl = null; }
+  $("removeDrop").classList.add("has-file");
+  $("removeDropTitle").textContent = file.name || "Photo selected";
+  try {
+    const { url, width, height } = await loadImage(file);
+    if (removeSrcUrl) URL.revokeObjectURL(removeSrcUrl);
+    removeSrcUrl = url;
+    showPreview(removePreview, $("removeEmpty"), url);
+    removeBtn.disabled = false;
+    setStatus(removeStatus, "Photo ready (" + width + "×" + height + "). Tap Remove Background.");
+  } catch (e) {
+    removeBtn.disabled = true;
+    setStatus(removeStatus, e.message, "err");
+  }
+});
+
+removeBtn.addEventListener("click", async () => {
+  if (busy || !removeFile) { if (!removeFile) setStatus(removeStatus, "Please choose a photo first.", "err"); return; }
+  busy = true;
+  removeBtn.disabled = true; downloadRemove.disabled = true;
+  setStatus(removeStatus, "");
+  const mode = $("removeQuality").value || "smart";
+  let source = null;
+  try {
+    try { localStorage.setItem(CRASH_KEY, String(Date.now())); } catch (e) {}
+    progress(5, "Preparing your photo…");
+    source = await loadImage(removeFile);
+    const maxSide = IS_MOBILE ? 2048 : (mode === "fast" ? 2048 : 3072);
+    const out = fitSize(source.width, source.height, maxSide, IS_MOBILE ? 4200000 : 9500000);
+
+    // Model input: capped PNG (512 for phone engines, 1024 for BEN2 desktop).
+    const chain = await engineChain(mode);
+    let matteCanvas = null, usedKey = null, lastError = null;
+    for (const key of chain) {
+      try {
+        const engine = await getEngine(key);
+        const modelSide = key === "ben2" ? 1024 : 512;
+        const ms = fitSize(source.width, source.height, modelSide, modelSide * modelSide);
+        const mc = document.createElement("canvas"); mc.width = ms.w; mc.height = ms.h;
+        const mctx = mc.getContext("2d");
+        mctx.imageSmoothingEnabled = true; mctx.imageSmoothingQuality = "high";
+        mctx.drawImage(source.img, 0, 0, ms.w, ms.h);
+        const modelBlob = await canvasBlob(mc, "image/png");
+        releaseCanvas(mc);
+        progress(62, "Removing background… " + (IS_MOBILE && key === "biref" ? "Best mode on a phone can take a minute — keep this page open." : "keep this page open."));
+        // Yield so the progress UI paints before heavy inference.
+        await new Promise(r => setTimeout(r, 60));
+        matteCanvas = await engine.run(modelBlob);
+        usedKey = key;
+        break;
+      } catch (err) {
+        console.warn("Engine " + key + " failed, trying next:", err);
+        lastError = err;
+        await dropEngine(key);
+        progress(30, "That engine could not run here — switching to a safer one…");
+      }
+    }
+    if (!matteCanvas) throw lastError || new Error("Background removal could not run on this device.");
+
+    progress(84, "Refining edges…");
+    await new Promise(r => setTimeout(r, 30));
+    // Memory-safe composite: one output canvas, destination-in matte.
+    // No getImageData pixel loops, no extra full-size canvases.
+    const oc = document.createElement("canvas"); oc.width = out.w; oc.height = out.h;
+    const octx = oc.getContext("2d");
+    if (!octx) throw new Error("Canvas is unavailable in this browser.");
+    octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = "high";
+    octx.drawImage(source.img, 0, 0, out.w, out.h);
+    octx.globalCompositeOperation = "destination-in";
+    octx.drawImage(matteCanvas, 0, 0, out.w, out.h);
+    releaseCanvas(matteCanvas);
+    progress(93, "Creating transparent PNG…");
+    removeBlob = await canvasBlob(oc, "image/png");
+    releaseCanvas(oc);
+    if (!(removeBlob instanceof Blob) || removeBlob.size <= 0) throw new Error("The transparent PNG could not be created.");
+
+    if (removeResultUrl) URL.revokeObjectURL(removeResultUrl);
+    removeResultUrl = URL.createObjectURL(removeBlob);
+    showPreview(removeResultPreview, $("removeResultEmpty"), removeResultUrl);
+    downloadRemove.disabled = false;
+
+    // Before/after compare (aspect-ratio box so it can never collapse/cover).
+    try {
+      const compare = $("removeCompare");
+      compare.style.aspectRatio = out.w + " / " + out.h;
+      $("compareBefore").src = removeSrcUrl;
+      $("compareAfter").src = removeResultUrl;
+      const range = $("compareRange"), wrap = $("compareBeforeWrap"), line = $("compareLine");
+      const setSplit = () => {
+        const v = Number(range.value);
+        wrap.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+        line.style.left = "calc(" + v + "% - 1px)";
+      };
+      range.oninput = setSplit; range.value = 50; setSplit();
+      compare.style.display = "block";
+    } catch (e) { console.warn("Compare preview unavailable:", e); }
+
+    progress(100, "Done");
+    setStatus(removeStatus, "Background removed — " + out.w + "×" + out.h + " transparent PNG ready. Slide to compare, then Download PNG.", "ok");
+    try { localStorage.removeItem(CRASH_KEY); } catch (e) {}
+    safeMode = false;
+  } catch (err) {
+    console.error("Background remover error:", err);
+    removeBlob = null; downloadRemove.disabled = true;
+    try { localStorage.removeItem(CRASH_KEY); } catch (e) {}
+    setStatus(removeStatus, "Background removal failed: " + (err && err.message ? err.message : "unknown error") +
+      " Your photo is still here — tap Remove Background to retry, or switch Mode to Fast & light.", "err");
+  } finally {
+    if (source && source.url && source.url !== removeSrcUrl) URL.revokeObjectURL(source.url);
+    progressDone();
+    busy = false;
+    removeBtn.disabled = !removeFile;
+  }
+});
+
+downloadRemove.addEventListener("click", () => downloadBlob(removeBlob, "ai-unity-hub-background-removed.png", removeStatus));
+resetRemove.addEventListener("click", () => {
+  if (busy) return;
+  removeFile = null; removeBlob = null; removeInput.value = "";
+  hidePreview(removePreview, $("removeEmpty"));
+  hidePreview(removeResultPreview, $("removeResultEmpty"));
+  $("removeCompare").style.display = "none";
+  $("removeDrop").classList.remove("has-file");
+  $("removeDropTitle").textContent = "Tap to choose a photo";
+  if (removeSrcUrl) { URL.revokeObjectURL(removeSrcUrl); removeSrcUrl = null; }
+  if (removeResultUrl) { URL.revokeObjectURL(removeResultUrl); removeResultUrl = null; }
+  removeBtn.disabled = true; downloadRemove.disabled = true;
+  setStatus(removeStatus, "");
+});
+
+/* =====================================================
+   RESIZE / COMPRESS / CONVERT — shared safe pipeline
+===================================================== */
+function makeTool(cfg) {
+  const input = $(cfg.input), preview = $(cfg.preview), empty = $(cfg.empty),
+    btn = $(cfg.btn), dl = $(cfg.dl), reset = $(cfg.reset), status = $(cfg.status),
+    canvas = $(cfg.canvas), dropTitle = $(cfg.dropTitle);
+  let file = null, blob = null, srcUrl = null, dims = null;
+  wireDrop(cfg.drop, input, async f => {
+    file = f; blob = null; dl.disabled = true;
+    $(cfg.drop).classList.add("has-file");
+    dropTitle.textContent = f.name || "Photo selected";
+    try {
+      const loaded = await loadImage(f);
+      if (srcUrl) URL.revokeObjectURL(srcUrl);
+      srcUrl = loaded.url; dims = { w: loaded.width, h: loaded.height };
+      showPreview(preview, empty, srcUrl);
+      btn.disabled = false;
+      setStatus(status, "Photo ready (" + dims.w + "×" + dims.h + ").");
+      if (cfg.onLoad) cfg.onLoad(dims, f);
+    } catch (e) { btn.disabled = true; setStatus(status, e.message, "err"); }
+  });
+  btn.addEventListener("click", async () => {
+    if (!file || !dims) return;
+    btn.disabled = true;
+    try {
+      const plan = cfg.plan(dims, file);
+      if (plan.error) { setStatus(status, plan.error, "err"); return; }
+      const { img, url } = await loadImage(file);
+      canvas.width = plan.w; canvas.height = plan.h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas is unavailable in this browser.");
+      if (plan.type === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, plan.w, plan.h); }
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, plan.w, plan.h);
+      URL.revokeObjectURL(url);
+      blob = await canvasBlob(canvas, plan.type, plan.quality);
+      releaseCanvas(canvas);
+      dl.disabled = false;
+      setStatus(status, cfg.doneMsg(plan, blob), "ok");
+      if (cfg.onDone) cfg.onDone(plan, blob, file);
+    } catch (e) {
+      console.error(cfg.name + " error:", e);
+      setStatus(status, cfg.name + " failed: " + e.message + " Try again or a smaller photo.", "err");
+    } finally { btn.disabled = !file; }
+  });
+  dl.addEventListener("click", () => {
+    if (!blob) { setStatus(status, "File is not ready yet.", "err"); return; }
+    const ext = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
+    downloadBlob(blob, "ai-unity-hub-" + cfg.slug + "." + ext, status);
+  });
+  reset.addEventListener("click", () => {
+    file = null; blob = null; dims = null; input.value = "";
+    hidePreview(preview, empty);
+    $(cfg.drop).classList.remove("has-file");
+    dropTitle.textContent = "Tap to choose a photo";
+    if (srcUrl) { URL.revokeObjectURL(srcUrl); srcUrl = null; }
+    btn.disabled = true; dl.disabled = true;
+    setStatus(status, "");
+    if (cfg.onReset) cfg.onReset();
+  });
+  return { get dims() { return dims; } };
+}
+
+const resizeTool = makeTool({
+  name: "Resize", slug: "resized", drop: "resizeDrop", dropTitle: "resizeDropTitle",
+  input: "resizeInput", preview: "resizePreview", empty: "resizeEmpty",
+  btn: "resizeBtn", dl: "downloadResize", reset: "resetResize", status: "resizeStatus", canvas: "resizeCanvas",
+  onLoad(d) { $("resizeWidth").value = d.w; $("resizeHeight").value = d.h; },
+  onReset() { $("resizeWidth").value = ""; $("resizeHeight").value = ""; },
+  plan(d, f) {
+    const w = Math.round(Number($("resizeWidth").value)), h = Math.round(Number($("resizeHeight").value));
+    if (!w || !h || w < 1 || h < 1) return { error: "Enter a valid width and height." };
+    if (w > 8192 || h > 8192 || w * h > 40000000) return { error: "That size is too large for a phone browser. Keep it under 8192px and 40 megapixels." };
+    return { w, h, type: f.type === "image/png" ? "image/png" : f.type === "image/webp" ? "image/webp" : "image/jpeg", quality: 0.95 };
+  },
+  doneMsg(p) { return "Resized to " + p.w + "×" + p.h + ". Tap Download."; }
+});
+$("resizeWidth").addEventListener("input", () => {
+  const d = resizeTool.dims;
+  if (!$("keepRatio").checked || !d) return;
+  const w = Number($("resizeWidth").value);
+  if (w > 0) $("resizeHeight").value = Math.max(1, Math.round(w * d.h / d.w));
+});
+$("resizeHeight").addEventListener("input", () => {
+  const d = resizeTool.dims;
+  if (!$("keepRatio").checked || !d) return;
+  const h = Number($("resizeHeight").value);
+  if (h > 0) $("resizeWidth").value = Math.max(1, Math.round(h * d.w / d.h));
+});
+
+$("quality").addEventListener("input", () => { $("qualityValue").textContent = $("quality").value + "%"; });
+makeTool({
+  name: "Compression", slug: "compressed", drop: "compressDrop", dropTitle: "compressDropTitle",
+  input: "compressInput", preview: "compressPreview", empty: "compressEmpty",
+  btn: "compressBtn", dl: "downloadCompress", reset: "resetCompress", status: "compressStatus", canvas: "compressCanvas",
+  onLoad(d, f) { $("originalSize").textContent = formatBytes(f.size); $("compressedSize").textContent = "—"; $("savedSize").textContent = "—"; },
+  onReset() { $("originalSize").textContent = "—"; $("compressedSize").textContent = "—"; $("savedSize").textContent = "—"; },
+  plan(d, f) {
+    const s = fitSize(d.w, d.h, IS_MOBILE ? 4096 : 6144, IS_MOBILE ? 16777216 : 37748736);
+    return { w: s.w, h: s.h, type: f.type === "image/webp" ? "image/webp" : "image/jpeg", quality: Number($("quality").value) / 100 };
+  },
+  doneMsg() { return "Compression completed. Tap Download."; },
+  onDone(p, blob, f) {
+    $("compressedSize").textContent = formatBytes(blob.size);
+    $("savedSize").textContent = blob.size < f.size ? ((1 - blob.size / f.size) * 100).toFixed(1) + "%" : "0%";
+  }
+});
+
+$("convertQuality").addEventListener("input", () => { $("convertQualityValue").textContent = $("convertQuality").value + "%"; });
+makeTool({
+  name: "Conversion", slug: "converted", drop: "convertDrop", dropTitle: "convertDropTitle",
+  input: "convertInput", preview: "convertPreview", empty: "convertEmpty",
+  btn: "convertBtn", dl: "downloadConvert", reset: "resetConvert", status: "convertStatus", canvas: "convertCanvas",
+  plan(d) {
+    const s = fitSize(d.w, d.h, IS_MOBILE ? 4096 : 6144, IS_MOBILE ? 16777216 : 37748736);
+    return { w: s.w, h: s.h, type: $("convertFormat").value, quality: Number($("convertQuality").value) / 100 };
+  },
+  doneMsg(p) { return "Converted to " + p.type.replace("image/", "").toUpperCase() + " (" + p.w + "×" + p.h + "). Tap Download."; }
+});
+
+/* Global safety net: surface unexpected errors in-page, never blank. */
+window.addEventListener("error", e => {
+  console.error("Page error:", e.error || e.message);
+});
+window.addEventListener("unhandledrejection", e => {
+  console.error("Unhandled rejection:", e.reason);
+  if (busy) {
+    progressDone(); busy = false; removeBtn.disabled = !removeFile;
+    setStatus(removeStatus, "Something interrupted processing. Your photo is still here — tap Remove Background to retry.", "err");
+  }
+});
 </script>
-
-
 <!-- Guest access: no auth guard on tool pages. -->
-
 </body>
 </html>

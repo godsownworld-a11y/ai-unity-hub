@@ -213,7 +213,7 @@ AI Unity Hub — by CK Izyaan
 
 <script type="module">
 
-import { initializeApp }
+import { initializeApp, getApps, getApp }
 from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 
 import {
@@ -242,7 +242,7 @@ measurementId:"G-W3GGBB7VYX"
 
 
 const app =
-initializeApp(firebaseConfig);
+getApps().length ? getApp() : initializeApp(firebaseConfig);
 
 const auth =
 getAuth(app);

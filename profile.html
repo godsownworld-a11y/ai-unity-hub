@@ -736,7 +736,7 @@ onAuthStateChanged(auth, async user => {
         $("statusBadge").textContent = "SIGNED OUT";
         showUser("AI Unity User", "", "");
 
-        window.location.replace("index.html");
+        window.location.replace("login.html?next=profile.html");
         return;
     }
 
