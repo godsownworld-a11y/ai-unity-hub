@@ -201,7 +201,7 @@ clearBtn.addEventListener("click", () => {
 
 onAuthStateChanged(auth, user => {
     if (!user) {
-        window.location.replace("login.html");
+        window.location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash));
         return;
     }
     historyKey = "aiUnityHistory_" + user.uid;

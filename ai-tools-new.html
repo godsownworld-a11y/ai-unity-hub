@@ -362,6 +362,7 @@ const auth = getAuth(app);
 /* ELEMENTS */
 
 let currentUser = null;
+let authReady = false;
 let currentTool = "AI Writer";
 
 const usageCount = document.getElementById("usageCount");
@@ -403,6 +404,7 @@ aiCaptionPhoto.addEventListener("change", () => {
 /* LOGIN */
 
 onAuthStateChanged(auth, (user) => {
+    authReady = true;
 
     if (user) {
         currentUser = user;
@@ -631,7 +633,7 @@ generateBtn.addEventListener("click", async () => {
 
     let attempts = 0;
 
-    while (!currentUser && attempts < 30) {
+    while (!authReady && attempts < 30) {
 
         await new Promise(resolve => setTimeout(resolve, 100));
         attempts++;
@@ -640,8 +642,8 @@ generateBtn.addEventListener("click", async () => {
 
 
     if (!currentUser) {
-        output.innerText = "Please login first.";
-        status.innerText = "Login session not found.";
+        output.innerHTML = 'Please <a href="login.html?next=' + encodeURIComponent(location.pathname.split("/").pop() + location.hash) + '">login</a> to generate with AI. Browsing tools is free without an account.';
+        status.innerText = "Login needed for AI generation.";
         return;
     }
 
@@ -766,8 +768,7 @@ document.getElementById("clearBtn").addEventListener("click", () => {
 });
 
 </script>
-
-<script type="module" src="auth-guard.js"></script>
+<!-- Guest access: no auth guard on tool pages; login only where an account is needed. -->
 
 </body>
 </html>
