@@ -1,10 +1,10 @@
-const CACHE_NAME = "ai-unity-hub-shell-v2";
+const CACHE_NAME = "ai-unity-hub-shell-v3";
 const OFFLINE_URL = "./offline.html";
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(["./", "./index.html", "./offline.html", "./manifest.json", "./icons/app-icon.svg"]);
+    await cache.addAll(["./", "./index.html", "./offline.html", "./manifest.json", "./icons/app-icon.svg", "./premium.css", "./premium.js"]);
     await self.skipWaiting();
   })());
 });

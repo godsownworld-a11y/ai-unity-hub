@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,6 +42,7 @@ footer{text-align:center;color:#778193;padding:35px 10px;border-top:1px solid va
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column;padding:14px 5%;gap:12px}.container{width:94%;margin:25px auto}.tabs{grid-template-columns:1fr}.tool{padding:20px}.usage{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.tool{padding:16px}.output{padding:13px}nav a{padding:8px 10px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
 </head>
 
 <body>
@@ -551,8 +552,7 @@ generateBtn.disabled=true;
 generateBtn.innerText=
 "Generating...";
 
-output.innerText=
-"Connecting to AI Unity Hub...";
+if(window.AIH)AIH.skeleton(output);else output.innerText="Connecting to AI Unity Hub...";
 
 status.innerText=
 "Generating...";
@@ -561,58 +561,13 @@ status.innerText=
 try{
 
 const idToken=
-await currentUser.getIdToken(true);
+await currentUser.getIdToken();
 
 
-const response=
-await fetch(
-"https://ai-unity-hub-backend.onrender.com/api/generate",
-{
-
-method:"POST",
-
-headers:{
-
-"Content-Type":
-"application/json",
-
-"Authorization":
-"Bearer "+idToken
-
-},
-
-body:JSON.stringify({
-
-tool:"Creator Tool - "+currentTool,
-
-text:text,
-
-action:currentTool,
-
-tone:selected
-
-})
-
-});
-
-
-const data=
-await response.json();
-
-
-if(!response.ok){
-
-throw new Error(
-data.error ||
-"Request failed"
-);
-
-}
-
-
-output.innerText=
-data.result ||
-"No result received.";
+const payload={tool:"Creator Tool - "+currentTool,text:text,action:currentTool,tone:selected};
+const data=window.AIH?await AIH.generate(payload,idToken,output):await (await fetch("https://ai-unity-hub-backend.onrender.com/api/generate",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify(payload)})).json();
+if(data.error)throw new Error(data.error);
+if(!window.AIH)output.innerText=data.result||"No result received.";
 
 
 status.innerText=

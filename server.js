@@ -278,17 +278,54 @@ Give only the final answer.
         let response;
         let lastGeminiError;
         const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+        const wantStream = req.body && req.body.stream === true;
+        /* Cap output length so answers arrive faster and stay focused. */
+        const generationConfig = { maxOutputTokens: 1400, temperature: 0.7 };
 
         for (const model of modelsToTry) {
             try {
                 console.log(`Trying Gemini model: ${model}`);
+                if (wantStream) {
+                    const stream = await ai.models.generateContentStream({
+                        model,
+                        contents: prompt,
+                        config: generationConfig
+                    });
+                    /* Peek the first chunk before committing to SSE headers,
+                       so a model failure can still fall back cleanly. */
+                    const iterator = stream[Symbol.asyncIterator]();
+                    const first = await iterator.next();
+                    res.writeHead(200, {
+                        "Content-Type": "text/event-stream",
+                        "Cache-Control": "no-cache",
+                        "Connection": "keep-alive",
+                        "X-Accel-Buffering": "no"
+                    });
+                    const send = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
+                    if (!first.done && first.value && first.value.text) {
+                        send({ chunk: first.value.text });
+                    }
+                    for await (const chunk of { [Symbol.asyncIterator]: () => iterator }) {
+                        if (chunk && chunk.text) send({ chunk: chunk.text });
+                    }
+                    send({ done: true, aiUsesToday: usage.aiUsesToday, isDeveloper });
+                    return res.end();
+                }
                 response = await ai.models.generateContent({
                     model,
-                    contents: prompt
+                    contents: prompt,
+                    config: generationConfig
                 });
                 console.log(`Gemini response received from ${model}.`);
                 break;
             } catch (error) {
+                if (res.headersSent) {
+                    console.error("Gemini stream failed mid-response:", error.message);
+                    try {
+                        res.write(`data: ${JSON.stringify({ error: "AI stream interrupted. Please try again." })}\n\n`);
+                    } catch {}
+                    return res.end();
+                }
                 lastGeminiError = error;
                 const status = Number(error.status || error.statusCode || error.error?.code || 0);
                 const message = String(error.message || "");

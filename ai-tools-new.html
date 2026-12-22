@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -203,6 +203,7 @@ footer{
     .tool-box{padding:18px}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
 </head>
 
 <body>
@@ -647,7 +648,7 @@ generateBtn.addEventListener("click", async () => {
 
     generateBtn.disabled = true;
     generateBtn.innerText = "Generating...";
-    output.innerText = "Connecting to AI Unity Hub...";
+    if (window.AIH) AIH.skeleton(output); else output.innerText = "Connecting to AI Unity Hub...";
     status.innerText = "Generating...";
 
 
@@ -655,37 +656,23 @@ generateBtn.addEventListener("click", async () => {
 
         const idToken = await currentUser.getIdToken();
 
-        const response = await fetch(
-            "https://ai-unity-hub-backend.onrender.com/api/generate",
-            {
+        const payload = {
+            tool: currentTool,
+            text: text,
+            action: selectedOption,
+            tone: selectedOption,
+            outputLanguage: selectedLanguage
+        };
+        const result = window.AIH
+            ? await AIH.generate(payload, idToken, output)
+            : await (await fetch("https://ai-unity-hub-backend.onrender.com/api/generate", {
                 method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": "Bearer " + idToken
-                },
-
-                body: JSON.stringify({
-                    tool: currentTool,
-                    text: text,
-                    action: selectedOption,
-                    tone: selectedOption,
-                    outputLanguage: selectedLanguage
-                })
-            }
-        );
-
-
-        const result = await response.json();
-
-
-        if (!response.ok) {
-            throw new Error(result.error || "Server error");
-        }
-
-
-        output.innerText = result.result || "No result received.";
-        status.innerText = "Completed ✓";
+                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
+                body: JSON.stringify(payload)
+              })).json();
+        if (result.error) throw new Error(result.error);
+        if (!window.AIH) output.innerText = result.result || "No result received.";
+        status.innerText = result.cached ? "Completed ✓ (instant — same prompt as before)" : "Completed ✓";
 
 
         // Save successful AI generations to this signed-in user's browser history.

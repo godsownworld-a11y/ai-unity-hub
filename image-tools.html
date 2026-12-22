@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,6 +54,7 @@ footer{text-align:center;padding:35px 15px;color:#778193;font-size:13px;border-t
 @media(max-width:700px){header{padding:14px 5%;align-items:flex-start;flex-direction:column;gap:12px}nav{gap:12px 18px}.container{margin:30px auto}.title{margin-bottom:26px}.tool-card{padding:20px}.settings{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.tab-btn{flex:1;min-width:140px}}
 @media(max-width:420px){.tool-card{padding:16px;border-radius:14px}.tab-btn{min-width:100%;}.action{max-width:100%}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
 </head>
 
 <body>
@@ -129,6 +130,13 @@ footer{text-align:center;padding:35px 15px;color:#778193;font-size:13px;border-t
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0"><div><p style="font-size:13px;color:#AAB4C2;margin-bottom:6px">Original image</p><img id="removePreview" class="preview" alt="Original image preview" style="margin:0"></div><div><p style="font-size:13px;color:#AAB4C2;margin-bottom:6px">Background removed preview</p><img id="removeResultPreview" class="preview" alt="Transparent background removal result preview" style="margin:0"></div></div>
 
+            <div class="aih-compare" id="removeCompare" aria-label="Before and after comparison">
+                <img class="aih-after" id="compareAfter" alt="Background removed result">
+                <div class="aih-before-wrap" id="compareBeforeWrap"><img class="aih-before" id="compareBefore" alt="Original image"></div>
+                <span class="aih-tag before">Before</span><span class="aih-tag after">After</span>
+                <div class="aih-line" id="compareLine"></div>
+                <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+            </div>
             <div
                 class="loader"
                 id="removeLoader"
@@ -148,6 +156,12 @@ footer{text-align:center;padding:35px 15px;color:#778193;font-size:13px;border-t
             >
                 Remove Background
             </button>
+            <label style="display:block;margin:14px 0 6px;font-weight:800">Cut quality</label>
+            <select id="removeQuality" style="width:100%">
+                <option value="best" selected>Best quality — full resolution, clean edges (recommended)</option>
+                <option value="fast">Faster — smaller output for quick sharing</option>
+            </select>
+            <p style="font-size:13px;margin-top:8px">Runs fully on your device. First use downloads the AI model once (~200 MB, then cached); after that it is much faster, especially on WebGPU devices.</p>
 
             <button
                 class="action secondary"
@@ -678,6 +692,8 @@ removeInput.addEventListener(
 
 
         removeBlob = null;
+        const compareEl = document.getElementById("removeCompare");
+        if (compareEl) compareEl.style.display = "none";
         removeResultPreview.removeAttribute("src");
         removeResultPreview.style.display = "none";
         downloadRemove.disabled = true;
@@ -744,36 +760,46 @@ removeBtn.addEventListener(
                 "Loading background remover...";
 
 
-            /* LOAD A GENERAL-PURPOSE FOREGROUND MODEL */
+            /* LOAD BEN2 MATTING MODEL — WebGPU when available (much faster),
+               WASM fallback everywhere else. fp16 is the only published build. */
             if (!remover) {
                 const { pipeline, env } = await import(
                     "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
                 );
-
                 env.allowLocalModels = false;
-                // Run ONNX inference away from the page's main thread where supported.
-                // A single WASM thread reduces memory/CPU pressure on low-spec laptops.
-                env.backends.onnx.wasm.proxy = true;
-                env.backends.onnx.wasm.numThreads = 1;
-                remover = await pipeline(
-                    "background-removal",
-                    "onnx-community/BEN2-ONNX"
-                );
+                const progress = (p) => {
+                    if (p && p.status === "progress" && p.total) {
+                        const pct = Math.round((p.loaded / p.total) * 100);
+                        removeStatus.textContent = "Downloading AI model… " + pct + "% (one-time, then cached)";
+                    }
+                };
+                try {
+                    remover = await pipeline("background-removal", "onnx-community/BEN2-ONNX",
+                        { device: "webgpu", dtype: "fp16", progress_callback: progress });
+                } catch (gpuError) {
+                    console.warn("WebGPU unavailable, using WASM:", gpuError);
+                    env.backends.onnx.wasm.proxy = true;
+                    env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 1);
+                    remover = await pipeline("background-removal", "onnx-community/BEN2-ONNX",
+                        { dtype: "fp16", progress_callback: progress });
+                }
             }
 
-            removeStatus.textContent = "Preparing a smaller image for faster processing...";
-            /* Resize model input only; keep exported output at original resolution. */
+            const bestQuality = (document.getElementById("removeQuality")?.value || "best") === "best";
+            removeStatus.textContent = "Analyzing image edges…";
             const sourceBitmap = await createImageBitmap(file);
             const originalWidth = sourceBitmap.width;
             const originalHeight = sourceBitmap.height;
 
-            // Limit the working image size to avoid memory spikes on phones and low-RAM laptops.
-            const maxOutputSide = 2048;
+            /* Output at the ORIGINAL resolution in Best mode (safety cap only
+               for extremely large photos so phones do not run out of memory). */
+            const maxOutputSide = bestQuality ? 4096 : 1600;
             const outputScale = Math.min(1, maxOutputSide / Math.max(originalWidth, originalHeight));
             const width = Math.max(1, Math.round(originalWidth * outputScale));
             const height = Math.max(1, Math.round(originalHeight * outputScale));
 
-            // Give the model enough detail for cleaner edges while keeping inference manageable.
+            /* Feed the model a lossless PNG at its native 1024px detail level
+               (JPEG artefacts were damaging hair/edge detail before). */
             const maxModelSide = 1024;
             const scale = Math.min(1, maxModelSide / Math.max(originalWidth, originalHeight));
             const modelWidth = Math.max(1, Math.round(originalWidth * scale));
@@ -781,28 +807,57 @@ removeBtn.addEventListener(
             const modelCanvas = document.createElement("canvas");
             modelCanvas.width = modelWidth;
             modelCanvas.height = modelHeight;
-            modelCanvas.getContext("2d").drawImage(sourceBitmap, 0, 0, modelWidth, modelHeight);
-            const modelInput = await new Promise((resolve, reject) => modelCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Could not prepare image.")), "image/jpeg", 0.95));
-            removeStatus.textContent = "Removing background...";
-            /* The Transformers.js background-removal pipeline returns an RGBA image.
-               Its alpha channel is already the predicted transparency mask. */
+            const modelCtx = modelCanvas.getContext("2d");
+            modelCtx.imageSmoothingEnabled = true;
+            modelCtx.imageSmoothingQuality = "high";
+            modelCtx.drawImage(sourceBitmap, 0, 0, modelWidth, modelHeight);
+            const modelInput = await new Promise((resolve, reject) => modelCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Could not prepare image.")), "image/png"));
+
+            removeStatus.textContent = "Removing background…";
             const result = await remover([modelInput]);
             const outputImage = Array.isArray(result) ? result[0] : result;
-
             if (!outputImage || typeof outputImage.toCanvas !== "function") {
                 throw new Error("The transparent result could not be created.");
             }
 
-            // Use the model's complete RGBA output directly. Do not reinterpret its red
-            // colour channel as a mask; doing so damages colours and edge quality.
+            /* HIGH-QUALITY COMPOSITE: take only the model's alpha matte and
+               apply it to the ORIGINAL full-resolution pixels, instead of
+               upscaling the model's smaller RGBA picture (which blurred
+               detail and bled background colour into the edges). */
+            removeStatus.textContent = "Refining edges at full resolution…";
+            const matteCanvas = document.createElement("canvas");
+            matteCanvas.width = width;
+            matteCanvas.height = height;
+            const matteCtx = matteCanvas.getContext("2d", { willReadFrequently: true });
+            matteCtx.imageSmoothingEnabled = true;
+            matteCtx.imageSmoothingQuality = "high";
+            matteCtx.drawImage(outputImage.toCanvas(), 0, 0, width, height);
+
             const outputCanvas = document.createElement("canvas");
             outputCanvas.width = width;
             outputCanvas.height = height;
-            const outputContext = outputCanvas.getContext("2d");
+            const outputContext = outputCanvas.getContext("2d", { willReadFrequently: true });
             if (!outputContext) throw new Error("Canvas is unavailable in this browser.");
-            const modelOutputCanvas = outputImage.toCanvas();
-            outputContext.drawImage(modelOutputCanvas, 0, 0, width, height);
+            outputContext.imageSmoothingEnabled = true;
+            outputContext.imageSmoothingQuality = "high";
+            outputContext.drawImage(sourceBitmap, 0, 0, width, height);
             sourceBitmap.close?.();
+
+            /* Edge cleanup on the matte: push faint background haze to fully
+               transparent and near-solid subject pixels to fully opaque,
+               keeping a smooth ramp in between for hair/fur detail. */
+            const matte = matteCtx.getImageData(0, 0, width, height);
+            const pixels = outputContext.getImageData(0, 0, width, height);
+            const md = matte.data, pd = pixels.data;
+            for (let i = 0; i < md.length; i += 4) {
+                let a = md[i + 3];
+                if (a < 14) a = 0;
+                else if (a > 242) a = 255;
+                else a = Math.round(((a - 14) / 228) * 255);
+                pd[i + 3] = a;
+                if (a === 0) { pd[i] = 0; pd[i + 1] = 0; pd[i + 2] = 0; }
+            }
+            outputContext.putImageData(pixels, 0, 0);
 
             removeBlob = await new Promise((resolve, reject) => {
                 outputCanvas.toBlob(blob => {
@@ -835,9 +890,28 @@ removeBtn.addEventListener(
             downloadRemove.disabled =
                 false;
 
+            /* Before/after compare slider */
+            try {
+                const compare = document.getElementById("removeCompare");
+                const beforeImg = document.getElementById("compareBefore");
+                const afterImg = document.getElementById("compareAfter");
+                const range = document.getElementById("compareRange");
+                const wrapEl = document.getElementById("compareBeforeWrap");
+                const line = document.getElementById("compareLine");
+                const setSplit = () => {
+                    const v = Number(range.value);
+                    wrapEl.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+                    line.style.left = "calc(" + v + "% - 1px)";
+                };
+                beforeImg.src = removePreview.src;
+                afterImg.src = URL.createObjectURL(removeBlob);
+                compare.style.display = "block";
+                range.oninput = setSplit;
+                setSplit();
+            } catch (e) { console.warn("Compare preview unavailable:", e); }
 
             removeStatus.textContent =
-                "Background removed successfully.";
+                "Background removed successfully — " + width + "×" + height + " transparent PNG ready. Slide to compare before/after.";
 
         }
 
