@@ -1,758 +1,979 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030407">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
-<link rel="apple-touch-icon" href="./icons/app-icon.svg">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AI Unity Hub">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>AI Unity Hub — AI & Digital Tools</title>
-
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<meta name="theme-color" content="#060c18"/>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg"/>
+<link rel="apple-touch-icon" href="./icons/app-icon.svg"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="AI Unity Hub"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta property="og:title" content="AI Unity Hub — AI &amp; Digital Tools"/>
+<meta property="og:description" content="AI, image, PDF, creator, student and calculator tools in one clean place — by CK Izyaan."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://godsownworld-a11y.github.io/ai-unity-hub/"/>
+<title>AI Unity Hub — AI &amp; Digital Tools</title>
+<meta name="description" content="AI Unity Hub: AI, image, PDF, creator, student and calculator tools, grouped by category in one clean, fast place."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
-:root {
-    --bg: #030407;
-    --surface: #0B0D12;
-    --surface2: #10141D;
-    --blue: #1558C9;
-    --blue-light: #2878F5;
-    --lime: #D4FF24;
-    --white: #F7F8FC;
-    --muted: #9299A8;
-    --border: rgba(255,255,255,.09);
+:root{
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.35,.4,1);
+  --header-h:70px; --radius:24px;
+}
+/* ---------- LIGHT (clean premium) ---------- */
+html[data-theme="light"]{
+  --paper:#f6f7f9; --surface:#ffffff; --surface2:#eef2f8; --ink:#0b1526; --body:#43536b; --muted:#71829c;
+  --line:#e3e8f0; --line-soft:#edf0f6; --blue:#1d63ed; --blue-dark:#0f4fd0; --cyan:#0bb5d6;
+  --hover:#f0f5ff; --header-bg:rgba(246,247,249,.82); --header-bg2:rgba(255,255,255,.92);
+  --shadow:0 40px 90px rgba(11,21,38,.13); --shadow-sm:0 18px 44px rgba(11,21,38,.08);
+  --big-bg:#0b1526; --big-ink:#ffffff; --big-body:#a9bad2;
+  --green:#0a8a5f; --green-bg:#e5f7ef; --amber-bg:#fff8e8; --amber-line:#f3e2b3; --amber-ink:#6b5518;
+  --scrim:rgba(11,21,38,.48); --glow1:rgba(29,99,237,.13); --glow2:rgba(11,181,214,.12);
+  --placeholder:#93a3ba; --faint:#a3b2c8;
+}
+/* ---------- DARK (premium) ---------- */
+html[data-theme="dark"]{
+  --paper:#060c18; --surface:#0d1626; --surface2:#12203a; --ink:#f2f6ff; --body:#b9c6db; --muted:#8498b5;
+  --line:rgba(148,178,230,.16); --line-soft:rgba(148,178,230,.09); --blue:#4d8dff; --blue-dark:#2f74f5; --cyan:#22d3ee;
+  --hover:rgba(77,141,255,.1); --header-bg:rgba(6,12,24,.78); --header-bg2:rgba(9,17,32,.92);
+  --shadow:0 40px 90px rgba(0,0,0,.55); --shadow-sm:0 18px 44px rgba(0,0,0,.4);
+  --big-bg:linear-gradient(150deg,#123a8f,#0b1e4d 58%,#2a1660); --big-ink:#ffffff; --big-body:#b9cdf5;
+  --green:#34d399; --green-bg:rgba(52,211,153,.13); --amber-bg:rgba(255,176,32,.09); --amber-line:rgba(255,176,32,.3); --amber-ink:#f3cd7e;
+  --scrim:rgba(2,6,16,.66); --glow1:rgba(47,116,245,.28); --glow2:rgba(34,211,238,.16);
+  --placeholder:#5f7494; --faint:#54698a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 24px)}
+body{margin:0;background:var(--paper);color:var(--body);font-family:"Manrope","Noto Sans Malayalam",system-ui,sans-serif;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html[data-lang="ml"] body{font-family:"Noto Sans Malayalam","Manrope",system-ui,sans-serif}
+::selection{background:rgba(77,141,255,.35);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans Malayalam",sans-serif;color:var(--ink);margin:0;letter-spacing:-.025em;line-height:1.08}
+html[data-lang="ml"] h1,html[data-lang="ml"] h2,html[data-lang="ml"] h3{font-family:"Noto Sans Malayalam",sans-serif;letter-spacing:0;line-height:1.25}
+p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 36px)}}
+.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* smooth theme + language transitions */
+html.theming body,html.theming header,html.theming .card,html.theming .panel,html.theming .cat-panel,
+html.theming .chip,html.theming .search-box,html.theming footer,html.theming .dialog,html.theming .tile,
+html.theming .filter-chip,html.theming .lang-seg,html.theming .icon-btn,html.theming .btn-ghost,html.theming .menu-btn{
+  transition:background-color .55s var(--ease),border-color .55s var(--ease),color .55s var(--ease),box-shadow .55s var(--ease)!important}
+main,footer{transition:opacity .22s var(--ease),transform .22s var(--ease)}
+html.lang-switching main,html.lang-switching footer{opacity:0;transform:translateY(8px)}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--header-bg);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+header.scrolled{border-bottom-color:var(--line);background:var(--header-bg2)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.12rem;color:var(--ink);min-height:44px;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:.84rem;background:linear-gradient(140deg,#2f74f5,#7a4df0);transition:transform .4s var(--spring)}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.05)}
+.logo em{font-style:normal;color:var(--blue)}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{padding:10px 15px;border-radius:99px;font-weight:700;font-size:.94rem;color:var(--body);min-height:44px;display:inline-flex;align-items:center;transition:background .25s,color .25s;white-space:nowrap}
+nav.main a:hover{background:var(--surface2);color:var(--ink)}
+.header-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+nav.main + .header-tools{margin-left:0}
+.lang-seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px}
+.lang-seg button{min-height:36px;padding:6px 13px;border-radius:99px;font-size:.83rem;font-weight:800;color:var(--muted);transition:background .3s,color .3s,transform .3s var(--spring);white-space:nowrap}
+.lang-seg button:hover{color:var(--ink)}
+.lang-seg button:active{transform:scale(.94)}
+.lang-seg button.active{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(47,116,245,.35)}
+.icon-btn{width:45px;height:45px;flex:none;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;overflow:hidden;transition:transform .4s var(--spring),border-color .25s}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn .icon{width:20px;height:20px;transition:transform .55s var(--spring),opacity .3s}
+#themeBtn .i-sun{display:none}
+html[data-theme="dark"] #themeBtn .i-sun{display:block}
+html[data-theme="dark"] #themeBtn .i-moon{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:99px;border:1px solid transparent;font-weight:800;font-size:.96rem;transition:transform .3s var(--spring),background .25s,box-shadow .3s,border-color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 26px rgba(47,116,245,.35)}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 16px 34px rgba(47,116,245,.45)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{transform:translateY(-2px)}
+html[data-theme="dark"] .btn-ink{background:#f2f6ff;color:#0b1526}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue)}
+.menu-btn{display:none;width:47px;height:47px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);align-items:center;justify-content:center}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 0 18px;background:var(--surface)}
+.mobile-nav.open{display:block;animation:drop .45s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.mobile-nav a{display:flex;align-items:center;min-height:52px;padding:8px 4px;font-weight:700;color:var(--body);border-bottom:1px solid var(--line-soft)}
+.mobile-nav .btn{width:100%;margin-top:14px}
+.mobile-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px 4px;font-weight:800;color:var(--ink);font-size:.92rem}
+@media(max-width:1060px){nav.main{display:none}.header-tools{margin-left:auto}}
+@media(max-width:760px){.header-login,.header-tools .lang-seg{display:none}.menu-btn{display:inline-flex}.header-in{gap:12px}}
+
+/* hero */
+.hero{position:relative;padding:84px 0 76px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-260px;top:-380px;background:radial-gradient(circle,var(--glow1),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:-240px;bottom:-340px;background:radial-gradient(circle,var(--glow2),transparent 65%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:center}.hero-grid>*{min-width:0}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.27s}.d4{animation-delay:.4s}.d5{animation-delay:.54s}.d6{animation-delay:.68s}
+.eyebrow{font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}
+html[data-lang="ml"] .eyebrow{letter-spacing:.05em;text-transform:none;font-size:.88rem}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--blue)}
+.hero h1{font-size:clamp(2.9rem,6.4vw,4.9rem);font-weight:800;margin:22px 0 20px}
+html[data-lang="ml"] .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem)}
+html[data-lang="mg"] .hero h1{font-size:clamp(2.6rem,5.8vw,4.4rem)}
+.hero h1 .hl{position:relative;white-space:nowrap;color:var(--blue)}
+.hero h1 .hl svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22em;overflow:visible}
+.hero h1 .hl path{stroke:#ffb020;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s var(--ease) .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .sub{font-size:clamp(1.05rem,2.3vw,1.22rem);color:var(--body);max-width:520px}
+.search-zone{position:relative;z-index:40;max-width:min(560px,100%);margin-top:34px}
+.search-box{display:flex;align-items:center;gap:10px;padding:7px 7px 7px 21px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-sm);transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.search-box:focus-within{border-color:var(--blue);box-shadow:0 20px 48px rgba(47,116,245,.22),0 0 0 5px rgba(47,116,245,.12);transform:translateY(-2px)}
+.search-box .icon{color:var(--muted);width:21px;height:21px}
+.search-box input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:1.02rem;min-height:46px;outline:none}
+.search-box input::placeholder{color:var(--placeholder)}
+.kbd{font-family:"JetBrains Mono";font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;background:var(--paper)}
+@media(max-width:560px){.kbd{display:none}.hero{padding:52px 0 56px}.search-box{padding-left:16px}}
+.quick-results{position:absolute;inset:calc(100% + 10px) 0 auto;z-index:30;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top center;pointer-events:none;transition:opacity .32s var(--ease),transform .38s var(--spring)}
+.quick-results.show{opacity:1;transform:none;pointer-events:auto}
+.quick-results button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border-bottom:1px solid var(--line-soft);padding:14px 20px;min-height:56px;color:var(--ink);font-weight:700;transition:background .2s,padding-left .25s var(--ease)}
+.quick-results button:last-child{border-bottom:0}
+.quick-results button:hover{background:var(--hover);padding-left:25px}
+.quick-results .icon{color:var(--blue);width:20px;height:20px}
+.qr-cat{margin-left:auto;font-size:.76rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.qr-empty{padding:19px;color:var(--muted)}
+.popular{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.popular span{font-size:.87rem;color:var(--muted);font-weight:700}
+.chip{min-height:40px;padding:8px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--body);font-size:.88rem;font-weight:700;transition:transform .3s var(--spring),border-color .25s,color .25s,background .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--ink)}
+.chip:active{transform:scale(.96)}
+.stats{display:flex;flex-wrap:wrap;margin-top:44px;max-width:560px}
+.stat{padding-right:30px;margin-right:30px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0;padding-right:0;margin-right:0}
+.stat b{display:block;font-family:"Bricolage Grotesque";color:var(--ink);font-size:1.85rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.stat b i{font-style:normal;color:var(--blue)}
+.stat>span{font-size:.82rem;color:var(--muted);font-weight:700}
+@media(max-width:560px){.stat{padding-right:18px;margin-right:18px}.stat b{font-size:1.45rem}.stat>span{font-size:.74rem}}
+
+/* hero panel */
+.panel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+.panel-head b{font-family:"Bricolage Grotesque","Noto Sans Malayalam";color:var(--ink);font-size:1.05rem}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:800;color:var(--green);background:var(--green-bg);padding:5px 12px;border-radius:99px;white-space:nowrap}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 0 rgba(18,183,106,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+.panel-row{display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:15px 16px;border-radius:18px;border:1px solid transparent;transition:background .25s,border-color .25s,transform .35s var(--ease)}
+.panel-row:hover{background:var(--hover);border-color:var(--line);transform:translateX(5px)}
+.panel-row+.panel-row{margin-top:6px}
+.tile{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;color:var(--tc,#1d63ed);background:color-mix(in srgb,var(--tc,#1d63ed) 13%,transparent);transition:transform .4s var(--spring)}
+.panel-row:hover .tile,.card:hover .tile,.cat-head:hover .tile{transform:translateY(-3px) rotate(-5deg) scale(1.06)}
+.panel-row b{display:block;color:var(--ink);font-size:.99rem;line-height:1.3}
+.panel-row small{color:var(--muted);font-size:.85rem;font-weight:600}
+.panel-row .icon.arrow{margin-left:auto;color:var(--faint);width:19px;height:19px;transition:transform .3s var(--ease),color .3s}
+.panel-row:hover .icon.arrow{transform:translateX(4px);color:var(--blue)}
+.panel-foot{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-foot span{font-size:.87rem;color:var(--muted);font-weight:700}
+.panel-foot a{font-weight:800;color:var(--blue);display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.panel-foot a .icon{width:16px;height:16px;transition:transform .3s var(--ease)}
+.panel-foot a:hover .icon{transform:translateX(4px)}
+.float-chip{position:absolute;display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 16px;font-weight:800;color:var(--ink);font-size:.87rem;box-shadow:var(--shadow-sm);animation:floaty 5.5s ease-in-out infinite}
+.float-chip .icon{width:18px;height:18px;color:var(--blue)}
+.float-chip.a{left:-34px;top:-22px}
+.float-chip.b{right:-22px;bottom:52px;animation-delay:-2.6s}
+@keyframes floaty{50%{transform:translateY(-11px)}}
+@media(max-width:1020px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:48px}.panel{max-width:min(560px,100%)}.float-chip.a{left:-6px}.float-chip.b{right:-4px}}
+@media(max-width:480px){.float-chip{display:none}.panel{padding:20px}}
+
+/* sections */
+section{padding:82px 0 6px}
+.section-head{max-width:700px;margin-bottom:38px}
+.section-head h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;margin-top:16px}
+html[data-lang="ml"] .section-head h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.section-head p{color:var(--muted);margin-top:13px;font-size:1.05rem}
+.section-head.split{max-width:none;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.result-count{font-size:.92rem;color:var(--muted);font-weight:700;white-space:nowrap;padding-bottom:8px}
+.result-count b{color:var(--blue)}
+@media(max-width:560px){section{padding-top:60px}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* featured */
+.feat-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.card{position:relative;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);text-align:left;width:100%;transition:transform .45s var(--ease),box-shadow .45s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:var(--shadow-sm)}
+.card:active{transform:translateY(-2px) scale(.99)}
+.feat{padding:30px;display:flex;flex-direction:column;min-height:290px;overflow:hidden}
+.feat.big{grid-row:span 2;background:var(--big-bg);border-color:transparent}
+.feat.big h3{color:var(--big-ink);font-size:2rem}
+.feat.big p{color:var(--big-body)}
+.tag{font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);padding:5px 12px;border-radius:99px;width:max-content}
+html[data-lang="ml"] .tag{letter-spacing:.02em;text-transform:none;font-size:.8rem}
+.feat.big .tag{background:rgba(255,255,255,.14);color:#cfe2ff}
+.feat h3{font-size:1.42rem;font-weight:800;margin:18px 0 8px}
+.feat p{color:var(--muted);font-size:.96rem;max-width:420px}
+.feat .go{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--blue);font-size:.93rem}
+.feat.big .go{color:#cfe2ff}
+.feat .go .icon{width:17px;height:17px;transition:transform .35s var(--ease)}
+.feat:hover .go .icon{transform:translateX(5px)}
+.mini{margin-top:26px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:16px}
+.checker{height:150px;border-radius:13px;background:conic-gradient(rgba(255,255,255,.16) 25%,rgba(255,255,255,.05) 0 50%,rgba(255,255,255,.16) 0 75%,rgba(255,255,255,.05) 0);background-size:24px 24px;display:grid;place-items:center}
+.checker .subject{width:96px;height:96px;border-radius:50%;background:linear-gradient(140deg,#57c8ff,#1d63ed 60%,#7a4df0);display:grid;place-items:center;color:#fff;box-shadow:0 22px 44px rgba(29,99,237,.5);animation:floaty 5s ease-in-out infinite}
+.checker .subject .icon{width:40px;height:40px}
+.mini-light{margin-top:22px;border-radius:16px;background:var(--paper);border:1px solid var(--line-soft);padding:14px}
+.mini-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;background:var(--surface);border:1px solid var(--line-soft);margin-bottom:8px;font-size:.87rem;font-weight:700;color:var(--ink)}
+.mini-row:last-child{margin-bottom:0}
+.mini-row .bar{height:7px;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.mini-row small{margin-left:auto;color:var(--muted);font-weight:700;white-space:nowrap}
+@media(max-width:980px){.feat-grid{grid-template-columns:1fr 1fr}.feat.big{grid-column:span 2;grid-row:auto;min-height:0}}
+@media(max-width:580px){.feat-grid{grid-template-columns:1fr}.feat.big{grid-column:auto}.feat{min-height:0;padding:25px}}
+
+/* ---------- CATEGORY PANELS: tools nested inside each category ---------- */
+.explorer-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filter-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--body);font-weight:800;font-size:.9rem;transition:transform .3s var(--spring),background .3s,color .3s,border-color .3s,box-shadow .3s}
+.filter-chip .icon{width:17px;height:17px}
+.filter-chip:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--ink)}
+.filter-chip:active{transform:scale(.95)}
+.filter-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(47,116,245,.35)}
+.explorer-tools{margin-left:auto;display:flex;gap:8px}
+.text-btn{min-height:44px;padding:8px 14px;border-radius:99px;font-weight:800;font-size:.87rem;color:var(--blue);transition:background .25s,transform .3s var(--spring)}
+.text-btn:hover{background:var(--hover)}
+.text-btn:active{transform:scale(.95)}
+@media(max-width:640px){.explorer-tools{margin-left:0;width:100%}}
+.cat-panels{display:flex;flex-direction:column;gap:16px}
+.cat-panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:border-color .4s,box-shadow .5s var(--ease),opacity .4s var(--ease),transform .4s var(--ease)}
+.cat-panel.open{border-color:color-mix(in srgb,var(--tc) 55%,var(--line));box-shadow:var(--shadow-sm)}
+.cat-panel.hidden-panel{display:none}
+.cat-head{display:grid;grid-template-columns:56px 1fr auto 46px;align-items:center;gap:18px;width:100%;text-align:left;padding:24px 26px;transition:background .3s}
+.cat-head:hover{background:var(--hover)}
+.cat-head .tile{width:56px;height:56px;border-radius:18px}
+.cat-head .tile .icon{width:26px;height:26px}
+.cat-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cat-head h3{font-size:1.45rem;font-weight:800}
+.cat-head .cat-blurb{color:var(--muted);font-size:.95rem;margin-top:2px}
+.cat-num{font-family:"JetBrains Mono";font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--faint)}
+.cat-count{font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.74rem;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent);padding:6px 13px;border-radius:99px;white-space:nowrap}
+.cat-chevron{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--ink);transition:background .35s,color .35s,transform .55s var(--spring),border-color .35s}
+.cat-chevron .icon{width:19px;height:19px}
+.cat-panel.open .cat-chevron{background:var(--tc);border-color:var(--tc);color:#fff;transform:rotate(180deg)}
+.cat-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .65s var(--ease),opacity .45s var(--ease)}
+.cat-panel.open .cat-body{grid-template-rows:1fr;opacity:1}
+.cat-body-inner{overflow:hidden;min-height:0}
+.cat-tools{padding:4px 26px 26px;border-top:1px dashed var(--line);margin:0 0 0;padding-top:22px}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool-card{padding:22px;display:flex;flex-direction:column;background:var(--paper)}
+.cat-panel.open .tool-card{animation:pop .6s var(--spring) both;animation-delay:var(--d,0ms)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.tool-top{display:flex;align-items:center;margin-bottom:15px}
+.free-tag{margin-left:auto;font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.66rem;font-weight:700;letter-spacing:.13em;color:var(--green);background:var(--green-bg);padding:4px 10px;border-radius:99px}
+html[data-lang="ml"] .free-tag{letter-spacing:.02em;font-size:.78rem}
+.tool-card h3{font-size:1.13rem;font-weight:800}
+.tool-card p{font-size:.92rem;color:var(--muted);margin-top:6px;flex:1}
+.tool-meta{display:flex;align-items:center;justify-content:flex-end;margin-top:17px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.tool-meta .open{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:.88rem;font-weight:800}
+.tool-meta .open .icon{width:15px;height:15px;transition:transform .35s var(--ease)}
+.tool-card:hover .open .icon{transform:translateX(4px)}
+.empty{display:none;text-align:center;padding:56px 22px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);background:var(--surface)}
+.empty.show{display:block;animation:pop .5s var(--spring)}
+.empty h3{margin-bottom:7px;font-size:1.25rem}.empty .btn{margin-top:19px}
+@media(max-width:980px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .tool-grid{grid-template-columns:1fr;gap:11px}
+  .cat-head{grid-template-columns:48px 1fr 42px;gap:14px;padding:19px 18px}
+  .cat-head .tile{width:48px;height:48px;border-radius:15px}
+  .cat-head h3{font-size:1.18rem}.cat-head .cat-blurb{font-size:.87rem}
+  .cat-count{display:none}.cat-chevron{width:42px;height:42px}
+  .cat-tools{padding:18px 16px 18px}
+  .tool-card{padding:19px}
+}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why-item{padding:30px 27px}
+.why-item .num{font-family:"JetBrains Mono";font-size:.78rem;font-weight:700;color:var(--faint);letter-spacing:.16em}
+.why-item h3{font-size:1.22rem;font-weight:800;margin:16px 0 9px;display:flex;align-items:center;gap:11px}
+.why-item h3 .icon{color:var(--blue);width:22px;height:22px}
+.why-item p{font-size:.95rem;color:var(--muted)}
+@media(max-width:820px){.why{grid-template-columns:1fr}}
+
+/* CTA + footer */
+.cta{position:relative;margin:76px 0 10px;text-align:center;border-radius:34px;padding:72px 28px;overflow:hidden;background:var(--big-bg);color:var(--big-body)}
+.cta::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;left:50%;top:-420px;transform:translateX(-50%);background:radial-gradient(circle,rgba(77,141,255,.55),transparent 65%);pointer-events:none}
+.cta h2{position:relative;color:#fff;font-size:clamp(2.1rem,5vw,3.3rem);font-weight:800}
+html[data-lang="ml"] .cta h2{font-size:clamp(1.8rem,4.4vw,2.7rem)}
+.cta p{position:relative;margin:15px auto 32px;max-width:470px}
+.cta-row{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta .btn-ghost{background:transparent;border-color:rgba(255,255,255,.32);color:#fff}
+.cta .btn-ghost:hover{border-color:#fff}
+footer{margin-top:84px;padding:60px 0 38px;background:var(--surface);border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px}
+.footer-brand p{color:var(--muted);font-size:.94rem;margin-top:15px;max-width:310px}
+footer h4{font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:var(--faint);margin:5px 0 15px}
+html[data-lang="ml"] footer h4{letter-spacing:.03em;text-transform:none;font-size:.88rem}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start}
+.footer-links a,.footer-links button{padding:6px 2px;min-height:39px;display:inline-flex;align-items:center;font-size:.94rem;font-weight:700;color:var(--body);transition:color .25s,transform .3s var(--ease);text-align:left}
+.footer-links a:hover,.footer-links button:hover{color:var(--blue);transform:translateX(4px)}
+.footer-base{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line-soft);margin-top:46px;padding-top:24px;font-size:.88rem;color:var(--muted)}
+.footer-base a{color:var(--blue);font-weight:800}
+@media(max-width:840px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{gap:28px}.footer-brand{grid-column:span 2}}
+
+/* ---------- POP-UP: smooth in AND out ---------- */
+.scrim[hidden]{display:none}
+.scrim{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--scrim);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .38s var(--ease),visibility 0s linear .38s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .38s var(--ease)}
+.dialog{width:min(540px,100%);border-radius:28px;padding:30px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:translateY(44px) scale(.92);transition:opacity .34s var(--ease),transform .34s var(--ease)}
+.scrim.open .dialog{opacity:1;transform:none;transition:opacity .4s var(--ease),transform .58s var(--spring)}
+.dialog-head{display:flex;align-items:flex-start;gap:15px}
+.dialog-head h2{font-size:1.55rem;font-weight:800}
+.cat-name{font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.7rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+html[data-lang="ml"] .cat-name{letter-spacing:.03em;text-transform:none;font-size:.85rem}
+.close-btn{margin-left:auto;width:45px;height:45px;flex:none;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;transition:transform .45s var(--spring),background .25s}
+.close-btn:hover{transform:rotate(90deg);background:var(--surface2)}
+.close-btn .icon{width:20px;height:20px}
+.dialog>p{color:var(--muted);margin-top:14px}
+.preview{margin-top:21px;border:1.5px dashed color-mix(in srgb,var(--blue) 45%,transparent);border-radius:19px;background:var(--hover);padding:30px 18px;text-align:center;transition:background .3s,border-color .3s,transform .35s var(--ease)}
+.preview:hover{border-color:var(--blue);transform:translateY(-2px)}
+.preview .icon{width:32px;height:32px;margin-bottom:9px;color:var(--blue)}
+.preview b{display:block;color:var(--ink)}
+.preview span{font-size:.89rem;color:var(--muted)}
+.login-note{display:flex;gap:11px;align-items:flex-start;margin-top:17px;padding:15px 17px;border-radius:15px;background:var(--amber-bg);border:1px solid var(--amber-line);font-size:.91rem;color:var(--amber-ink)}
+.login-note .icon{width:19px;height:19px;margin-top:2px;flex:none}
+.dialog-actions{display:flex;gap:11px;margin-top:23px;flex-wrap:wrap}
+.dialog-actions .btn{flex:1;min-width:155px}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rise,.reveal{opacity:1;transform:none}
+  .hero h1 .hl path{stroke-dashoffset:0}
 }
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Inter, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--white);
-    overflow-x: hidden;
-    min-height: 100vh;
-    animation: pageEnter .7s ease both;
-}
-
-a {
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-@keyframes pageEnter {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-/* HEADER */
-
-header {
-    min-height: 74px;
-    padding: 0 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    background: rgba(3,4,7,.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -.5px;
-    color: var(--white);
-}
-
-.logo span {
-    color: var(--blue-light);
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-}
-
-nav a {
-    color: var(--muted);
-    font-size: 14px;
-    transition: color .25s ease, transform .25s ease;
-}
-
-nav a:hover {
-    color: var(--lime);
-    transform: translateY(-2px);
-}
-
-.login-btn {
-    background: var(--blue);
-    color: white !important;
-    padding: 10px 19px;
-    border-radius: 9px;
-    box-shadow: 0 7px 25px rgba(21,88,201,.25);
-    transition: all .25s ease !important;
-}
-
-.login-btn:hover {
-    background: var(--blue-light);
-    transform: translateY(-2px) !important;
-    box-shadow: 0 10px 30px rgba(21,88,201,.4);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 610px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 20px;
-    position: relative;
-    overflow: hidden;
-    background: var(--bg);
-    isolation: isolate;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 500px;
-    height: 400px;
-    background: var(--blue);
-    opacity: .13;
-    filter: blur(130px);
-    border-radius: 50%;
-    animation: heroGlow 7s ease-in-out infinite alternate;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 220px;
-    height: 220px;
-    background: var(--lime);
-    opacity: .035;
-    filter: blur(100px);
-    border-radius: 50%;
-    right: 8%;
-    bottom: -100px;
-}
-
-@keyframes heroGlow {
-    from { transform: scale(.85); opacity: .08; }
-    to { transform: scale(1.15); opacity: .17; }
-}
-
-.hero-content {
-    max-width: 900px;
-    position: relative;
-    z-index: 2;
-    animation: heroEnter .9s ease both;
-}
-
-@keyframes heroEnter {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.badge {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 30px;
-    background: rgba(21,88,201,.10);
-    border: 1px solid rgba(21,88,201,.55);
-    color: var(--lime);
-    font-size: 13px;
-    margin-bottom: 25px;
-    transition: all .3s ease;
-}
-
-.badge:hover {
-    background: rgba(21,88,201,.2);
-    transform: translateY(-2px);
-}
-
-.hero h1 {
-    font-size: clamp(42px, 7vw, 70px);
-    line-height: 1.08;
-    letter-spacing: -2.5px;
-    margin-bottom: 24px;
-    font-weight: 850;
-}
-
-.hero h1 span {
-    color: var(--blue-light);
-    text-shadow: 0 0 35px rgba(21,88,201,.25);
-}
-
-.hero p {
-    max-width: 680px;
-    margin: auto;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-/* BUTTONS */
-
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 34px;
-}
-
-.primary-btn,
-.secondary-btn {
-    display: inline-block;
-    padding: 14px 24px;
-    border-radius: 10px;
-    font-weight: 700;
-    transition: all .28s cubic-bezier(.2,.8,.2,1);
-}
-
-.primary-btn {
-    background: var(--blue);
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(21,88,201,.25);
-}
-
-.primary-btn:hover {
-    background: var(--blue-light);
-    transform: translateY(-4px);
-    box-shadow: 0 15px 38px rgba(21,88,201,.4);
-}
-
-.secondary-btn {
-    background: #0B0D12;
-    border: 1px solid #282D38;
-    color: var(--white);
-}
-
-.secondary-btn:hover {
-    border-color: var(--blue);
-    color: var(--lime);
-    transform: translateY(-4px);
-}
-
-.primary-btn:active,
-.secondary-btn:active {
-    transform: scale(.97);
-}
-
-/* TRUST BAR */
-
-.trust {
-    width: 88%;
-    max-width: 1050px;
-    margin: -35px auto 0;
-    position: relative;
-    z-index: 5;
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    background: #0B0D12;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,.3);
-}
-
-.stat {
-    text-align: center;
-    padding: 22px;
-    border-right: 1px solid var(--border);
-    transition: background .3s ease;
-}
-
-.stat:hover {
-    background: rgba(21,88,201,.08);
-}
-
-.stat:last-child {
-    border-right: 0;
-}
-
-.stat strong {
-    display: block;
-    font-size: 20px;
-    margin-bottom: 5px;
-    color: var(--white);
-}
-
-.stat span {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* GENERAL SECTION */
-
-section:not(.hero) {
-    width: 88%;
-    max-width: 1200px;
-    margin: auto;
-    padding: 85px 0;
-}
-
-.section-head {
-    text-align: center;
-    margin-bottom: 38px;
-}
-
-.section-title {
-    font-size: 32px;
-    margin-bottom: 10px;
-    letter-spacing: -.5px;
-}
-
-.section-subtitle {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* TOOLS */
-
-.tools {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-}
-
-.tool {
-    position: relative;
-    padding: 27px;
-    min-height: 185px;
-    border-radius: 17px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--white);
-    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
-    overflow: hidden;
-}
-
-.tool::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent, rgba(21,88,201,.10), transparent);
-    opacity: 0;
-    transition: opacity .4s ease;
-}
-
-.tool::after {
-    content: "";
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    right: -50px;
-    bottom: -60px;
-    background: var(--blue);
-    opacity: .08;
-    filter: blur(35px);
-    border-radius: 50%;
-    transition: .35s ease;
-}
-
-.tool:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
-    background: var(--surface2);
-    box-shadow: 0 18px 45px rgba(0,0,0,.35), 0 0 25px rgba(21,88,201,.12);
-}
-
-.tool:hover::before {
-    opacity: 1;
-}
-
-.tool:hover::after {
-    opacity: .2;
-    transform: scale(1.2);
-}
-
-.icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #121722;
-    border: 1px solid rgba(21,88,201,.25);
-    border-radius: 13px;
-    font-size: 23px;
-    margin-bottom: 20px;
-    transition: all .3s ease;
-}
-
-.tool:hover .icon {
-    transform: translateY(-3px) scale(1.06);
-    border-color: var(--lime);
-    background: rgba(21,88,201,.16);
-}
-
-.tool h3 {
-    font-size: 18px;
-    margin-bottom: 9px;
-    position: relative;
-    z-index: 2;
-    transition: color .3s ease;
-}
-
-.tool:hover h3 {
-    color: var(--lime);
-}
-
-.tool p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-    position: relative;
-    z-index: 2;
-}
-
-.arrow {
-    position: absolute;
-    right: 22px;
-    top: 28px;
-    color: var(--blue-light);
-    font-size: 18px;
-    transition: all .3s ease;
-    z-index: 3;
-}
-
-.tool:hover .arrow {
-    color: var(--lime);
-    transform: translateX(5px);
-}
-
-/* ABOUT */
-
-.about {
-    border-top: 1px solid var(--border);
-    text-align: center;
-}
-
-.about-box {
-    max-width: 750px;
-    margin: auto;
-}
-
-.about p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-/* CTA */
-
-.cta {
-    padding-top: 20px !important;
-}
-
-.cta-box {
-    text-align: center;
-    padding: 60px 25px;
-    border-radius: 22px;
-    border: 1px solid rgba(21,88,201,.35);
-    background: #0B0D12;
-    transition: border-color .35s ease, box-shadow .35s ease;
-}
-
-.cta-box:hover {
-    border-color: var(--blue);
-    box-shadow: 0 20px 55px rgba(21,88,201,.10);
-}
-
-.cta-box h2 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.cta-box p {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-/* FOOTER */
-
-footer {
-    margin-top: 40px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 28px 20px;
-    color: #777F8D;
-    font-size: 13px;
-    background: var(--bg);
-}
-
-/* ACCESSIBILITY */
-
-a:focus-visible {
-    outline: 2px solid var(--lime);
-    outline-offset: 4px;
-}
-
-/* MOBILE */
-
-@media(max-width:850px) {
-    nav { gap: 12px; }
-    nav a:not(.login-btn) { display: none; }
-    .hero h1 { font-size: 48px; }
-    .tools { grid-template-columns: repeat(2,1fr); }
-}
-
-@media(max-width:560px) {
-    header { padding: 0 5%; }
-    .logo { font-size: 18px; }
-    .hero { min-height: 570px; padding: 70px 18px; }
-    .hero h1 { font-size: 38px; letter-spacing: -1px; }
-    .hero p { font-size: 15px; }
-
-    .buttons {
-        flex-direction: column;
-        max-width: 280px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .trust {
-        grid-template-columns: 1fr;
-        margin-top: -25px;
-    }
-
-    .stat {
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .stat:last-child { border-bottom: 0; }
-
-    section:not(.hero) {
-        width: 90%;
-        padding: 65px 0;
-    }
-
-    .section-title { font-size: 27px; }
-    .tools { grid-template-columns: 1fr; }
-    .cta-box h2 { font-size: 27px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    html { scroll-behavior: auto; }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-/* UNIVERSAL APP INTRO — MOBILE + DESKTOP */
-#app-splash{display:none}
-@media(min-width:0px){
-  #app-splash{
-    position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
-    overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(21,88,201,.22),transparent 48%),#030407;
-    opacity:1;visibility:visible;transition:opacity .48s ease,visibility .48s ease;
-  }
-  #app-splash.splash-hide{opacity:0;visibility:hidden;pointer-events:none}
-  #app-splash .splash-glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#1558C9;filter:blur(90px);opacity:.32;animation:splashPulse 1.5s ease-in-out infinite alternate}
-  #app-splash .splash-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:15px;animation:splashRise .75s cubic-bezier(.2,.8,.2,1) both}
-  #app-splash .splash-mark{width:76px;height:76px;border-radius:23px;display:grid;place-items:center;font:900 34px/1 Arial,sans-serif;color:#fff;background:linear-gradient(145deg,#2878F5,#092D72);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 38px rgba(40,120,245,.4),inset 0 1px rgba(255,255,255,.25);animation:splashMark 1.25s ease-in-out infinite alternate}
-  #app-splash .splash-name{font:800 25px/1.2 Arial,sans-serif;letter-spacing:-.8px;color:#F7F8FC}
-  #app-splash .splash-name span{color:#4C91FF}
-  #app-splash .splash-tag{font:500 10px/1.4 Arial,sans-serif;letter-spacing:3px;color:#9299A8;text-transform:uppercase}
-  #app-splash .splash-loader{width:82px;height:2px;margin-top:17px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden}
-  #app-splash .splash-loader:after{content:"";display:block;width:38%;height:100%;border-radius:5px;background:#4C91FF;animation:splashLoad 1.1s ease-in-out infinite}
-}
-@keyframes splashPulse{from{transform:scale(.86);opacity:.2}to{transform:scale(1.12);opacity:.38}}
-@keyframes splashRise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes splashMark{from{transform:translateY(0);box-shadow:0 0 25px rgba(40,120,245,.25)}to{transform:translateY(-4px);box-shadow:0 0 45px rgba(40,120,245,.5)}}
-@keyframes splashLoad{from{transform:translateX(-110%)}to{transform:translateX(290%)}}
-@media(prefers-reduced-motion:reduce){#app-splash *{animation:none!important}#app-splash{transition:none}}
-
 </style>
 </head>
-
-
 <body>
-<div id="app-splash" aria-label="AI Unity Hub loading">
-  <div class="splash-glow"></div>
-  <div class="splash-content">
-    <div class="splash-mark">AI</div>
-    <div class="splash-name">AI <span>Unity</span> Hub</div>
-    <div class="splash-tag">Your AI workspace</div>
-    <div class="splash-loader"></div>
-  </div>
-</div>
-<script>
-  (function(){
-    const splash = document.getElementById("app-splash");
-    if (!splash) return;
-    window.setTimeout(() => splash.classList.add("splash-hide"), 1450);
-    window.setTimeout(() => splash.remove(), 2000);
-  })();
-</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9.5 13h5M9.5 17h5"/></symbol>
+<symbol id="i-clapper" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9L5 4.5A1.5 1.5 0 0 1 6.8 3.4l12.4 2.6A1.5 1.5 0 0 1 20.4 8L20 9"/><path d="M8 4l2.5 4M13 5l2.5 4M10.5 12.5l4.5 2.5-4.5 2.5z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5"/><path d="M20 18H6.5A2.5 2.5 0 0 0 4 20.5V21h16z"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01" stroke-width="2.4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 5.5L20 12l-6.5 6.5"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M6.5 9.5L12 4l5.5 5.5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.6 3.9 9S14.6 18.5 12 21c-2.6-2.5-3.9-5.6-3.9-9S9.4 5.5 12 3z"/></symbol>
+</defs></svg>
 
-<header>
-    <div class="logo">
-        AI <span>Unity Hub</span>
-    </div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#tools">Tools</a>
-        <a href="#about">About</a>
-        <a href="login.html" class="login-btn">Login</a>
+<header id="siteHeader">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="AI Unity Hub home"><span class="logo-mark" aria-hidden="true">AI</span><span>AI <em>Unity Hub</em></span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#featured" data-i18n="navFeatured">Featured</a>
+      <a href="#categories" data-i18n="navCategories">Categories</a>
+      <a href="#about" data-i18n="navAbout">About</a>
     </nav>
+    <div class="header-tools">
+      <div class="lang-seg" role="group" aria-label="Language / ഭാഷ">
+        <button type="button" data-lang-btn="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="ml" aria-pressed="false">മലയാളം</button>
+        <button type="button" data-lang-btn="mg" aria-pressed="false">Manglish</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Dark / Light">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-ink header-login" href="login.html" style="min-height:44px;padding:9px 21px" data-i18n="login">Login</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"><div class="wrap">
+    <a href="#featured" data-i18n="navFeatured">Featured</a>
+    <a href="#categories" data-i18n="navCategories">Categories</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <div class="mobile-lang">
+      <span data-i18n="language">Language</span>
+      <div class="lang-seg" role="group" aria-label="Language / ഭാഷ">
+        <button type="button" data-lang-btn="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="ml" aria-pressed="false">മലയാളം</button>
+        <button type="button" data-lang-btn="mg" aria-pressed="false">Manglish</button>
+      </div>
+    </div>
+    <a class="btn btn-ink" href="login.html" data-i18n="login">Login</a>
+  </div></nav>
 </header>
 
-<main>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <div class="badge">⚡ AI & Digital Tools Platform</div>
-
-        <h1>
-            Your AI & Digital Tools,
-            <span>One Place.</span>
-        </h1>
-
-        <p>
-            Create, edit, calculate and get things done faster
-            with powerful AI and digital tools — all in one place.
-        </p>
-
-        <div class="buttons">
-            <a href="dashboard.html" class="primary-btn">
-                Explore Tools →
-            </a>
-
-            <a href="login.html" class="secondary-btn">
-                Get Started
-            </a>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rise d1" data-i18n="eyebrow">AI &amp; Digital Tools Platform</p>
+        <h1 class="rise d2" id="heroTitle"></h1>
+        <p class="sub rise d3" data-i18n="heroSub">Image, AI, PDF, creator, student and calculator tools in one clean place — free to explore, no sign-up needed to look around.</p>
+        <div class="search-zone rise d4">
+          <form class="search-box" id="searchForm" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label for="toolSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i18n="searchLabel">Search tools</label>
+            <input id="toolSearch" type="search" autocomplete="off"/>
+            <span class="kbd" aria-hidden="true">/</span>
+            <button class="btn btn-primary" type="submit" style="min-height:46px" data-i18n="searchBtn">Search</button>
+          </form>
+          <div class="quick-results" id="quickResults" role="listbox" aria-label="Matching tools"></div>
         </div>
+        <div class="popular rise d5"><span data-i18n="popular">Popular:</span>
+          <button class="chip" type="button" data-search="Background Remover">Background Remover</button>
+          <button class="chip" type="button" data-search="AI Writer">AI Writer</button>
+          <button class="chip" type="button" data-search="Merge PDF">Merge PDF</button>
+          <button class="chip" type="button" data-search="EMI">EMI Calculator</button>
+        </div>
+        <div class="stats rise d6" aria-label="Platform highlights">
+          <div class="stat"><b><span data-count="6">0</span></b><span data-i18n="statCats">Categories</span></div>
+          <div class="stat"><b><span data-count="26">0</span></b><span data-i18n="statTools">Useful tools</span></div>
+          <div class="stat"><b><span data-count="100">0</span><i>%</i></b><span data-i18n="statFree">Free core tools</span></div>
+        </div>
+      </div>
+      <div class="rise d4" style="position:relative">
+        <div class="panel" aria-label="Popular tools preview">
+          <div class="panel-head"><b data-i18n="startHere">Start here</b><span class="live" data-i18n="allOpen">All tools open</span></div>
+          <div id="panelRows"></div>
+          <div class="panel-foot">
+            <span data-i18n="panelFoot">26 tools · 6 categories</span>
+            <a href="#categories"><span data-i18n="browseAll">Browse everything</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="float-chip a" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="chipNoSignup">No sign-up to browse</span></div>
+        <div class="float-chip b" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg><span data-i18n="chipPhone">Made for your phone</span></div>
+      </div>
     </div>
-</section>
+  </div>
 
-<div class="trust">
-    <div class="stat">
-        <strong>6+</strong>
-        <span>Tool Categories</span>
-    </div>
-
-    <div class="stat">
-        <strong>20+</strong>
-        <span>Useful Tools</span>
-    </div>
-
-    <div class="stat">
-        <strong>100% Free</strong>
-        <span>Core Tools</span>
-    </div>
-</div>
-
-<section id="tools">
+  <section id="featured" class="wrap" aria-labelledby="featuredHeading">
     <div class="section-head">
-        <h2 class="section-title">Everything You Need</h2>
-        <p class="section-subtitle">
-            Powerful tools. Simple experience.
-        </p>
+      <p class="eyebrow" data-i18n="featEyebrow">Featured</p>
+      <h2 id="featuredHeading" data-i18n="featTitle">The ones everyone opens first</h2>
+      <p data-i18n="featSub">Five favourites from the hub — tap any card to preview how it works.</p>
     </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </section>
 
-    <div class="tools">
-
-        <a href="image-tools.html" class="tool">
-            <div class="arrow">→</div>
-            <div class="icon">🖼️</div>
-            <h3>Image Tools</h3>
-            <p>Remove backgrounds, resize, compress and convert images.</p>
-        </a>
-
-        <a href="ai-tools-new.html" class="tool">
-            <div class="arrow">→</div>
-            <div class="icon">🤖</div>
-            <h3>AI Tools</h3>
-            <p>Write, rewrite, improve and generate useful content.</p>
-        </a>
-
-        <a href="pdf-tools.html" class="tool">
-            <div class="arrow">→</div>
-            <div class="icon">📄</div>
-            <h3>PDF Tools</h3>
-            <p>Merge, split, convert and optimize PDF files.</p>
-        </a>
-
-        <a href="creator-tools.html" class="tool">
-            <div class="arrow">→</div>
-            <div class="icon">🎬</div>
-            <h3>Creator Tools</h3>
-            <p>Generate reels, hooks, scripts, captions and hashtags.</p>
-        </a>
-
-        <a href="student-tools.html" class="tool">
-            <div class="arrow">→</div>
-            <div class="icon">📚</div>
-            <h3>Student Tools</h3>
-            <p>Create notes, study plans, questions and essays.</p>
-        </a>
-
-        <a href="calculator-tools.html" class="tool">
-            <div class="arrow">→</div>
-            <div class="icon">🧮</div>
-            <h3>Calculators</h3>
-            <p>Percentage, GST, EMI, age, discount and unit calculations.</p>
-        </a>
-
+  <!-- Tools grouped INSIDE their categories -->
+  <section id="categories" class="wrap" aria-labelledby="catHeading">
+    <div class="section-head split">
+      <div>
+        <p class="eyebrow" data-i18n="catEyebrow">Categories</p>
+        <h2 id="catHeading" data-i18n="catTitle">Pick a category, tools inside</h2>
+        <p data-i18n="catSub">Nothing dumped in one big list. Open a category and its tools are right there inside it.</p>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
     </div>
-</section>
-
-<section class="about" id="about">
-    <div class="about-box">
-        <h2 class="section-title">Built for Everyone</h2>
-        <p>
-            AI Unity Hub brings AI, image, PDF, creator,
-            student and calculation tools together in one
-            clean and simple platform.
-        </p>
+    <div class="explorer-bar">
+      <div id="filterChips" style="display:contents" role="group" aria-label="Filter by category"></div>
+      <div class="explorer-tools">
+        <button class="text-btn" type="button" id="expandAll" data-i18n="expandAll">Expand all</button>
+        <button class="text-btn" type="button" id="collapseAll" data-i18n="collapseAll">Collapse all</button>
+      </div>
     </div>
-</section>
-
-<section class="cta">
-    <div class="cta-box">
-        <h2>Everything. One Place.</h2>
-        <p>Start exploring the tools built to make your work easier.</p>
-        <a href="dashboard.html" class="primary-btn">
-            Explore AI Unity Hub →
-        </a>
+    <div class="cat-panels" id="catPanels"></div>
+    <div class="empty" id="emptyState" style="margin-top:16px">
+      <h3 data-i18n="noMatchTitle">No tools match that search</h3>
+      <p data-i18n="noMatchSub">Try a shorter word, or browse the full list instead.</p>
+      <button class="btn btn-ghost" type="button" id="clearSearch" data-i18n="showAll">Show all tools</button>
     </div>
-</section>
+  </section>
 
+  <section id="about" class="wrap" aria-labelledby="aboutHeading">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="whyEyebrow">Why AI Unity Hub</p>
+      <h2 id="aboutHeading" data-i18n="whyTitle">Simple on purpose</h2>
+      <p data-i18n="whySub">AI, image, PDF, creator, student and calculation tools together — without the mess.</p>
+    </div>
+    <div class="why">
+      <div class="why-item card"><span class="num">01</span><h3><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="why1t">Browse before you sign in</span></h3><p data-i18n="why1p">Every tool is listed openly with what it does. Login only comes up when a tool actually needs it — never as a surprise redirect.</p></div>
+      <div class="why-item card"><span class="num">02</span><h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="why2t">Free core tools</span></h3><p data-i18n="why2p">The everyday essentials — image fixes, PDF jobs, writing help and calculators — are free to use, with no card asked upfront.</p></div>
+      <div class="why-item card"><span class="num">03</span><h3><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="why3t">Made for your phone</span></h3><p data-i18n="why3p">Clean cards, big tap targets and search up top, so the right tool is two taps away on any screen size.</p></div>
+    </div>
+    <div class="cta">
+      <h2 data-i18n="ctaTitle">Everything. One place.</h2>
+      <p data-i18n="ctaSub">Start exploring the tools built to make your work easier.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="dashboard.html"><span data-i18n="ctaExplore">Explore AI Unity Hub</span> <svg class="icon" style="width:17px;height:17px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#categories" data-i18n="ctaCats">View Categories</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-    AI Unity Hub — by CK Izyaan
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">AI</span><span>AI <em>Unity Hub</em></span></a>
+        <p data-i18n="footerTag">AI and digital tools for creators, students and everyone in between — by CK Izyaan.</p>
+      </div>
+      <div><h4 data-i18n="footerExplore">Explore</h4><nav class="footer-links" aria-label="Explore">
+        <a href="#featured" data-i18n="navFeatured">Featured</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#about" data-i18n="navAbout">About</a>
+      </nav></div>
+      <div><h4 data-i18n="footerCats">Categories</h4><div class="footer-links" id="footerCats"></div></div>
+      <div><h4 data-i18n="footerPopular">Popular</h4><div class="footer-links" id="footerPopular"></div></div>
+    </div>
+    <div class="footer-base">
+      <p data-i18n="footerNote">© AI Unity Hub — by CK Izyaan.</p>
+      <p><a href="premium.html">Premium</a> · <a href="dashboard.html">Dashboard</a> · <a href="login.html">Login</a></p>
+    </div>
+  </div>
 </footer>
 
+<div class="scrim" id="scrim" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <span class="tile" id="dialogTile" aria-hidden="true"><svg class="icon" id="dialogIcon"><use href="#i-spark"/></svg></span>
+      <div><p class="cat-name" id="dialogCat"></p><h2 id="dialogTitle"></h2></div>
+      <button class="close-btn" id="closeDialog" aria-label="Close preview"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p id="dialogDesc"></p>
+    <div class="preview">
+      <svg class="icon" id="previewIcon" aria-hidden="true"><use href="#i-upload"/></svg>
+      <b id="previewTitle"></b><span id="previewHint"></span>
+    </div>
+    <p class="login-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+      <span data-i18n="loginNote">Browsing is open to everyone. If this tool needs an account to save your work, you will be asked here — after you have seen what it does.</span></p>
+    <div class="dialog-actions">
+      <a class="btn btn-primary" id="dialogOpen" href="dashboard.html" data-i18n="openLive">Open tool</a>
+      <button class="btn btn-ghost" type="button" id="backToTools" data-i18n="backTools">Back to tools</button>
+    </div>
+  </div>
+</div>
 
+<script>
+/* ================= i18n ================= */
+var LANG="en";
+var STR={
+en:{navFeatured:"Featured",navCategories:"Categories",navAbout:"About",login:"Login",language:"Language",
+ eyebrow:"AI & Digital Tools Platform",
+ heroTitle:'All your tools.<br/>Zero <span class="hl">clutter.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 60 3, 140 3, 197 8"/></svg></span>',
+ heroSub:"Image, AI, PDF, creator, student and calculator tools in one clean place — free to explore, no sign-up needed to look around.",
+ searchLabel:"Search tools",searchBtn:"Search",searchPh:"Search tools — try “background” or “EMI”",popular:"Popular:",
+ statCats:"Categories",statTools:"Useful tools",statFree:"Free core tools",
+ startHere:"Start here",allOpen:"All tools open",panelFoot:"26 tools · 6 categories",browseAll:"Browse everything",
+ chipNoSignup:"No sign-up to browse",chipPhone:"Made for your phone",free:"FREE",open:"Open",previewTool:"Preview tool",
+ featEyebrow:"Featured",featTitle:"The ones everyone opens first",featSub:"Five favourites from the hub — tap any card to preview how it works.",
+ catEyebrow:"Categories",catTitle:"Pick a category, tools inside",catSub:"Nothing dumped in one big list. Open a category and its tools are right there inside it.",
+ allTools:"All categories",expandAll:"Expand all",collapseAll:"Collapse all",toolsWord:"tools",
+ showing:function(a,b){return "Showing <b>"+a+"</b> of "+b+" tools"},
+ noMatchTitle:"No tools match that search",noMatchSub:"Try a shorter word, or browse the full list instead.",showAll:"Show all tools",
+ noQuick:function(q){return "No tool matches “"+q+"” yet. Try “PDF”, “writer” or “EMI”."},
+ whyEyebrow:"Why AI Unity Hub",whyTitle:"Simple on purpose",whySub:"AI, image, PDF, creator, student and calculation tools together — without the mess.",
+ why1t:"Browse before you sign in",why1p:"Every tool is listed openly with what it does. Login only comes up when a tool actually needs it — never as a surprise redirect.",
+ why2t:"Free core tools",why2p:"The everyday essentials — image fixes, PDF jobs, writing help and calculators — are free to use, with no card asked upfront.",
+ why3t:"Made for your phone",why3p:"Clean cards, big tap targets and search up top, so the right tool is two taps away on any screen size.",
+ ctaTitle:"Everything. One place.",ctaSub:"Start exploring the tools built to make your work easier.",ctaExplore:"Explore AI Unity Hub",ctaCats:"View Categories",
+ footerTag:"AI and digital tools for creators, students and everyone in between — by CK Izyaan.",
+ footerExplore:"Explore",footerCats:"Categories",footerPopular:"Popular",
+ footerNote:"© AI Unity Hub — by CK Izyaan.",liveSite:"",
+ loginNote:"Browsing is open to everyone. If this tool needs an account to save your work, you will be asked here — after you have seen what it does.",
+ openLive:"Open tool",backTools:"Back to tools",
+ actUpload:"Upload your file",actWrite:"Describe what you need",actCalc:"Enter your numbers",
+ tags:["Most loved","AI powered","Everyday hero","Instant answer","For creators"]},
+ml:{navFeatured:"ഫീച്ചേർഡ്",navCategories:"കാറ്റഗറികൾ",navAbout:"കുറിച്ച്",login:"ലോഗിൻ",language:"ഭാഷ",
+ eyebrow:"AI & ഡിജിറ്റൽ ടൂൾസ് പ്ലാറ്റ്‌ഫോം",
+ heroTitle:'എല്ലാ ടൂളുകളും.<br/>ഒരു <span class="hl">കുഴപ്പവുമില്ല.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 60 3, 140 3, 197 8"/></svg></span>',
+ heroSub:"ഇമേജ്, AI, PDF, ക്രിയേറ്റർ, വിദ്യാർത്ഥി, കാൽക്കുലേറ്റർ ടൂളുകൾ എല്ലാം ഒരു വൃത്തിയുള്ള സ്ഥലത്ത് — സൗജന്യമായി നോക്കാം, സൈൻ-അപ്പ് വേണ്ട.",
+ searchLabel:"ടൂളുകൾ തിരയുക",searchBtn:"തിരയുക",searchPh:"ടൂൾ തിരയുക — “background” അല്ലെങ്കിൽ “EMI”",popular:"ജനപ്രിയം:",
+ statCats:"കാറ്റഗറികൾ",statTools:"ഉപകാരപ്രദമായ ടൂളുകൾ",statFree:"സൗജന്യ പ്രധാന ടൂളുകൾ",
+ startHere:"ഇവിടെ തുടങ്ങൂ",allOpen:"എല്ലാ ടൂളുകളും തുറന്നിരിക്കുന്നു",panelFoot:"26 ടൂളുകൾ · 6 കാറ്റഗറികൾ",browseAll:"എല്ലാം കാണൂ",
+ chipNoSignup:"നോക്കാൻ സൈൻ-അപ്പ് വേണ്ട",chipPhone:"ഫോണിനായി ഉണ്ടാക്കിയത്",free:"സൗജന്യം",open:"തുറക്കൂ",previewTool:"ടൂൾ പ്രിവ്യൂ",
+ featEyebrow:"ഫീച്ചേർഡ്",featTitle:"എല്ലാവരും ആദ്യം തുറക്കുന്നവ",featSub:"ഹബ്ബിലെ അഞ്ച് പ്രിയപ്പെട്ടവ — ഏത് കാർഡിലും തട്ടി പ്രിവ്യൂ കാണൂ.",
+ catEyebrow:"കാറ്റഗറികൾ",catTitle:"കാറ്റഗറി തിരഞ്ഞെടുക്കൂ, ടൂളുകൾ ഉള്ളിൽ",catSub:"എല്ലാം ഒരു വലിയ ലിസ്റ്റിൽ ഇട്ടിട്ടില്ല. ഒരു കാറ്റഗറി തുറന്നാൽ അതിന്റെ ടൂളുകൾ അതിനുള്ളിൽ തന്നെ കാണാം.",
+ allTools:"എല്ലാ കാറ്റഗറികളും",expandAll:"എല്ലാം തുറക്കൂ",collapseAll:"എല്ലാം അടയ്ക്കൂ",toolsWord:"ടൂളുകൾ",
+ showing:function(a,b){return b+" ടൂളുകളിൽ <b>"+a+"</b> എണ്ണം കാണിക്കുന്നു"},
+ noMatchTitle:"ആ തിരച്ചിലിന് ടൂളുകളില്ല",noMatchSub:"ചെറിയ വാക്ക് ശ്രമിക്കൂ, അല്ലെങ്കിൽ മുഴുവൻ ലിസ്റ്റ് കാണൂ.",showAll:"എല്ലാ ടൂളുകളും കാണിക്കൂ",
+ noQuick:function(q){return "“"+q+"” എന്നതിന് ടൂളില്ല. “PDF”, “writer”, “EMI” ശ്രമിക്കൂ."},
+ whyEyebrow:"എന്തുകൊണ്ട് AI Unity Hub",whyTitle:"ലളിതം, മനഃപൂർവ്വം",whySub:"AI, ഇമേജ്, PDF, ക്രിയേറ്റർ, വിദ്യാർത്ഥി, കണക്കുകൂട്ടൽ ടൂളുകൾ ഒരുമിച്ച് — കുഴപ്പമില്ലാതെ.",
+ why1t:"സൈൻ ഇൻ ചെയ്യുന്നതിന് മുമ്പ് നോക്കൂ",why1p:"ഓരോ ടൂളും എന്ത് ചെയ്യുമെന്ന് തുറന്ന് കാണിച്ചിരിക്കുന്നു. ശരിക്കും വേണ്ടപ്പോൾ മാത്രം ലോഗിൻ ചോദിക്കും — പെട്ടെന്നുള്ള റീഡയറക്ട് ഇല്ല.",
+ why2t:"സൗജന്യ പ്രധാന ടൂളുകൾ",why2p:"ദിവസേന വേണ്ടവ — ഇമേജ്, PDF, എഴുത്ത് സഹായം, കാൽക്കുലേറ്ററുകൾ — സൗജന്യമാണ്, കാർഡ് ചോദിക്കില്ല.",
+ why3t:"ഫോണിനായി ഉണ്ടാക്കിയത്",why3p:"വൃത്തിയുള്ള കാർഡുകൾ, വലിയ ടാപ്പ് ബട്ടണുകൾ, മുകളിൽ സെർച്ച് — ഏത് സ്ക്രീനിലും രണ്ട് ടാപ്പിൽ ടൂൾ കിട്ടും.",
+ ctaTitle:"എല്ലാം. ഒരു സ്ഥലത്ത്.",ctaSub:"നിങ്ങളുടെ ജോലി എളുപ്പമാക്കാൻ ഉണ്ടാക്കിയ ടൂളുകൾ പരീക്ഷിച്ചു തുടങ്ങൂ.",ctaExplore:"AI Unity Hub പരീക്ഷിക്കൂ",ctaCats:"കാറ്റഗറികൾ കാണൂ",
+ footerTag:"ക്രിയേറ്റർമാർക്കും വിദ്യാർത്ഥികൾക്കും എല്ലാവർക്കുമുള്ള AI, ഡിജിറ്റൽ ടൂളുകൾ — CK Izyaan.",
+ footerExplore:"പര്യവേക്ഷണം",footerCats:"കാറ്റഗറികൾ",footerPopular:"ജനപ്രിയം",
+ footerNote:"© AI Unity Hub — by CK Izyaan.",liveSite:"",
+ loginNote:"എല്ലാവർക്കും തുറന്ന് നോക്കാം. ജോലി സേവ് ചെയ്യാൻ അക്കൗണ്ട് വേണമെങ്കിൽ, ടൂൾ എന്താണെന്ന് കണ്ടതിന് ശേഷം ഇവിടെ ചോദിക്കും.",
+ openLive:"ടൂൾ തുറക്കൂ",backTools:"ടൂളുകളിലേക്ക് മടങ്ങൂ",
+ actUpload:"ഫയൽ അപ്‌ലോഡ് ചെയ്യൂ",actWrite:"എന്താണ് വേണ്ടതെന്ന് പറയൂ",actCalc:"നമ്പറുകൾ നൽകൂ",
+ tags:["ഏറ്റവും പ്രിയം","AI ശക്തി","ദിവസേന ഹീറോ","ഉടൻ ഉത്തരം","ക്രിയേറ്റർമാർക്ക്"]},
+mg:{navFeatured:"Featured",navCategories:"Categories",navAbout:"About",login:"Login",language:"Bhasha",
+ eyebrow:"AI & Digital Tools Platform",
+ heroTitle:'Ella tools-um.<br/>Oru <span class="hl">kuzhappavum illa.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 60 3, 140 3, 197 8"/></svg></span>',
+ heroSub:"Image, AI, PDF, creator, student, calculator tools ellaam oru clean sthalathu — free aayi nokkaam, sign-up venda.",
+ searchLabel:"Tools search cheyyoo",searchBtn:"Search",searchPh:"Tool search cheyyoo — “background” allenkil “EMI”",popular:"Popular:",
+ statCats:"Categories",statTools:"Useful tools",statFree:"Free core tools",
+ startHere:"Ivide thudangoo",allOpen:"Ella tools-um open aanu",panelFoot:"26 tools · 6 categories",browseAll:"Ellaam kaanu",
+ chipNoSignup:"Nokkan sign-up venda",chipPhone:"Phone-inu vendi undaakkiyathu",free:"FREE",open:"Thurakku",previewTool:"Tool preview",
+ featEyebrow:"Featured",featTitle:"Ellavarum aadyam thurakkunnavay",featSub:"Hub-ile anchu favourites — ethu card-ilum thatti preview kaanu.",
+ catEyebrow:"Categories",catTitle:"Category edukku, tools ullil undu",catSub:"Ellaam oru valiya list-il ittittilla. Oru category thurannaal athinte tools athinullil thanne kaanam.",
+ allTools:"Ella categories-um",expandAll:"Ellaam thurakku",collapseAll:"Ellaam adaykku",toolsWord:"tools",
+ showing:function(a,b){return b+" tools-il <b>"+a+"</b> ennam kaanikkunnu"},
+ noMatchTitle:"Aa search-inu tools illa",noMatchSub:"Cheriya vaakku try cheyyoo, allenkil full list kaanu.",showAll:"Ella tools-um kaanikku",
+ noQuick:function(q){return "“"+q+"” enna-thinu tool illa. “PDF”, “writer”, “EMI” try cheyyoo."},
+ whyEyebrow:"Enthukondu AI Unity Hub",whyTitle:"Simple, manappoorvvam",whySub:"AI, image, PDF, creator, student, calculation tools orumichu — kuzhappamillaathe.",
+ why1t:"Sign in cheyyunnathinu munpu nokku",why1p:"Oro tool-um enthu cheyyumennu thurannu kaanichirikkunnu. Sherikkum vendappol mathram login chodikkum — pettannulla redirect illa.",
+ why2t:"Free core tools",why2p:"Divasena vendavay — image, PDF, ezhuthu sahaayam, calculators — free aanu, card chodikkilla.",
+ why3t:"Phone-inu vendi undaakkiyathu",why3p:"Clean cards, valiya tap buttons, mukalil search — ethu screen-ilum randu tap-il tool kittum.",
+ ctaTitle:"Ellaam. Oru sthalathu.",ctaSub:"Ningalude joli eluppamaakkan undaakkiya tools pareekshichu thudangoo.",ctaExplore:"AI Unity Hub pareekshikku",ctaCats:"Categories kaanu",
+ footerTag:"Creators-inum students-inum ellavarkkumulla AI, digital tools — CK Izyaan.",
+ footerExplore:"Explore",footerCats:"Categories",footerPopular:"Popular",
+ footerNote:"© AI Unity Hub — by CK Izyaan.",liveSite:"",
+ loginNote:"Ellavarkkum thurannu nokkaam. Joli save cheyyaan account venamenkil, tool enthaanennu kandathinu shesham ivide chodikkum.",
+ openLive:"Tool thurakku",backTools:"Tools-ilekku madangu",
+ actUpload:"File upload cheyyoo",actWrite:"Enthaanu vendathennu parayoo",actCalc:"Numbers nalkoo",
+ tags:["Ettavum priyam","AI power","Divasena hero","Udan utharam","Creators-inu"]}
+};
+function S(){return STR[LANG]}
+
+/* ================= data ================= */
+var CATEGORIES=[
+ {id:"image",page:"image-tools.html",icon:"i-image",tc:"#3b82f6",
+  name:{en:"Image Tools",ml:"ഇമേജ് ടൂളുകൾ",mg:"Image Tools"},
+  blurb:{en:"Remove backgrounds, resize, compress and convert images.",ml:"ബാക്ക്ഗ്രൗണ്ട് നീക്കം ചെയ്യുക, വലുപ്പം മാറ്റുക, കംപ്രസ് ചെയ്യുക, ഫോർമാറ്റ് മാറ്റുക.",mg:"Background remove cheyyaan, resize, compress, convert cheyyaan."}},
+ {id:"ai",page:"ai-tools-new.html",icon:"i-spark",tc:"#9b6bff",
+  name:{en:"AI Tools",ml:"AI ടൂളുകൾ",mg:"AI Tools"},
+  blurb:{en:"Write, rewrite, improve and generate useful content.",ml:"എഴുതുക, വീണ്ടും എഴുതുക, മെച്ചപ്പെടുത്തുക, ഉള്ളടക്കം ഉണ്ടാക്കുക.",mg:"Ezhuthaan, rewrite cheyyaan, improve cheyyaan, content undaakkaan."}},
+ {id:"pdf",page:"pdf-tools.html",icon:"i-file",tc:"#ff6a3d",
+  name:{en:"PDF Tools",ml:"PDF ടൂളുകൾ",mg:"PDF Tools"},
+  blurb:{en:"Merge, split, convert and optimize PDF files.",ml:"PDF ഫയലുകൾ ചേർക്കുക, വേർതിരിക്കുക, മാറ്റുക, ചെറുതാക്കുക.",mg:"PDF files merge, split, convert, cheruthaakkaan."}},
+ {id:"creator",page:"creator-tools.html",icon:"i-clapper",tc:"#e34fc0",
+  name:{en:"Creator Tools",ml:"ക്രിയേറ്റർ ടൂളുകൾ",mg:"Creator Tools"},
+  blurb:{en:"Generate reels, hooks, scripts, captions and hashtags.",ml:"റീൽസ്, ഹൂക്കുകൾ, സ്ക്രിപ്റ്റുകൾ, ക്യാപ്ഷനുകൾ, ഹാഷ്ടാഗുകൾ ഉണ്ടാക്കുക.",mg:"Reels, hooks, scripts, captions, hashtags undaakkaan."}},
+ {id:"student",page:"student-tools.html",icon:"i-book",tc:"#1db981",
+  name:{en:"Student Tools",ml:"വിദ്യാർത്ഥി ടൂളുകൾ",mg:"Student Tools"},
+  blurb:{en:"Create notes, study plans, questions and essays.",ml:"നോട്ടുകൾ, സ്റ്റഡി പ്ലാനുകൾ, ചോദ്യങ്ങൾ, ഉപന്യാസങ്ങൾ ഉണ്ടാക്കുക.",mg:"Notes, study plans, questions, essays undaakkaan."}},
+ {id:"calc",page:"calculator-tools.html",icon:"i-calc",tc:"#f0a020",
+  name:{en:"Calculators",ml:"കാൽക്കുലേറ്ററുകൾ",mg:"Calculators"},
+  blurb:{en:"Percentage, GST, EMI, age, discount and unit calculations.",ml:"ശതമാനം, GST, EMI, പ്രായം, ഡിസ്കൗണ്ട്, യൂണിറ്റ് കണക്കുകൾ.",mg:"Percentage, GST, EMI, age, discount, unit calculations."}}
+];
+function T(name,cat,action,en,ml,mg,hen,hml,hmg){return{name:name,cat:cat,action:action,desc:{en:en,ml:ml,mg:mg},hint:{en:hen,ml:hml,mg:hmg}}}
+var TOOLS=[
+ T("Background Remover","image","upload","Cut out the subject and get a clean transparent PNG.","സബ്ജക്റ്റ് വേർതിരിച്ച് വൃത്തിയുള്ള ട്രാൻസ്പരന്റ് PNG കിട്ടും.","Subject verthirichu clean transparent PNG kittum.","Drop an image here, or tap to choose one from your phone.","ഇമേജ് ഇവിടെ ഇടൂ, അല്ലെങ്കിൽ ഫോണിൽ നിന്ന് തിരഞ്ഞെടുക്കൂ.","Image ivide idu, allenkil phone-il ninnu thiranjedukku."),
+ T("Image Resizer","image","upload","Resize photos to exact pixels for posts, forms and profiles.","പോസ്റ്റുകൾക്കും ഫോമുകൾക്കും പ്രൊഫൈലിനും കൃത്യമായ പിക്സലിൽ ഫോട്ടോ മാറ്റൂ.","Posts-inum forms-inum profile-inum exact pixel-il photo maattu.","Drop an image here, then pick a size preset.","ഇമേജ് ഇവിടെ ഇടൂ, പിന്നെ സൈസ് തിരഞ്ഞെടുക്കൂ.","Image ivide idu, pinne size thiranjedukku."),
+ T("Image Compressor","image","upload","Shrink file size while keeping the picture looking sharp.","ചിത്രം വ്യക്തമായി നിലനിർത്തി ഫയൽ സൈസ് ചെറുതാക്കൂ.","Chithram clear aayi vechu file size cheruthaakku.","Drop an image here and choose a quality level.","ഇമേജ് ഇവിടെ ഇടൂ, ക്വാളിറ്റി തിരഞ്ഞെടുക്കൂ.","Image ivide idu, quality thiranjedukku."),
+ T("Image Converter","image","upload","Convert between JPG, PNG and WebP in one tap.","ഒരു ടാപ്പിൽ JPG, PNG, WebP എന്നിവയ്ക്കിടയിൽ മാറ്റൂ.","Oru tap-il JPG, PNG, WebP ennivaykkidayil maattu.","Drop an image here and pick the output format.","ഇമേജ് ഇവിടെ ഇടൂ, ഔട്ട്പുട്ട് ഫോർമാറ്റ് തിരഞ്ഞെടുക്കൂ.","Image ivide idu, output format thiranjedukku."),
+ T("AI Writer","ai","write","Draft posts, letters and paragraphs from a short prompt.","ചെറിയ പ്രോംപ്റ്റിൽ നിന്ന് പോസ്റ്റുകളും കത്തുകളും ഖണ്ഡികകളും എഴുതൂ.","Cheriya prompt-il ninnu posts-um letters-um paragraphs-um ezhuthu.","Describe what you need, pick a tone, and generate.","എന്താണ് വേണ്ടതെന്ന് പറയൂ, ടോൺ തിരഞ്ഞെടുത്ത് ഉണ്ടാക്കൂ.","Enthaanu vendathennu parayoo, tone thiranjeduthu undaakku."),
+ T("AI Rewriter","ai","write","Say the same thing in fresher, clearer words.","അതേ കാര്യം പുതിയ, വ്യക്തമായ വാക്കുകളിൽ പറയൂ.","Athe kaaryam puthiya, clear vaakkukalil parayoo.","Paste your text and choose how much to change.","ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്ത് എത്ര മാറ്റണമെന്ന് തിരഞ്ഞെടുക്കൂ.","Text paste cheythu ethra maattanamenna thiranjedukku."),
+ T("Grammar Improver","ai","write","Fix grammar and polish sentences before you send them.","അയയ്ക്കുന്നതിന് മുമ്പ് ഗ്രാമർ ശരിയാക്കി വാക്യങ്ങൾ മെച്ചപ്പെടുത്തൂ.","Ayakkunnathinu munpu grammar shariyaakki sentences polish cheyyoo.","Paste a sentence or paragraph to check it.","പരിശോധിക്കാൻ ഒരു വാക്യമോ ഖണ്ഡികയോ പേസ്റ്റ് ചെയ്യൂ.","Check cheyyaan oru sentence allenkil paragraph paste cheyyoo."),
+ T("Text Summarizer","ai","write","Turn long articles and notes into short key points.","നീണ്ട ലേഖനങ്ങളും നോട്ടുകളും ചെറിയ പ്രധാന പോയിന്റുകളാക്കൂ.","Neenda articles-um notes-um cheriya key points aakku.","Paste long text and pick a summary length.","നീണ്ട ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്ത് സംഗ്രഹത്തിന്റെ നീളം തിരഞ്ഞെടുക്കൂ.","Neenda text paste cheythu summary length thiranjedukku."),
+ T("Merge PDF","pdf","upload","Combine several PDFs into one tidy document.","പല PDF-കളും ഒരു വൃത്തിയുള്ള ഡോക്യുമെന്റാക്കൂ.","Pala PDF-kalum oru clean document aakku.","Add two or more PDF files, then arrange the order.","രണ്ടോ അതിലധികമോ PDF ചേർത്ത് ക്രമം ശരിയാക്കൂ.","Rando athiladhikamo PDF cherthu order shariyaakku."),
+ T("Split PDF","pdf","upload","Pull out single pages or ranges from a PDF.","PDF-ൽ നിന്ന് ഒറ്റ പേജുകളോ റേഞ്ചുകളോ എടുക്കൂ.","PDF-il ninnu otta pages-o ranges-o edukku.","Drop a PDF here and select the pages you need.","PDF ഇവിടെ ഇടൂ, വേണ്ട പേജുകൾ തിരഞ്ഞെടുക്കൂ.","PDF ivide idu, venda pages thiranjedukku."),
+ T("PDF Converter","pdf","upload","Convert PDFs to images and documents, and back.","PDF-കൾ ഇമേജുകളും ഡോക്യുമെന്റുകളുമാക്കൂ, തിരിച്ചും.","PDF-kal images-um documents-um aakku, thirichum.","Drop a file here and choose the output type.","ഫയൽ ഇവിടെ ഇടൂ, ഔട്ട്പുട്ട് തരം തിരഞ്ഞെടുക്കൂ.","File ivide idu, output type thiranjedukku."),
+ T("Compress PDF","pdf","upload","Make PDFs small enough to share anywhere.","എവിടെയും ഷെയർ ചെയ്യാൻ പാകത്തിൽ PDF ചെറുതാക്കൂ.","Evideyum share cheyyaan paakathil PDF cheruthaakku.","Drop a PDF here and pick a compression level.","PDF ഇവിടെ ഇടൂ, കംപ്രഷൻ ലെവൽ തിരഞ്ഞെടുക്കൂ.","PDF ivide idu, compression level thiranjedukku."),
+ T("Caption Generator","creator","write","Ready-to-post captions for reels and photos.","റീൽസിനും ഫോട്ടോകൾക്കും പോസ്റ്റ് ചെയ്യാൻ തയ്യാറായ ക്യാപ്ഷനുകൾ.","Reels-inum photos-inum post cheyyaan ready captions.","Describe your post and pick a style.","പോസ്റ്റ് വിവരിച്ച് സ്റ്റൈൽ തിരഞ്ഞെടുക്കൂ.","Post vivarichu style thiranjedukku."),
+ T("Hashtag Generator","creator","write","Relevant hashtag sets matched to your topic.","വിഷയത്തിന് ചേർന്ന ഹാഷ്ടാഗ് സെറ്റുകൾ.","Vishayathinu cherna hashtag sets.","Type your topic to get a hashtag set.","ഹാഷ്ടാഗ് സെറ്റ് കിട്ടാൻ വിഷയം ടൈപ്പ് ചെയ്യൂ.","Hashtag set kittaan vishayam type cheyyoo."),
+ T("Reel Hook Generator","creator","write","Scroll-stopping opening lines for short videos.","ഷോർട്ട് വീഡിയോകൾക്ക് സ്ക്രോൾ നിർത്തുന്ന തുടക്ക വരികൾ.","Short videos-inu scroll nirthunna opening lines.","Share your video idea to get hook options.","ഹൂക്ക് ഓപ്ഷനുകൾക്ക് വീഡിയോ ആശയം പറയൂ.","Hook options-inu video idea parayoo."),
+ T("Script Writer","creator","write","Short scripts with a hook, body and call to action.","ഹൂക്ക്, ബോഡി, കോൾ ടു ആക്ഷൻ ഉള്ള ചെറിയ സ്ക്രിപ്റ്റുകൾ.","Hook, body, call to action ulla cheriya scripts.","Give a topic and duration to draft a script.","സ്ക്രിപ്റ്റിന് വിഷയവും ദൈർഘ്യവും നൽകൂ.","Script-inu vishayavum duration-um nalkoo."),
+ T("Notes Generator","student","write","Clean study notes from a topic or chapter.","ഒരു വിഷയത്തിൽ നിന്നോ അധ്യായത്തിൽ നിന്നോ വൃത്തിയുള്ള സ്റ്റഡി നോട്ടുകൾ.","Oru vishayathil ninno chapter-il ninno clean study notes.","Enter a topic to generate structured notes.","ക്രമീകൃത നോട്ടുകൾക്ക് ഒരു വിഷയം നൽകൂ.","Structured notes-inu oru vishayam nalkoo."),
+ T("Study Planner","student","write","A day-by-day plan that fits your exam date.","പരീക്ഷാ തീയതിക്ക് ചേർന്ന ദിവസേനയുള്ള പ്ലാൻ.","Exam date-inu cherna day-by-day plan.","Add subjects and your exam date to build a plan.","പ്ലാൻ ഉണ്ടാക്കാൻ വിഷയങ്ങളും പരീക്ഷാ തീയതിയും ചേർക്കൂ.","Plan undaakkaan subjects-um exam date-um cherkku."),
+ T("Essay Writer","student","write","Structured essays with introduction and conclusion.","ആമുഖവും ഉപസംഹാരവുമുള്ള ക്രമീകൃത ഉപന്യാസങ്ങൾ.","Introduction-um conclusion-um ulla structured essays.","Enter the essay topic and word count.","ഉപന്യാസ വിഷയവും വാക്കുകളുടെ എണ്ണവും നൽകൂ.","Essay topic-um word count-um nalkoo."),
+ T("Question Generator","student","write","Practice questions from any topic, with answers.","ഏത് വിഷയത്തിൽ നിന്നും ഉത്തരങ്ങളോടെ പ്രാക്ടീസ് ചോദ്യങ്ങൾ.","Ethu vishayathil ninnnum answers-ode practice questions.","Enter a topic to generate practice questions.","പ്രാക്ടീസ് ചോദ്യങ്ങൾക്ക് ഒരു വിഷയം നൽകൂ.","Practice questions-inu oru vishayam nalkoo."),
+ T("Percentage Calculator","calc","calc","Percentages, increases and decreases in seconds.","ശതമാനം, വർദ്ധനവ്, കുറവ് എന്നിവ സെക്കൻഡുകളിൽ.","Percentage, increase, decrease enniva seconds-il.","Enter two numbers to see the percentage instantly.","ശതമാനം ഉടൻ കാണാൻ രണ്ട് നമ്പറുകൾ നൽകൂ.","Percentage udan kaanaan randu numbers nalkoo."),
+ T("GST Calculator","calc","calc","Add or remove GST and see the tax split.","GST ചേർക്കുകയോ നീക്കുകയോ ചെയ്ത് ടാക്സ് വിഭജനം കാണൂ.","GST cherkkukayo neekkukayo cheythu tax split kaanu.","Enter an amount and pick the GST rate.","തുക നൽകി GST നിരക്ക് തിരഞ്ഞെടുക്കൂ.","Thuka nalki GST rate thiranjedukku."),
+ T("EMI Calculator","calc","calc","Monthly instalments for loans of any size.","ഏത് വലുപ്പത്തിലുള്ള വായ്പയ്ക്കും പ്രതിമാസ തവണകൾ.","Ethu valuppamulla loan-inum monthly instalments.","Enter loan amount, interest rate and tenure.","വായ്പാ തുക, പലിശ നിരക്ക്, കാലാവധി എന്നിവ നൽകൂ.","Loan amount, interest rate, tenure enniva nalkoo."),
+ T("Age Calculator","calc","calc","Exact age in years, months and days.","വർഷങ്ങളിലും മാസങ്ങളിലും ദിവസങ്ങളിലും കൃത്യമായ പ്രായം.","Years-ilum months-ilum days-ilum exact age.","Pick a date of birth to calculate the age.","പ്രായം കണക്കാക്കാൻ ജനനത്തീയതി തിരഞ്ഞെടുക്കൂ.","Age calculate cheyyaan date of birth thiranjedukku."),
+ T("Discount Calculator","calc","calc","Final price and savings on any offer.","ഏത് ഓഫറിലും അന്തിമ വിലയും ലാഭവും.","Ethu offer-ilum final price-um savings-um.","Enter the price and discount percentage.","വിലയും ഡിസ്കൗണ്ട് ശതമാനവും നൽകൂ.","Price-um discount percentage-um nalkoo."),
+ T("Unit Converter","calc","calc","Length, weight, temperature and more, converted fast.","നീളം, ഭാരം, താപനില തുടങ്ങിയവ വേഗത്തിൽ മാറ്റൂ.","Length, weight, temperature thudangiyava vegathil maattu.","Enter a value and choose the units.","ഒരു മൂല്യം നൽകി യൂണിറ്റുകൾ തിരഞ്ഞെടുക്കൂ.","Oru value nalki units thiranjedukku.")
+];
+var catById={};CATEGORIES.forEach(function(c){catById[c.id]=c});
+function toolsIn(id){return TOOLS.filter(function(t){return t.cat===id})}
+function iconSvg(id,cls){return '<svg class="icon'+(cls?" "+cls:"")+'" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
+function tile(c){return '<span class="tile" style="--tc:'+c.tc+'">'+iconSvg(c.icon)+'</span>'}
+function toolIdx(name){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].name===name)return i;return 0}
+function catName(c){return c.name[LANG]} function catBlurb(c){return c.blurb[LANG]}
+
+/* ================= state ================= */
+var activeCat="all", query="";
+var openCats={image:true}; /* first category open by default */
+var POPULAR=["Background Remover","AI Writer","Merge PDF","EMI Calculator"];
+
+/* ================= renderers ================= */
+function renderPanel(){
+ document.getElementById("panelRows").innerHTML=POPULAR.map(function(n){
+  var t=TOOLS[toolIdx(n)],c=catById[t.cat];
+  return '<button type="button" class="panel-row" data-tool="'+toolIdx(n)+'">'+tile(c)+
+   '<span><b>'+esc(t.name)+'</b><small>'+esc(catName(c))+' · '+esc(S().free)+'</small></span>'+iconSvg("i-arrow","arrow")+'</button>';
+ }).join("");
+}
+var featured=[
+ {name:"Background Remover",big:true,extra:'<div class="mini"><div class="checker"><span class="subject">'+iconSvg("i-image")+'</span></div></div>'},
+ {name:"AI Writer",extra:'<div class="mini-light"><div class="mini-row"><span class="bar" style="width:72%"></span><small>Draft</small></div><div class="mini-row"><span class="bar" style="width:48%"></span><small>Tone</small></div></div>'},
+ {name:"Merge PDF",extra:'<div class="mini-light"><div class="mini-row">Document 1.pdf<small>4 pages</small></div><div class="mini-row">Document 2.pdf<small>2 pages</small></div></div>'},
+ {name:"EMI Calculator",extra:'<div class="mini-light"><div class="mini-row">Monthly EMI<small>₹18,643</small></div><div class="mini-row"><span class="bar" style="width:64%"></span><small>5 yrs</small></div></div>'},
+ {name:"Caption Generator",extra:'<div class="mini-light"><div class="mini-row">“POV: the edit finally…”<small>Reel</small></div><div class="mini-row">#creator #reels<small>12 tags</small></div></div>'}
+];
+function renderFeatured(){
+ document.getElementById("featGrid").innerHTML=featured.map(function(f,i){
+  var t=TOOLS[toolIdx(f.name)];
+  return '<button type="button" class="card feat'+(f.big?" big":"")+'" data-tool="'+toolIdx(f.name)+'">'+
+   '<span class="tag">'+esc(S().tags[i])+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc[LANG])+'</p>'+f.extra+
+   '<span class="go">'+esc(S().previewTool)+' '+iconSvg("i-arrow")+'</span></button>';
+ }).join("");
+}
+function renderFilterChips(){
+ var all=[{id:"all",icon:"i-grid",label:S().allTools}].concat(CATEGORIES.map(function(c){return{id:c.id,icon:c.icon,label:catName(c)}}));
+ document.getElementById("filterChips").innerHTML=all.map(function(c){
+  return '<button type="button" class="filter-chip'+(activeCat===c.id?" active":"")+'" data-filter="'+c.id+'" aria-pressed="'+(activeCat===c.id)+'">'+
+   iconSvg(c.icon)+esc(c.label)+'</button>'}).join("");
+}
+function toolMatches(t){
+ if(!query)return true;
+ var hay=(t.name+" "+t.desc.en+" "+t.desc.ml+" "+t.desc.mg+" "+catById[t.cat].name.en+" "+catById[t.cat].name.ml).toLowerCase();
+ return query.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)!==-1});
+}
+function renderPanels(){
+ var totalShown=0;
+ var html=CATEGORIES.map(function(c,i){
+  var tools=toolsIn(c.id).filter(toolMatches);
+  var visible=(activeCat==="all"||activeCat===c.id)&&tools.length>0;
+  if(visible)totalShown+=tools.length;
+  var isOpen=visible&&(query?true:!!openCats[c.id]);
+  var cards=tools.map(function(t,j){
+   return '<button type="button" class="card tool-card" data-tool="'+TOOLS.indexOf(t)+'" style="--d:'+(j*70)+'ms">'+
+    '<span class="tool-top">'+tile(c)+'<span class="free-tag">'+esc(S().free)+'</span></span>'+
+    '<h3>'+esc(t.name)+'</h3><p>'+esc(t.desc[LANG])+'</p>'+
+    '<span class="tool-meta"><span class="open">'+esc(S().open)+' '+iconSvg("i-arrow")+'</span></span></button>';
+  }).join("");
+  return '<div class="cat-panel'+(isOpen?" open":"")+(visible?"":" hidden-panel")+'" data-panel="'+c.id+'" style="--tc:'+c.tc+'">'+
+   '<button type="button" class="cat-head" data-toggle-cat="'+c.id+'" aria-expanded="'+isOpen+'" aria-controls="cat-body-'+c.id+'">'+
+    tile(c)+
+    '<span><span class="cat-title-row"><span class="cat-num">0'+(i+1)+'</span><h3>'+esc(catName(c))+'</h3></span>'+
+    '<span class="cat-blurb" style="display:block">'+esc(catBlurb(c))+'</span></span>'+
+    '<span class="cat-count">'+tools.length+' '+esc(S().toolsWord)+'</span>'+
+    '<span class="cat-chevron">'+iconSvg("i-chevron")+'</span></button>'+
+   '<div class="cat-body" id="cat-body-'+c.id+'"><div class="cat-body-inner"><div class="cat-tools">'+
+    '<div class="tool-grid">'+cards+'</div></div></div></div></div>';
+ }).join("");
+ document.getElementById("catPanels").innerHTML=html;
+ document.getElementById("emptyState").classList.toggle("show",totalShown===0);
+ document.getElementById("resultCount").innerHTML=S().showing(totalShown,TOOLS.length);
+}
+function renderFooter(){
+ document.getElementById("footerCats").innerHTML=CATEGORIES.map(function(c){
+  return '<a href="'+c.page+'">'+esc(catName(c))+'</a>'}).join("");
+ document.getElementById("footerPopular").innerHTML=POPULAR.map(function(n){
+  return '<button type="button" data-tool="'+toolIdx(n)+'">'+esc(n)+'</button>'}).join("");
+}
+function applyStatic(){
+ document.querySelectorAll("[data-i18n]").forEach(function(el){
+  var v=S()[el.getAttribute("data-i18n")];
+  if(typeof v==="string")el.textContent=v;
+ });
+ document.getElementById("heroTitle").innerHTML=S().heroTitle;
+ document.getElementById("toolSearch").placeholder=S().searchPh;
+}
+function renderAll(){applyStatic();renderPanel();renderFeatured();renderFilterChips();renderPanels();renderFooter()}
+
+/* ================= language switch (smooth fade) ================= */
+function setLang(lang){
+ if(lang===LANG)return;
+ document.documentElement.classList.add("lang-switching");
+ setTimeout(function(){
+  LANG=lang;
+  document.documentElement.setAttribute("data-lang",lang);
+  document.documentElement.lang=(lang==="ml"?"ml":"en");
+  document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+   var on=b.getAttribute("data-lang-btn")===lang;
+   b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));
+  });
+  renderAll();renderQuick();
+  if(currentTool!==null&&scrim.classList.contains("open"))fillDialog(currentTool);
+  document.documentElement.classList.remove("lang-switching");
+ },230);
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-lang-btn]");
+ if(b)setLang(b.getAttribute("data-lang-btn"));
+});
+
+/* ================= theme toggle (dark premium / light) ================= */
+var themeBtn=document.getElementById("themeBtn");
+function syncThemeBtn(){
+ var dark=document.documentElement.getAttribute("data-theme")==="dark";
+ themeBtn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark premium theme");
+}
+themeBtn.addEventListener("click",function(){
+ var root=document.documentElement;
+ root.classList.add("theming");
+ root.setAttribute("data-theme",root.getAttribute("data-theme")==="dark"?"light":"dark");
+ syncThemeBtn();
+ setTimeout(function(){root.classList.remove("theming")},600);
+});
+syncThemeBtn();
+
+/* ================= category panels: expand / collapse ================= */
+function togglePanel(id){
+ var panel=document.querySelector('[data-panel="'+id+'"]');
+ if(!panel)return;
+ var willOpen=!panel.classList.contains("open");
+ openCats[id]=willOpen;
+ panel.classList.toggle("open",willOpen);
+ var head=panel.querySelector(".cat-head");
+ if(head)head.setAttribute("aria-expanded",String(willOpen));
+}
+document.getElementById("catPanels").addEventListener("click",function(e){
+ var head=e.target.closest("[data-toggle-cat]");
+ if(head)togglePanel(head.getAttribute("data-toggle-cat"));
+});
+document.getElementById("expandAll").addEventListener("click",function(){
+ CATEGORIES.forEach(function(c){openCats[c.id]=true});renderPanels();
+});
+document.getElementById("collapseAll").addEventListener("click",function(){
+ CATEGORIES.forEach(function(c){openCats[c.id]=false});renderPanels();
+});
+function gotoCategory(id){
+ activeCat="all";query="";document.getElementById("toolSearch").value="";
+ openCats[id]=true;renderFilterChips();renderPanels();
+ document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+ setTimeout(function(){
+  var p=document.querySelector('[data-panel="'+id+'"]');
+  if(p)p.scrollIntoView({behavior:"smooth",block:"center"});
+ },450);
+}
+document.addEventListener("click",function(e){
+ var g=e.target.closest("[data-goto-cat]");
+ if(g)gotoCategory(g.getAttribute("data-goto-cat"));
+});
+document.getElementById("filterChips").addEventListener("click",function(e){
+ var b=e.target.closest("[data-filter]");if(!b)return;
+ activeCat=b.getAttribute("data-filter");
+ if(activeCat!=="all")openCats[activeCat]=true;
+ renderFilterChips();renderPanels();
+});
+
+/* ================= search ================= */
+var searchInput=document.getElementById("toolSearch"),quick=document.getElementById("quickResults");
+function renderQuick(){
+ var q=searchInput.value.trim();
+ if(!q){quick.classList.remove("show");quick.innerHTML="";return}
+ var hits=TOOLS.filter(toolMatches).slice(0,6);
+ quick.innerHTML=hits.length?hits.map(function(t){
+   return '<button type="button" role="option" data-tool="'+TOOLS.indexOf(t)+'">'+iconSvg(catById[t.cat].icon)+"<span>"+esc(t.name)+'</span><span class="qr-cat">'+esc(catName(catById[t.cat]))+"</span></button>"}).join("")
+  :'<p class="qr-empty">'+esc(S().noQuick(q))+'</p>';
+ quick.classList.add("show");
+}
+searchInput.addEventListener("input",function(){
+ query=searchInput.value.trim();renderQuick();renderPanels();
+});
+searchInput.addEventListener("focus",renderQuick);
+document.addEventListener("click",function(e){if(!e.target.closest(".search-zone"))quick.classList.remove("show")});
+document.getElementById("searchForm").addEventListener("submit",function(e){
+ e.preventDefault();quick.classList.remove("show");
+ document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+});
+document.querySelectorAll("[data-search]").forEach(function(chip){
+ chip.addEventListener("click",function(){
+  searchInput.value=chip.getAttribute("data-search");query=searchInput.value;activeCat="all";
+  renderFilterChips();renderPanels();
+  document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+ });
+});
+document.getElementById("clearSearch").addEventListener("click",function(){
+ searchInput.value="";query="";activeCat="all";renderFilterChips();renderPanels();
+});
+document.addEventListener("keydown",function(e){
+ if(e.key==="/"&&document.activeElement!==searchInput&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+  e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});searchInput.focus();
+ }
+});
+
+/* ================= pop-up: smooth spring in, smooth fade/scale out ================= */
+var scrim=document.getElementById("scrim"),lastFocus=null,currentTool=null;
+var ACTION={upload:{icon:"i-upload",key:"actUpload"},write:{icon:"i-pen",key:"actWrite"},calc:{icon:"i-calc",key:"actCalc"}};
+function fillDialog(idx){
+ var t=TOOLS[idx];if(!t)return;var c=catById[t.cat];currentTool=idx;
+ document.getElementById("dialogCat").textContent=catName(c);
+ document.getElementById("dialogTitle").textContent=t.name;
+ document.getElementById("dialogDesc").textContent=t.desc[LANG];
+ document.getElementById("dialogIcon").innerHTML='<use href="#'+c.icon+'"/>';
+ document.getElementById("dialogTile").style.setProperty("--tc",c.tc);
+ var a=ACTION[t.action];
+ document.getElementById("previewIcon").innerHTML='<use href="#'+a.icon+'"/>';
+ document.getElementById("previewTitle").textContent=S()[a.key];
+ document.getElementById("previewHint").textContent=t.hint[LANG];
+ document.getElementById("dialogOpen").href=c.page;
+}
+function openTool(idx){
+ lastFocus=document.activeElement;
+ fillDialog(idx);
+ quick.classList.remove("show");
+ scrim.hidden=false;
+ void scrim.offsetWidth; /* reflow so the enter transition runs */
+ scrim.classList.add("open");
+ document.body.style.overflow="hidden";
+ document.getElementById("closeDialog").focus();
+}
+function closeTool(){
+ if(!scrim.classList.contains("open"))return;
+ scrim.classList.remove("open"); /* CSS animates opacity + scale/translate out */
+ setTimeout(function(){if(!scrim.classList.contains("open"))scrim.hidden=true},400);
+ document.body.style.overflow="";
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-tool]");
+ if(el)openTool(Number(el.getAttribute("data-tool")));
+});
+document.getElementById("closeDialog").addEventListener("click",closeTool);
+document.getElementById("backToTools").addEventListener("click",closeTool);
+scrim.addEventListener("click",function(e){if(e.target===scrim)closeTool()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeTool();quick.classList.remove("show")}});
+
+/* ================= mobile menu / header / reveal / count-up ================= */
+var menuBtn=document.getElementById("menuBtn"),mobileNav=document.getElementById("mobileNav");
+menuBtn.addEventListener("click",function(){
+ var open=mobileNav.classList.toggle("open");
+ menuBtn.setAttribute("aria-expanded",String(open));
+ menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
+ menuBtn.innerHTML=iconSvg(open?"i-close":"i-menu");
+});
+mobileNav.addEventListener("click",function(e){
+ if(e.target.closest("a")){mobileNav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.innerHTML=iconSvg("i-menu")}
+});
+var header=document.getElementById("siteHeader");
+function onScroll(){header.classList.toggle("scrolled",window.scrollY>16)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if("IntersectionObserver" in window&&!reduced){
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+ },{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+}else{
+ document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
+}
+document.querySelectorAll("[data-count]").forEach(function(el){
+ var target=Number(el.getAttribute("data-count"));
+ if(reduced){el.textContent=target;return}
+ var start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1300,1);
+  el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+  if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step);
+});
+
+renderAll();
+</script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
@@ -760,7 +981,6 @@ a:focus-visible {
         const registration = await navigator.serviceWorker.register("./sw.js", {
           updateViaCache: "none"
         });
-        // Check for a new version whenever the app is opened.
         await registration.update();
       } catch (error) {
         console.error("PWA service worker update failed:", error);
