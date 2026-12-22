@@ -117,8 +117,8 @@ html[data-theme="dark"] .btn-ink{background:#f2f6ff;color:#0b1526}
 .hero::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-260px;top:-380px;background:radial-gradient(circle,var(--glow1),transparent 65%);pointer-events:none}
 .hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:-240px;bottom:-340px;background:radial-gradient(circle,var(--glow2),transparent 65%);pointer-events:none}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:center}.hero-grid>*{min-width:0}
-.rise{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
+.rise{opacity:1;animation:rise .9s var(--ease) both}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
 .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.27s}.d4{animation-delay:.4s}.d5{animation-delay:.54s}.d6{animation-delay:.68s}
 .eyebrow{font-family:"JetBrains Mono","Noto Sans Malayalam";font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}
 html[data-lang="ml"] .eyebrow{letter-spacing:.05em;text-transform:none;font-size:.88rem}
@@ -423,7 +423,7 @@ html[data-lang="ml"] .cat-name{letter-spacing:.03em;text-transform:none;font-siz
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow rise d1" data-i18n="eyebrow">AI &amp; Digital Tools Platform</p>
-        <h1 class="rise d2" id="heroTitle"></h1>
+        <h1 class="rise d2" id="heroTitle">All your tools.<br/>Zero <span class="hl">clutter.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 60 3, 140 3, 197 8"/></svg></span></h1>
         <p class="sub rise d3" data-i18n="heroSub">Image, AI, PDF, creator, student and calculator tools in one clean place — free to explore, no sign-up needed to look around.</p>
         <div class="search-zone rise d4">
           <form class="search-box" id="searchForm" role="search">

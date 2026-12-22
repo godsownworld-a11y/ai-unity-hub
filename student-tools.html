@@ -285,8 +285,11 @@ async function sendRequest(tool, text, action, tone = "Natural") {
 
     } catch (error) {
 
-        output.textContent =
-            "Connection error: " + error.message;
+        if (error.message === "LOGIN_REQUIRED") {
+            output.innerHTML = 'Please <a href="login.html?next=' + encodeURIComponent(location.pathname.split("/").pop() + location.hash) + '">login</a> to generate with AI. Browsing tools is free without an account.';
+        } else {
+            output.textContent = "Connection error: " + error.message;
+        }
 
     }
 }
@@ -444,14 +447,12 @@ await auth.authStateReady();
 window.aiUnityGetIdToken = async function () {
     const user = auth.currentUser;
     if (!user) {
-        throw new Error("Your login session was not found. Please sign in again.");
+        throw new Error("LOGIN_REQUIRED");
     }
     return await user.getIdToken();
 };
 
-if (!auth.currentUser) {
-    window.location.replace("login.html");
-}
+/* Guest access: page opens without login; AI generation prompts login. */
 </script>
 </body>
 </html>

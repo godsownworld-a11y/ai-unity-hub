@@ -27,9 +27,9 @@ body{
     color:var(--white);
     min-height:100vh;
     display:flex;
+    flex-direction:column;
     align-items:center;
-    justify-content:center;
-    padding:25px;
+    padding:0 25px 25px;
     overflow-x:hidden;
 }
 
@@ -66,6 +66,7 @@ body::after{
 }
 
 .login-box{
+    margin:auto;
     position:relative;
     z-index:1;
     width:100%;
@@ -277,11 +278,23 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
         transition:none!important;
     }
 }
+header{width:calc(100% + 50px);margin:0 -25px 25px}
+@media(max-width:600px){header{width:calc(100% + 32px);margin:0 -16px 16px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
 </head>
 
 <body>
+
+<header>
+    <a class="logo" href="index.html" style="text-decoration:none">AI <span>Unity</span> Hub</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="image-tools.html">Image Tools</a>
+        <a href="ai-tools-new.html">AI Tools</a>
+        <a href="premium.html">Premium</a>
+    </nav>
+</header>
 
 <div class="login-box">
 
@@ -390,6 +403,9 @@ const passwordInput = document.getElementById("password");
 
 let signupMode = false;
 
+const nextParam = new URLSearchParams(location.search).get("next") || "";
+const nextTarget = /^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(nextParam) ? nextParam : "dashboard.html";
+
 function showMessage(text){
     message.textContent = text;
 }
@@ -424,7 +440,7 @@ mainBtn.addEventListener("click",async()=>{
         }
 
         setTimeout(()=>{
-            window.location.replace("dashboard.html");
+            window.location.replace(nextTarget);
         },700);
 
     }catch(error){
@@ -482,8 +498,8 @@ googleBtn.addEventListener("click",async()=>{
             console.warn("Google sign-in succeeded, but profile setup needs attention:",profileError);
         }
 
-        showMessage("Google login successful! Opening dashboard...");
-        window.location.replace("dashboard.html");
+        showMessage("Google login successful! Opening...");
+        window.location.replace(nextTarget);
 
     }catch(error){
         console.error("GOOGLE LOGIN ERROR:",error);

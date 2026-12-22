@@ -684,7 +684,7 @@ const auth = getAuth(app);
 
 onAuthStateChanged(auth,(user)=>{
     if(!user){
-        window.location.replace("login.html");
+        window.location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash));
     }
 });
 
@@ -695,7 +695,7 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
 
     try{
         await signOut(auth);
-        window.location.replace("login.html");
+        window.location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash));
     }catch(error){
         console.error("LOGOUT ERROR:",error);
         button.disabled = false;
