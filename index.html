@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark light"/>
 <meta name="theme-color" content="#060c18"/>
+<script>
+/* Splash decision + saved theme, before first paint */
+(function(){try{
+  var t=localStorage.getItem("aih-theme"); if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
+  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  var seen=false; try{seen=sessionStorage.getItem("aih-splash")==="1"}catch(e){}
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!seen&&!reduced){document.documentElement.setAttribute("data-splash","on");try{sessionStorage.setItem("aih-splash","1")}catch(e){}}
+  if(standalone)document.documentElement.setAttribute("data-standalone","1");
+}catch(e){}})();
+</script>
 <link rel="manifest" href="./manifest.json"/>
 <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg"/>
 <link rel="apple-touch-icon" href="./icons/app-icon.svg"/>
@@ -352,10 +363,43 @@ html[data-lang="ml"] .cat-name{letter-spacing:.03em;text-transform:none;font-siz
   .rise,.reveal{opacity:1;transform:none}
   .hero h1 .hl path{stroke-dashoffset:0}
 }
+
+/* ---------- Premium logo-glow splash (app launch) ---------- */
+#aihSplash{display:none}
+html[data-splash="on"] #aihSplash{display:flex;position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 90% at 50% 38%,#122a5e 0%,#060c18 55%,#03060f 100%);color:#f2f6ff;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:aihSplashOut .45s var(--ease) 1.25s forwards}
+html[data-theme="light"][data-splash="on"] #aihSplash{background:radial-gradient(120% 90% at 50% 38%,#dbeafe 0%,#f6f7f9 58%,#eef2f8 100%);color:#0b1526}
+#aihSplash .sp-logo{width:104px;height:104px;border-radius:28px;filter:drop-shadow(0 0 26px rgba(77,141,255,.85)) drop-shadow(0 14px 34px rgba(29,99,237,.45));animation:aihLogoIn .85s var(--spring) both,aihGlow 1.5s ease-in-out .2s infinite alternate}
+#aihSplash .sp-ring{position:absolute;width:170px;height:170px;border-radius:50%;border:1px solid rgba(77,141,255,.45);animation:aihRing 1.4s var(--ease) both}
+#aihSplash .sp-name{font-family:"Bricolage Grotesque",Manrope,system-ui,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em;animation:aihFadeUp .7s var(--ease) .25s both}
+#aihSplash .sp-tag{font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.72;animation:aihFadeUp .7s var(--ease) .4s both}
+#aihSplash .sp-bar{width:118px;height:4px;border-radius:99px;background:rgba(148,178,230,.25);overflow:hidden;animation:aihFadeUp .7s var(--ease) .5s both}
+#aihSplash .sp-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#2f74f5,#22d3ee);animation:aihBar 1.15s var(--ease) both}
+#aihSplash.sp-hide{animation:none;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+@keyframes aihLogoIn{from{opacity:0;transform:scale(.72) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes aihGlow{from{filter:drop-shadow(0 0 16px rgba(77,141,255,.55)) drop-shadow(0 12px 28px rgba(29,99,237,.35))}to{filter:drop-shadow(0 0 38px rgba(77,141,255,1)) drop-shadow(0 16px 40px rgba(34,211,238,.5))}}
+@keyframes aihRing{from{opacity:.9;transform:scale(.62)}to{opacity:0;transform:scale(1.35)}}
+@keyframes aihFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes aihBar{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+@keyframes aihSplashOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#aihSplash{display:none!important}}
 </style>
 <link rel="preconnect" href="https://ai-unity-hub-backend.onrender.com"><script src="premium.js"></script>
 </head>
 <body>
+<div id="aihSplash" role="status" aria-label="AI Unity Hub loading">
+<span class="sp-ring" aria-hidden="true"></span>
+<svg class="sp-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#030407"/><rect x="48" y="48" width="416" height="416" rx="92" fill="#0B1220" stroke="#2878F5" stroke-width="8"/><path d="M128 366 216 146h52l88 220h-57l-18-49h-80l-18 49zm108-99h30l-15-43z" fill="#F7F8FC"/><path d="M358 146h46v220h-46z" fill="#2878F5"/><rect x="112" y="402" width="288" height="18" rx="9" fill="#2878F5"/></svg>
+<div class="sp-name">AI Unity Hub</div>
+<div class="sp-tag">AI &amp; Digital Tools</div>
+<div class="sp-bar" aria-hidden="true"><i></i></div>
+</div>
+<script>
+(function(){var sp=document.getElementById("aihSplash");if(!sp)return;
+ function hide(){sp.classList.add("sp-hide");setTimeout(function(){sp.remove()},420)}
+ sp.addEventListener("click",hide);
+ setTimeout(hide,1750);
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>

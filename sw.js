@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-unity-hub-shell-v5";
+const CACHE_NAME = "ai-unity-hub-shell-v6";
 const OFFLINE_URL = "./offline.html";
 
 self.addEventListener("install", (event) => {

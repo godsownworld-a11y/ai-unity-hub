@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#030407",
-  "theme_color": "#030407",
+  "background_color": "#060c18",
+  "theme_color": "#060c18",
   "icons": [
     {
       "src": "./icons/app-icon.svg",
@@ -16,5 +16,11 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "productivity",
+    "utilities"
   ]
 }
