@@ -43,7 +43,7 @@ app.use(cors({
 }));
 
 // Limit JSON payload size to reduce accidental or abusive oversized requests.
-app.use(express.json({ limit: "20kb" }));
+app.use(express.json({ limit: "2mb" }));
 
 const generateRateLimit = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -79,7 +79,8 @@ app.get("/health", (req, res) => {
     res.status(firebaseConfigured && geminiConfigured ? 200 : 503).json({
         status: firebaseConfigured && geminiConfigured ? "ready" : "configuration_missing",
         firebaseConfigured,
-        geminiConfigured
+        geminiConfigured,
+        imageSupport: true
     });
 });
 
@@ -128,6 +129,22 @@ app.post("/api/generate", generateRateLimit, async (req, res) => {
             return res.status(413).json({
                 error: "Please keep your text under 8,000 characters."
             });
+        }
+
+        /* Optional photo (caption tools): compressed JPEG/PNG/WebP base64. */
+        let safeImage = null;
+        const rawImage = req.body && req.body.image;
+        if (rawImage) {
+            const okType = ["image/jpeg", "image/png", "image/webp"].includes(rawImage.mimeType);
+            const okData = typeof rawImage.data === "string" &&
+                rawImage.data.length > 100 && rawImage.data.length <= 1600000 &&
+                /^[A-Za-z0-9+/=]+$/.test(rawImage.data);
+            if (!okType || !okData) {
+                return res.status(400).json({
+                    error: "That photo could not be used. Please try a smaller JPG or PNG."
+                });
+            }
+            safeImage = { mimeType: rawImage.mimeType, data: rawImage.data };
         }
 
         const safeTool = typeof tool === "string" ? tool.slice(0, 60) : "";
@@ -281,6 +298,12 @@ Give only the final answer.
         const wantStream = req.body && req.body.stream === true;
         /* Cap output length so answers arrive faster and stay focused. */
         const generationConfig = { maxOutputTokens: 1400, temperature: 0.7 };
+        const contents = safeImage
+            ? [{ role: "user", parts: [
+                { text: prompt },
+                { inlineData: { mimeType: safeImage.mimeType, data: safeImage.data } }
+              ] }]
+            : prompt;
 
         for (const model of modelsToTry) {
             try {
@@ -288,7 +311,7 @@ Give only the final answer.
                 if (wantStream) {
                     const stream = await ai.models.generateContentStream({
                         model,
-                        contents: prompt,
+                        contents,
                         config: generationConfig
                     });
                     /* Peek the first chunk before committing to SSE headers,
@@ -313,7 +336,7 @@ Give only the final answer.
                 }
                 response = await ai.models.generateContent({
                     model,
-                    contents: prompt,
+                    contents,
                     config: generationConfig
                 });
                 console.log(`Gemini response received from ${model}.`);

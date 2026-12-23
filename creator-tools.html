@@ -489,16 +489,15 @@ async()=>{
 
 
 let text=userText.value.trim();
+let captionImage=null;
 if(currentTool==="Caption Generator" && captionPhoto.files[0]){
  try{
-  generateBtn.disabled=true;generateBtn.innerText="Analyzing photo...";status.innerText="AI is analyzing your photo...";
-  if(!captionImageToText){const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");env.allowLocalModels=false;captionImageToText=await pipeline("image-to-text","Xenova/vit-gpt2-image-captioning");}
-  const imageUrl=URL.createObjectURL(captionPhoto.files[0]);
-  const prediction=await captionImageToText(imageUrl);URL.revokeObjectURL(imageUrl);
-  const description=Array.isArray(prediction)?prediction.map(x=>x.generated_text||"").join(" "):(prediction.generated_text||"");
-  if(!description.trim())throw new Error("Could not describe this photo.");
-  text=(text?text+"\\n\\n":"")+"Photo description: "+description+". Create several engaging, accurate social-media captions and relevant hashtags. Only use details visible in the photo.";
- }catch(e){output.innerText="Photo analysis failed: "+e.message;status.innerText="Photo analysis failed";generateBtn.disabled=false;generateBtn.innerText="Generate";return;}
+  generateBtn.disabled=true;generateBtn.innerText="Preparing photo...";status.innerText="Preparing your photo...";
+  if(!window.AIH || !(await AIH.imageSupport()))throw new Error("Photo captions are updating right now. Please try again in a few minutes, or type a short description of the photo and tap Generate.");
+  captionImage=await AIH.imagePayload(captionPhoto.files[0]);
+  text=(text?text+"\n\n":"")+"Look at the attached photo carefully. Create several engaging, accurate social-media captions and relevant hashtags in the selected style. Only use details visible in the photo.";
+  captionPhotoStatus.textContent="Photo ready. Creating captions...";
+ }catch(e){output.innerText=e.message;status.innerText="Photo could not be used — tap Generate to retry";generateBtn.disabled=false;generateBtn.innerText="Generate";return;}
 }
 
 
@@ -563,7 +562,7 @@ const idToken=
 await currentUser.getIdToken();
 
 
-const payload={tool:"Creator Tool - "+currentTool,text:text,action:currentTool,tone:selected};
+const payload={tool:"Creator Tool - "+currentTool,text:text,action:currentTool,tone:selected};if(captionImage)payload.image=captionImage;
 const data=window.AIH?await AIH.generate(payload,idToken,output):await (await fetch("https://ai-unity-hub-backend.onrender.com/api/generate",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify(payload)})).json();
 if(data.error)throw new Error(data.error);
 if(!window.AIH)output.innerText=data.result||"No result received.";

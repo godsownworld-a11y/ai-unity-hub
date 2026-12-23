@@ -586,31 +586,23 @@ document.querySelectorAll(".tool-tab").forEach(button => {
 generateBtn.addEventListener("click", async () => {
 
     let text = userText.value.trim();
+    let captionImage = null;
     const captionPhotoFile = currentTool === "Caption Generator" && aiCaptionPhoto.files[0];
     if (captionPhotoFile) {
         try {
             generateBtn.disabled = true;
-            generateBtn.innerText = "Analyzing photo...";
-            aiCaptionPhotoStatus.textContent = "AI is analyzing the photo. First use may take a little time.";
-            if (!aiCaptionImageToText) {
-                const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
-                env.allowLocalModels = false;
-                aiCaptionImageToText = await pipeline("image-to-text", "Xenova/vit-gpt2-image-captioning");
+            generateBtn.innerText = "Preparing photo...";
+            aiCaptionPhotoStatus.textContent = "Preparing your photo...";
+            if (!window.AIH || !(await AIH.imageSupport())) {
+                throw new Error("Photo captions are updating right now. Please try again in a few minutes, or type a short description of the photo and tap Generate.");
             }
-            const imageUrl = URL.createObjectURL(captionPhotoFile);
-            let prediction;
-            try { prediction = await aiCaptionImageToText(imageUrl); }
-            finally { URL.revokeObjectURL(imageUrl); }
-            const description = Array.isArray(prediction)
-                ? prediction.map(item => item.generated_text || "").join(" ")
-                : (prediction.generated_text || "");
-            if (!description.trim()) throw new Error("No description could be generated from this photo.");
-            text = (text ? text + "\\n\\n" : "") + "Photo description: " + description +
-                ". Create several accurate social-media captions and relevant hashtags. Only use details visible in the photo.";
-            aiCaptionPhotoStatus.textContent = "Photo analyzed. Creating captions...";
+            captionImage = await AIH.imagePayload(captionPhotoFile);
+            text = (text ? text + "\n\n" : "") +
+                "Look at the attached photo carefully. Create several accurate social-media captions and relevant hashtags in the selected style. Only use details visible in the photo.";
+            aiCaptionPhotoStatus.textContent = "Photo ready. Creating captions...";
         } catch (error) {
-            output.innerText = "Photo analysis failed: " + error.message;
-            status.innerText = "Photo analysis failed";
+            output.innerText = error.message;
+            status.innerText = "Photo could not be used — tap Generate to retry";
             generateBtn.disabled = false;
             generateBtn.innerText = "Generate";
             return;
@@ -665,6 +657,7 @@ generateBtn.addEventListener("click", async () => {
             tone: selectedOption,
             outputLanguage: selectedLanguage
         };
+        if (captionImage) payload.image = captionImage;
         const result = window.AIH
             ? await AIH.generate(payload, idToken, output)
             : await (await fetch("https://ai-unity-hub-backend.onrender.com/api/generate", {
