@@ -87,8 +87,8 @@
     wrap.innerHTML =
       '<div class="aih-lang" role="group" aria-label="Language">' +
       '<button type="button" data-lang-btn="en">EN</button>' +
-      '<button type="button" data-lang-btn="ml">മലയാളം</button>' +
-      '<button type="button" data-lang-btn="mg">Manglish</button></div>' +
+      '<button type="button" data-lang-btn="ml" title="മലയാളം" aria-label="Malayalam">മല</button>' +
+      '<button type="button" data-lang-btn="mg" title="Manglish" aria-label="Manglish">MG</button></div>' +
       '<button type="button" class="aih-theme" aria-label="Dark / Light theme" title="Dark / Light">☀</button>';
     header.appendChild(wrap);
     wrap.querySelector(".aih-theme").addEventListener("click", function () {
@@ -174,7 +174,7 @@
 
   /* ---------- AI helpers: cache, skeleton, streaming fetch ---------- */
   function cacheKey(payload) {
-    return "aih-ai:" + [payload.tool, payload.action, payload.tone, payload.outputLanguage, payload.text].join("|");
+    return "aih-ai:" + [payload.tool, payload.action, payload.tone, payload.outputLanguage, payload.text, payload.image ? "img" + payload.image.data.length : ""].join("|");
   }
   var AIH = {
     warm: warmBackend,
@@ -186,6 +186,44 @@
     },
     skeleton: function (el) { if (el) { el.classList.add("aih-skeleton"); el.textContent = "Generating…"; } },
     unskeleton: function (el) { if (el) el.classList.remove("aih-skeleton", "aih-streaming"); },
+    /* Compress a photo on-device (max 1024px JPEG) so caption AI can send
+       it to the backend instead of downloading a heavy in-browser model
+       that fails to load on phones. */
+    imagePayload: async function (file) {
+      var bmp = null, url = null, img = null;
+      try {
+        if (window.createImageBitmap) { try { bmp = await createImageBitmap(file); } catch (e) {} }
+        var w, h, src;
+        if (bmp) { w = bmp.width; h = bmp.height; src = bmp; }
+        else {
+          url = URL.createObjectURL(file);
+          img = await new Promise(function (res, rej) {
+            var i = new Image(); i.onload = function () { res(i); };
+            i.onerror = function () { rej(new Error("Could not read this photo. Try a JPG or PNG.")); };
+            i.src = url;
+          });
+          w = img.naturalWidth; h = img.naturalHeight; src = img;
+        }
+        var scale = Math.min(1, 1024 / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * scale));
+        c.height = Math.max(1, Math.round(h * scale));
+        c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+        var dataUrl = c.toDataURL("image/jpeg", 0.82);
+        return { mimeType: "image/jpeg", data: dataUrl.split(",")[1] };
+      } finally {
+        if (bmp && bmp.close) bmp.close();
+        if (url) URL.revokeObjectURL(url);
+      }
+    },
+    /* True only when the deployed backend accepts photo input. */
+    imageSupport: async function () {
+      try {
+        var r = await fetch(BACKEND + "/health", { cache: "no-store" });
+        var j = await r.json();
+        return !!(j && j.imageSupport);
+      } catch (e) { return false; }
+    },
     /* POSTs to the backend asking for a stream. Works with the streaming
        backend (SSE chunks rendered as they arrive) and gracefully falls
        back to plain JSON if the deployed backend does not stream yet. */
@@ -276,6 +314,7 @@
       logoutBtn.type = "button";
       logoutBtn.className = "aih-logout";
       logoutBtn.textContent = "Logout";
+      logoutBtn.title = "Logout"; logoutBtn.setAttribute("aria-label", "Logout");
       logoutBtn.style.display = "none";
       controls.appendChild(logoutBtn);
     }
