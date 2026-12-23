@@ -1,0 +1,14 @@
+{
+  "name": "ZORO Jump — Astron Games",
+  "short_name": "ZORO Jump",
+  "description": "Twenty trials. One door at the end of each. Run. Leap. Stomp. Teleport.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#03050c",
+  "theme_color": "#03050c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
